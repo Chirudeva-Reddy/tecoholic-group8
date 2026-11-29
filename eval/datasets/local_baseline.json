@@ -1,0 +1,34 @@
+{
+  "name": "supply-chain-local-baseline",
+  "version": 1,
+  "classification": "synthetic",
+  "scenarios": [
+    {
+      "id": "fresh-milk-five-day-delay",
+      "question": "Assess inventory and alternative supplier actions after a shipment disruption.",
+      "product": "PRD-001",
+      "arrival_delay_days": 5,
+      "expected_stock_at_arrival": 0,
+      "expected_shortage_units": 15,
+      "expected_citations": ["contract.pdf, p. 7"]
+    },
+    {
+      "id": "yogurt-two-day-delay",
+      "question": "Assess inventory levels and recovery steps for a delayed delivery.",
+      "product": "PRD-002",
+      "arrival_delay_days": 2,
+      "expected_stock_at_arrival": 74,
+      "expected_shortage_units": 0,
+      "expected_citations": ["contract.pdf, p. 7"]
+    },
+    {
+      "id": "labneh-ten-day-delay",
+      "question": "Assess inventory and alternative supplier arrangements during a disruption.",
+      "product": "PRD-003",
+      "arrival_delay_days": 10,
+      "expected_stock_at_arrival": 0,
+      "expected_shortage_units": 25,
+      "expected_citations": ["contract.pdf, p. 7"]
+    }
+  ]
+}

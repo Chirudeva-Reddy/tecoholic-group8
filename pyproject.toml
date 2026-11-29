@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "supplychain-copilot"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["openpyxl>=3.1", "pypdf>=5.0", "openai>=1.60", "azure-ai-projects>=2.0.0",
+"azure-identity>=1.19.0", "openai>=1.66.0", "python-dotenv>=1.0.0",]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

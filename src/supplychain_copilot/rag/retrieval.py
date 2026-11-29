@@ -1,0 +1,94 @@
+from collections import Counter
+from dataclasses import dataclass
+import math
+import re
+
+from supplychain_copilot.rag.documents import DocumentChunk
+
+
+@dataclass(frozen=True)
+class RetrievedPassage:
+    source: str
+    page_number: int
+    text: str
+    score: float
+
+    @property
+    def citation(self) -> str:
+        return f"{self.source}, p. {self.page_number}"
+
+
+def _tokens(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", text.casefold())
+
+
+def retrieve(
+    query: str,
+    chunks: list[DocumentChunk],
+    top_k: int = 3,
+) -> list[RetrievedPassage]:
+    """Rank chunks with BM25-style keyword matching and retain page citations."""
+    if not query.strip():
+        raise ValueError("query must not be empty")
+    if top_k <= 0:
+        raise ValueError("top_k must be greater than zero")
+    if not chunks:
+        return []
+
+    query_terms = set(_tokens(query))
+    if not query_terms:
+        return []
+
+    tokenized_chunks = [_tokens(chunk.text) for chunk in chunks]
+    document_count = len(chunks)
+    average_length = sum(map(len, tokenized_chunks)) / document_count
+    if average_length == 0:
+        return []
+
+    document_frequencies = Counter(
+        term
+        for terms in tokenized_chunks
+        for term in set(terms)
+    )
+
+    k1 = 1.5
+    b = 0.75
+    ranked: list[RetrievedPassage] = []
+
+    for chunk, terms in zip(chunks, tokenized_chunks):
+        frequencies = Counter(terms)
+        length = len(terms)
+        score = 0.0
+
+        for term in query_terms:
+            term_frequency = frequencies[term]
+            if term_frequency == 0:
+                continue
+
+            doc_frequency = document_frequencies[term]
+            inverse_document_frequency = math.log(
+                1 + (document_count - doc_frequency + 0.5)
+                / (doc_frequency + 0.5)
+            )
+            denominator = term_frequency + k1 * (
+                1 - b + b * length / average_length
+            )
+            score += (
+                inverse_document_frequency
+                * term_frequency
+                * (k1 + 1)
+                / denominator
+            )
+
+        if score > 0:
+            ranked.append(
+                RetrievedPassage(
+                    source=chunk.source,
+                    page_number=chunk.page_number,
+                    text=chunk.text,
+                    score=score,
+                )
+            )
+
+    ranked.sort(key=lambda result: (-result.score, result.source, result.page_number))
+    return ranked[:top_k]
