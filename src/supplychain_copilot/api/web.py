@@ -3,13 +3,14 @@
 import logging
 import os
 from pathlib import Path
-from typing import Literal, TypedDict
+from typing import Literal
 from uuid import uuid4
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, Response
 from starlette.middleware.base import RequestResponseEndpoint
+from typing_extensions import TypedDict  # pydantic rejects typing.TypedDict on Python < 3.12
 from fastapi.staticfiles import StaticFiles
 from openai import APIError
 from pydantic import BaseModel, ConfigDict, Field

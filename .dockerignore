@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+**/__pycache__
+**/node_modules
+web/dist
+eval/results
+.agents
+.claude
+.codex
+.cursor
+.gemini
+.opencode
+.qwen
