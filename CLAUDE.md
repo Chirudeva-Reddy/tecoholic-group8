@@ -13,11 +13,21 @@ contracts, and returns a prioritised, cited recovery plan for a human to approve
 
 ## Status
 
-Only the folder skeleton, `.env.example` and `.gitignore` exist. There is no build system, dependency file,
-test runner or CI yet, so there are no commands to run. When you add them, document the build, lint,
-test and single-test commands in this section.
+The Python copilot and local evaluation baseline live under `src/`. Run the full suite with
+`python -m pytest`, or the inventory tests with `python -m pytest tests/unit/test_inventory.py`.
+Install the project and development dependencies with `python -m pip install -e '.[dev]'`.
+For live Foundry setup, copy `.env.example` to `.env` and fill in values. `.env` is gitignored.
 
-Setup: copy `.env.example` to `.env` and fill in values. `.env` is gitignored.
+### Masar web demo
+
+Install the Python dependencies above and run
+`python -m uvicorn supplychain_copilot.api.web:app --port 8000` from the repository root.
+From `web/`, run `npm ci` and `npm run build` (Node 22.12+), then visit
+`http://127.0.0.1:8000/`. The landing page links to `/workspace`, which calls the Python API.
+Use `npm run dev` for frontend development while the API is running on port 8000.
+
+Inventory analysis and document excerpts use local data. Drafting a cited plan requires
+the Foundry endpoint and deployment in `.env` and Azure credentials with project access.
 
 ## Deadlines
 

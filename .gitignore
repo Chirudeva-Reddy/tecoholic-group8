@@ -33,3 +33,6 @@ eval/results/
 .vscode/
 .idea/
 .DS_Store
+
+# Web dependencies
+web/node_modules/

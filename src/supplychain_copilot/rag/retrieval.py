@@ -19,7 +19,7 @@ class RetrievedPassage:
 
 
 def _tokens(text: str) -> list[str]:
-    return re.findall(r"[a-z0-9]+", text.casefold())
+    return re.findall(r"[^\W_]+", text.casefold())
 
 
 def retrieve(
