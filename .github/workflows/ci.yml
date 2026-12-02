@@ -65,11 +65,9 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
           cache-dependency-path: pyproject.toml
+      # Audits pyproject.toml's resolved dependencies, not the runner's own pip/setuptools.
       - name: Python dependency audit
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install . pip-audit
-          pip-audit --skip-editable
+        run: pipx run pip-audit .
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
