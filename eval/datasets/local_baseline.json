@@ -4,7 +4,7 @@
   "classification": "synthetic",
   "scenarios": [
     {
-      "id": "fresh-milk-five-day-delay",
+      "id": "pet-food-five-day-delay",
       "question": "Assess inventory and alternative supplier actions after a shipment disruption.",
       "product": "PRD-001",
       "arrival_delay_days": 5,
@@ -13,7 +13,7 @@
       "expected_citations": ["contract.pdf, p. 7"]
     },
     {
-      "id": "yogurt-two-day-delay",
+      "id": "cat-litter-two-day-delay",
       "question": "Assess inventory levels and recovery steps for a delayed delivery.",
       "product": "PRD-002",
       "arrival_delay_days": 2,
@@ -22,7 +22,7 @@
       "expected_citations": ["contract.pdf, p. 7"]
     },
     {
-      "id": "labneh-ten-day-delay",
+      "id": "pet-treats-ten-day-delay",
       "question": "Assess inventory and alternative supplier arrangements during a disruption.",
       "product": "PRD-003",
       "arrival_delay_days": 10,
