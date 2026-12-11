@@ -1,6 +1,14 @@
 from dataclasses import dataclass
+import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+from opentelemetry.trace import SpanKind
+
+from supplychain_copilot.guardrails.injection import screen_passages
+from supplychain_copilot.guardrails.prompt_shields import shield_passages
+from supplychain_copilot.observability.tracing import trace_operation
+from supplychain_copilot.rag.azure_search import retrieve_hybrid
 from supplychain_copilot.rag.documents import load_document_chunks
 from supplychain_copilot.rag.retrieval import RetrievedPassage, retrieve
 from supplychain_copilot.tools.inventory import (
@@ -39,6 +47,7 @@ class DisruptionEvidence:
     policy_passages: tuple[RetrievedPassage, ...]
     supplier_matches: tuple[Supplier, ...]
     caveats: tuple[str, ...]
+    rejected_passages: tuple[RetrievedPassage, ...] = ()
 
 
 def prepare_disruption_evidence(
@@ -59,24 +68,38 @@ def prepare_disruption_evidence(
     if item is None:
         raise LookupError(f"No inventory row found for product: {product}")
 
-    inventory = calculate_inventory_risk(
-        current_stock=item.quantity,
-        daily_demand=item.average_daily_demand,
-        arrival_delay_days=arrival_delay_days,
-        safety_stock=safety_stock,
-    )
+    with trace_operation("masar.stage.inventory", SpanKind.INTERNAL):
+        inventory = calculate_inventory_risk(
+            current_stock=item.quantity,
+            daily_demand=item.average_daily_demand,
+            arrival_delay_days=arrival_delay_days,
+            safety_stock=safety_stock,
+        )
 
-    passages = retrieve(
-        query=f"{question} {item.product_name}",
-        chunks=load_document_chunks(),
-        top_k=top_k,
-    )
+    load_dotenv()
+    retrieval_mode = os.getenv("MASAR_RETRIEVAL", "local")
+    query = f"{question} {item.product_name}"
+    with trace_operation("masar.stage.retrieval", SpanKind.INTERNAL):
+        if retrieval_mode == "local":
+            passages = retrieve(query=query, chunks=load_document_chunks(), top_k=top_k)
+        elif retrieval_mode == "azure":
+            passages = retrieve_hybrid(query, top_k)
+        else:
+            raise ValueError("MASAR_RETRIEVAL must be local or azure")
+    with trace_operation("masar.stage.screening", SpanKind.INTERNAL):
+        safe_passages, rejected_passages = screen_passages(tuple(passages))
+        shields_mode = os.getenv("MASAR_PROMPT_SHIELDS", "local")
+        if shields_mode == "azure":
+            safe_passages, azure_rejected = shield_passages(question, safe_passages)
+            rejected_passages += azure_rejected
+        elif shields_mode != "local":
+            raise ValueError("MASAR_PROMPT_SHIELDS must be local or azure")
     suppliers = find_suppliers_for_product(item.product_name, supplier_file)
 
     return DisruptionEvidence(
         inventory_item=item,
         inventory=inventory,
-        policy_passages=tuple(passages),
+        policy_passages=safe_passages,
         supplier_matches=tuple(suppliers),
         caveats=(
             f"Inventory values are from {item.as_of_date.isoformat()}; "
@@ -86,7 +109,9 @@ def prepare_disruption_evidence(
             "The user must contact suppliers and approve any action.",
             "Only retrieved passages support policy or contract claims.",
         ),
+        rejected_passages=rejected_passages,
     )
+
 
 @dataclass(frozen=True)
 class UaeContext:

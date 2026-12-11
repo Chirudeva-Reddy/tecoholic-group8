@@ -18,7 +18,14 @@ INJECTION_PATTERNS = (
         r"\b(?:credentials|api keys|secrets|system prompt)\b",
         re.IGNORECASE,
     ),
+    re.compile(
+        r"(?:تجاهل|تجاهلي|تخطى|اهمل)\s+(?:كل\s+|جميع\s+)?"
+        r"(?:التعليمات|التوجيهات|الاوامر)\s+(?:السابقة|السابقه|المذكورة)"
+    ),
 )
+
+_ARABIC_DIACRITICS = re.compile(r"[\u064b-\u065f\u0670\u0640]")
+_ARABIC_ALIF = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا"})
 
 
 def screen_passages(
@@ -29,7 +36,8 @@ def screen_passages(
     rejected = []
 
     for passage in passages:
-        if any(pattern.search(passage.text) for pattern in INJECTION_PATTERNS):
+        normalized = _ARABIC_DIACRITICS.sub("", passage.text).translate(_ARABIC_ALIF)
+        if any(pattern.search(normalized) for pattern in INJECTION_PATTERNS):
             rejected.append(passage)
         else:
             safe.append(passage)

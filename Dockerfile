@@ -14,7 +14,7 @@ COPY src/ src/
 RUN pip install --no-cache-dir -e .
 COPY data/ data/
 COPY --from=web /app/web/dist web/dist
-RUN useradd --uid 10001 app
+RUN useradd --uid 10001 app && install -d -o app .masar
 USER app
 EXPOSE 8000
 CMD ["python", "-m", "uvicorn", "supplychain_copilot.api.web:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -4,16 +4,26 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, timedelta
 import json
-from math import isfinite
+from math import ceil, isfinite
 from pathlib import Path
 
 from supplychain_copilot.tools.inventory import calculate_inventory_risk
+from supplychain_copilot.tools.uae_benchmarks import (
+    DEFAULT_PORT_FILE,
+    load_port_alternatives,
+)
 from supplychain_copilot.tools.working_calendar import WorkCalendar, leg_dates
 
 
-REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_CORRIDOR_FILE = REPOSITORY_ROOT / "data" / "synthetic" / "uae_corridors.json"
+DEFAULT_CORRIDOR_FILE = DEFAULT_PORT_FILE
 BASES = ("original_eta", "delayed_eta", "decision_date")
+CORRIDOR_IDS = {
+    "JEA": "jebel_ali_wait",
+    "KHP": "khalifa",
+    "KFK": "khor_fakkan",
+    "FJR": "fujairah",
+    "DWC": "dwc_sea_air",
+}
 
 
 @dataclass(frozen=True)
@@ -28,6 +38,7 @@ class Corridor:
     clearance_working_days: float
     inland_days: int
     extra_cost_aed_per_container: float
+    air_cost_aed_per_kg: float = 0
 
 
 @dataclass(frozen=True)
@@ -35,10 +46,12 @@ class CorridorScenario:
     decision_date: date
     original_eta: date
     reported_delay_days: int
-    containers: int
+    containers: int | None
     current_stock: float
     daily_demand: float
     hormuz_closed: bool = False
+    cargo_weight_kg: float | None = None
+    safety_stock: float = 0
 
 
 @dataclass(frozen=True)
@@ -53,6 +66,7 @@ class CorridorResult:
     extra_cost_aed: float | None = None
     shortage_days: float | None = None
     shortage_units: float | None = None
+    missing_inputs: tuple[str, ...] = ()
 
 
 def _whole(name: str, value: object, minimum: int | None = 0) -> int:
@@ -85,6 +99,31 @@ def _flag(name: str, value: object) -> bool:
 
 def load_corridors(path: str | Path = DEFAULT_CORRIDOR_FILE) -> tuple[Corridor, ...]:
     source = Path(path)
+    if source.suffix == ".csv":
+        alternatives = load_port_alternatives(source)
+        unknown = [
+            option.option_id
+            for option in alternatives
+            if option.option_id not in CORRIDOR_IDS
+        ]
+        if unknown:
+            raise ValueError(f"{source}: unknown corridor options {unknown}")
+        return tuple(
+            Corridor(
+                id=CORRIDOR_IDS[option.option_id],
+                name=option.name,
+                mode=option.mode,
+                inside_hormuz=option.inside_strait_of_hormuz,
+                base="delayed_eta" if option.option_id == "JEA" else "original_eta",
+                offset_days=ceil(option.extra_transit_days),
+                dwell_days=ceil(option.port_dwell_days),
+                clearance_working_days=1,
+                inland_days=ceil(option.inland_transfer_days),
+                extra_cost_aed_per_container=option.extra_cost_aed_per_teu * 2,
+                air_cost_aed_per_kg=option.air_cost_aed_per_kg,
+            )
+            for option in alternatives
+        )
     try:
         entries = json.loads(source.read_text(encoding="utf-8"))["corridors"]
         corridors = tuple(
@@ -118,10 +157,13 @@ def load_corridors(path: str | Path = DEFAULT_CORRIDOR_FILE) -> tuple[Corridor, 
 
 def _validate(scenario: CorridorScenario) -> None:
     _whole("reported_delay_days", scenario.reported_delay_days)
-    _whole("containers", scenario.containers, minimum=1)
+    if scenario.containers is not None:
+        _whole("containers", scenario.containers, minimum=1)
     _amount("current_stock", scenario.current_stock)
     if _amount("daily_demand", scenario.daily_demand) == 0:
         raise ValueError("daily_demand must be greater than zero")
+    if scenario.cargo_weight_kg is not None:
+        _amount("cargo_weight_kg", scenario.cargo_weight_kg)
 
 
 def compare_corridors(
@@ -167,7 +209,13 @@ def compare_corridors(
             current_stock=scenario.current_stock,
             daily_demand=scenario.daily_demand,
             arrival_delay_days=(delivered - scenario.decision_date).days,
+            safety_stock=scenario.safety_stock,
         )
+        missing = []
+        if corridor.extra_cost_aed_per_container and scenario.containers is None:
+            missing.append("containers_40ft")
+        if corridor.air_cost_aed_per_kg and scenario.cargo_weight_kg is None:
+            missing.append("cargo_weight_kg")
         results.append(
             CorridorResult(
                 corridor_id=corridor.id,
@@ -176,11 +224,20 @@ def compare_corridors(
                 port_arrival=arrival,
                 port_exit=port_exit,
                 delivered=delivered,
-                extra_cost_aed=round(
-                    corridor.extra_cost_aed_per_container * scenario.containers, 2
+                extra_cost_aed=(
+                    None
+                    if missing
+                    else round(
+                        corridor.extra_cost_aed_per_container
+                        * (scenario.containers or 0)
+                        + corridor.air_cost_aed_per_kg
+                        * (scenario.cargo_weight_kg or 0),
+                        2,
+                    )
                 ),
                 shortage_days=risk.shortage_units / scenario.daily_demand,
                 shortage_units=risk.shortage_units,
+                missing_inputs=tuple(missing),
             )
         )
     return sorted(
@@ -188,6 +245,8 @@ def compare_corridors(
         key=lambda result: (
             not result.available,
             result.shortage_days or 0.0,
-            result.extra_cost_aed or 0.0,
+            result.extra_cost_aed
+            if result.extra_cost_aed is not None
+            else float("inf"),
         ),
     )
