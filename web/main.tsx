@@ -1,59 +1,32 @@
-import { ArrowDownRight, ArrowUpRight, ChartBar, GitBranch, ShieldCheck, GithubLogo } from '@phosphor-icons/react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { LazyMotion, MotionConfig } from 'motion/react';
+import { GithubLogo } from '@phosphor-icons/react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { copy, type Language } from './copy';
-import { Workspace } from './workspace';
+import { copy, type CopyKey, type Language, type Translate } from './copy';
+import { Landing } from './components/Landing';
 import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
 import '@fontsource/playfair-display/latin-500-italic.css';
 import './style.css';
 
-type CopyKey = keyof typeof copy;
-type Translate = (key: CopyKey) => string;
+const loadMotionFeatures = () => import('./components/motionFeatures').then(({ default: features }) => features);
+const Workspace = lazy(() => import('./workspace').then(({ Workspace }) => ({ default: Workspace })));
 const repository = 'https://github.com/Chirudeva-Reddy/tecoholic-group8';
 const navigation: readonly (readonly [CopyKey, string])[] = [
   ['telemetry', '#telemetry'], ['topology', '#topology'], ['workflow', '#workflow'], ['intelligence', '#intelligence'],
 ];
-const modules = [
-  { title: 'visibility', body: 'visibilityBody', cta: 'compare', href: '/workspace', Icon: ChartBar },
-  { title: 'evidence', body: 'evidenceBody', cta: 'inspect', href: '/workspace', Icon: GitBranch },
-  { title: 'review', body: 'reviewBody', cta: 'approvals', href: '#planner-review', Icon: ShieldCheck },
-] as const;
-
-function EchoHeadline({ text }: { text: string }) {
-  return <h1 className="echo">
-    {[4, 3, 2, 1].map((layer: number) => <span className={'echo-layer layer-' + layer} key={layer} aria-hidden="true">{text}</span>)}
-    <span className="echo-front">{text}</span>
-  </h1>;
-}
-
-interface MediaProps {
-  name: string;
-  alt: string;
-  caption: string;
-  shape: 'wide' | 'pill' | 'circle';
-}
-
-function ShowcaseMedia({ name, alt, caption, shape }: MediaProps) {
-  return <figure className={'showcase-media ' + shape}>
-    <div className="media-mask">
-      <img src={import.meta.env.BASE_URL + 'media/' + name + '.webp'} alt={alt} loading="lazy" decoding="async" />
-    </div>
-    <figcaption>{caption}</figcaption>
-  </figure>;
-}
-
 function Brand({ language }: { language: Language }) {
   return <span className="brand"><span className="brand-mark" aria-hidden="true" />{language === 'ar' ? 'مسار' : 'MASAR'}</span>;
 }
 
+const initialLanguage: Language = localStorage.getItem('masar-language') === 'ar' ? 'ar' : 'en';
+const workspace: boolean = window.location.pathname.replace(/\/$/, '') === '/workspace';
+
 function App() {
-  const [language, setLanguage] = useState<Language>(() => localStorage.getItem('masar-language') === 'ar' ? 'ar' : 'en');
+  const [language, setLanguage] = useState<Language>(initialLanguage);
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const t: Translate = (key) => copy[key][language];
-  const workspace: boolean = window.location.pathname.replace(/\/$/, '') === '/workspace';
   const arabic: boolean = language === 'ar';
-  const arrow: ReactNode = <ArrowUpRight className="directional" aria-hidden="true" size={18} />;
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -62,7 +35,7 @@ function App() {
     localStorage.setItem('masar-language', language);
   }, [language, arabic, workspace]);
 
-  return <>
+  return <div className={workspace ? 'workspace-page' : 'landing-page'}>
     <a className="skip" href="#main">{t('skip')}</a>
     <header className="header" onKeyDown={(event) => {
       if (event.key === 'Escape' && menuOpen) {
@@ -72,59 +45,22 @@ function App() {
     }}>
       <div className="header-inner frame">
         <a href={workspace ? '/' : '#top'} aria-label={t('home')}><Brand language={language} /></a>
-        <nav id="main-navigation" aria-label={t('navigation')} className={menuOpen ? 'is-open' : ''}>
-          {navigation.map(([label, href]) => <a key={label} href={workspace ? '/' + href : href} onClick={() => setMenuOpen(false)}>{t(label)}</a>)}
-        </nav>
+        {!workspace && <nav id="main-navigation" aria-label={t('navigation')} className={menuOpen ? 'is-open' : ''}>
+          {navigation.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{t(label)}</a>)}
+        </nav>}
         <div className="header-actions">
           <button className="locale" type="button" lang={arabic ? 'en' : 'ar'}
             onClick={() => setLanguage(arabic ? 'en' : 'ar')}>{arabic ? 'English' : 'العربية'}</button>
-          {!workspace && <a className="button header-demo" href="/workspace">{t('demo')}{arrow}</a>}
-          <button className="menu-toggle" id="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}>{t('menu')}</button>
+          {!workspace && <button className="menu-toggle" id="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}>{t('menu')}</button>}
         </div>
       </div>
     </header>
-    {workspace ? <Workspace language={language} /> : <main id="main" tabIndex={-1}>
-      <section id="top" className="hero frame">
-        <div className="hero-content">
-          <p className="label hero-location">{t('eyebrow')}</p>
-          <EchoHeadline text={t('headline')} />
-          <p className="hero-subtitle">{t('subtitle')}</p>
-          <a className="button hero-demo" href="/workspace">{t('demo')}<ArrowDownRight className="directional" size={18} aria-hidden="true" /></a>
-        </div>
-      </section>
-      <section id="telemetry" className="narrative frame" aria-label={t('context')}>
-        <p className="thesis">{t('quoteStart')}{t('quoteArabicLead')}<em>{t('quoteAccent')}</em>{t('quoteEnd')}</p>
-        <div className="principles">
-          {modules.map(({ title, body }) => <article key={title} id={title === 'review' ? 'planner-review' : undefined}><h2>{t(title)}</h2><p>{t(body)}</p></article>)}
-        </div>
-      </section>
-      <section id="topology" className="showcase frame" aria-labelledby="showcase-title">
-        <div className="section-heading"><h2 id="showcase-title">{t('context')}</h2><p>{t('imagery')}</p></div>
-        <div className="showcase-grid">
-          <ShowcaseMedia name="terminal" alt={t('portAlt')} caption={t('port')} shape="wide" />
-          <ShowcaseMedia name="yard" alt={t('yardAlt')} caption={t('yard')} shape="pill" />
-          <ShowcaseMedia name="hormuz" alt={t('straitAlt')} caption={t('strait')} shape="circle" />
-          <section className="simulation workflow-preview" id="workflow">
-            <h3>{t('scenario')}</h3>
-            <p>{t('workspaceIntro')}</p>
-            <a className="button" href="/workspace">{t('demo')}{arrow}</a>
-          </section>
-        </div>
-      </section>
-      <section id="intelligence" className="capabilities frame" aria-labelledby="modules-title">
-        <h2 id="modules-title">{t('modules')}</h2>
-        <div className="modules">
-          {modules.map(({ title, cta, href, Icon }) => <a className="module" key={title} href={href}>
-            <span className="module-icon"><Icon size={30} weight="thin" aria-hidden="true" /></span>
-            <h3>{t(title)}</h3>
-            <span className="module-link">{t(cta)}{arrow}</span>
-          </a>)}
-        </div>
-      </section>
-    </main>}
-    <footer className="footer"><div className="footer-inner frame">
-      <div><a href={workspace ? '/' : '#top'} aria-label={t('home')}><Brand language={language} /></a><p>{t('footerDescription')}</p></div>
+    {workspace ? <Suspense fallback={<main id="main" className="workspace frame" tabIndex={-1} aria-busy="true">
+      <p role="status">{t('workspaceLoading')}</p>
+    </main>}><Workspace language={language} /></Suspense> : <Landing t={t} language={language} />}
+    {!workspace && <footer className="footer"><div className="footer-inner frame">
+      <div><a href="#top" aria-label={t('home')}><Brand language={language} /></a><p>{t('footerDescription')}</p></div>
       <div><h2>{t('architecture')}</h2>
         <a href={repository + '/blob/main/src/supplychain_copilot/tools/inventory.py'}>{t('tools')}</a>
         <a href={repository + '/blob/main/src/supplychain_copilot/rag/retrieval.py'}>{t('retrieval')}</a>
@@ -135,10 +71,17 @@ function App() {
       <div><h2>{t('project')}</h2><p>{t('capstone')}</p>
         <a className="repo" href={repository}><GithubLogo size={20} aria-hidden="true" />{t('repository')}</a>
       </div>
-    </div></footer>
-  </>;
+    </div></footer>}
+  </div>;
 }
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing Masar application root.');
-createRoot(root).render(<App />);
+const appRoot = createRoot(root);
+if (workspace) {
+  appRoot.render(<App />);
+} else {
+  document.documentElement.lang = initialLanguage;
+  document.documentElement.dir = initialLanguage === 'ar' ? 'rtl' : 'ltr';
+  appRoot.render(<MotionConfig reducedMotion="user"><LazyMotion features={loadMotionFeatures} strict><App /></LazyMotion></MotionConfig>);
+}
