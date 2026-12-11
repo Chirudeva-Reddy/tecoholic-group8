@@ -1,0 +1,98 @@
+country_iso3,country_name,year,indicator_code,indicator_name,value
+ARE,United Arab Emirates,2025,TM.VAL.MRCH.CD.WT,Merchandise Imports (Current USD),618875000000.0
+ARE,United Arab Emirates,2025,TX.VAL.MRCH.CD.WT,Merchandise Exports (Current USD),706671000000.0
+ARE,United Arab Emirates,2024,IS.SHP.GOOD.TU,Container Port Traffic (TEU),23466906.0
+ARE,United Arab Emirates,2024,TM.VAL.MRCH.CD.WT,Merchandise Imports (Current USD),544100000000.0
+ARE,United Arab Emirates,2024,TX.VAL.MRCH.CD.WT,Merchandise Exports (Current USD),605580000000.0
+ARE,United Arab Emirates,2023,IS.SHP.GOOD.TU,Container Port Traffic (TEU),21531172.0
+ARE,United Arab Emirates,2023,NE.EXP.GNFS.ZS,Exports of Goods & Services (% of GDP),106.8461
+ARE,United Arab Emirates,2023,NE.IMP.GNFS.ZS,Imports of Goods & Services (% of GDP),92.1988
+ARE,United Arab Emirates,2023,TM.VAL.MRCH.CD.WT,Merchandise Imports (Current USD),470536000000.0
+ARE,United Arab Emirates,2023,TX.VAL.MRCH.CD.WT,Merchandise Exports (Current USD),570245000000.0
+ARE,United Arab Emirates,2022,IS.SHP.GOOD.TU,Container Port Traffic (TEU),20391675.0
+ARE,United Arab Emirates,2022,NE.EXP.GNFS.ZS,Exports of Goods & Services (% of GDP),102.052
+ARE,United Arab Emirates,2022,NE.IMP.GNFS.ZS,Imports of Goods & Services (% of GDP),83.6897
+ARE,United Arab Emirates,2022,TM.VAL.MRCH.CD.WT,Merchandise Imports (Current USD),420493000000.0
+ARE,United Arab Emirates,2022,TX.VAL.MRCH.CD.WT,Merchandise Exports (Current USD),515621000000.0
+ARE,United Arab Emirates,2021,IS.SHP.GOOD.TU,Container Port Traffic (TEU),19236164.0
+ARE,United Arab Emirates,2021,NE.EXP.GNFS.ZS,Exports of Goods & Services (% of GDP),100.6426
+ARE,United Arab Emirates,2021,NE.IMP.GNFS.ZS,Imports of Goods & Services (% of GDP),82.2668
+ARE,United Arab Emirates,2021,TM.TAX.MRCH.SM.AR.ZS,Applied Tariff Simple Mean All Products (%),4.11
+ARE,United Arab Emirates,2021,TM.TAX.MRCH.WM.AR.ZS,Applied Tariff Weighted Mean All Products (%),2.63
+ARE,United Arab Emirates,2021,TM.VAL.MRCH.CD.WT,Merchandise Imports (Current USD),347529000000.0
+ARE,United Arab Emirates,2021,TX.VAL.MRCH.CD.WT,Merchandise Exports (Current USD),425160000000.0
+ARE,United Arab Emirates,2020,IS.SHP.GOOD.TU,Container Port Traffic (TEU),18720000.0
+ARE,United Arab Emirates,2020,NE.EXP.GNFS.ZS,Exports of Goods & Services (% of GDP),98.0725
+ARE,United Arab Emirates,2020,NE.IMP.GNFS.ZS,Imports of Goods & Services (% of GDP),83.2194
+ARE,United Arab Emirates,2020,TM.TAX.MRCH.SM.AR.ZS,Applied Tariff Simple Mean All Products (%),4.19
+ARE,United Arab Emirates,2020,TM.TAX.MRCH.WM.AR.ZS,Applied Tariff Weighted Mean All Products (%),3.28
+ARE,United Arab Emirates,2020,TM.VAL.MRCH.CD.WT,Merchandise Imports (Current USD),246961000000.0
+ARE,United Arab Emirates,2020,TX.VAL.MRCH.CD.WT,Merchandise Exports (Current USD),335297000000.0
+ARE,United Arab Emirates,2019,IS.SHP.GOOD.TU,Container Port Traffic (TEU),18802000.0
+ARE,United Arab Emirates,2019,NE.EXP.GNFS.ZS,Exports of Goods & Services (% of GDP),93.3023
+ARE,United Arab Emirates,2019,NE.IMP.GNFS.ZS,Imports of Goods & Services (% of GDP),70.5198
+ARE,United Arab Emirates,2019,TM.TAX.MRCH.SM.AR.ZS,Applied Tariff Simple Mean All Products (%),4.24
+ARE,United Arab Emirates,2019,TM.TAX.MRCH.WM.AR.ZS,Applied Tariff Weighted Mean All Products (%),3.94
+ARE,United Arab Emirates,2019,TM.VAL.MRCH.CD.WT,Merchandise Imports (Current USD),288447000000.0
+ARE,United Arab Emirates,2019,TX.VAL.MRCH.CD.WT,Merchandise Exports (Current USD),389428000000.0
+ARE,United Arab Emirates,2018,IS.SHP.GOOD.TU,Container Port Traffic (TEU),18696000.0
+ARE,United Arab Emirates,2018,NE.EXP.GNFS.ZS,Exports of Goods & Services (% of GDP),90.843
+ARE,United Arab Emirates,2018,NE.IMP.GNFS.ZS,Imports of Goods & Services (% of GDP),63.9041
+ARE,United Arab Emirates,2018,TM.TAX.MRCH.SM.AR.ZS,Applied Tariff Simple Mean All Products (%),4.24
+ARE,United Arab Emirates,2018,TM.TAX.MRCH.WM.AR.ZS,Applied Tariff Weighted Mean All Products (%),4.4
+ARE,United Arab Emirates,2018,TM.VAL.MRCH.CD.WT,Merchandise Imports (Current USD),244688000000.0
+ARE,United Arab Emirates,2018,TX.VAL.MRCH.CD.WT,Merchandise Exports (Current USD),387964000000.0
+ARE,United Arab Emirates,2017,IS.SHP.GOOD.TU,Container Port Traffic (TEU),19089706.0
+ARE,United Arab Emirates,2017,NE.EXP.GNFS.ZS,Exports of Goods & Services (% of GDP),94.7374
+ARE,United Arab Emirates,2017,NE.IMP.GNFS.ZS,Imports of Goods & Services (% of GDP),70.7391
+ARE,United Arab Emirates,2017,TM.TAX.MRCH.SM.AR.ZS,Applied Tariff Simple Mean All Products (%),4.56
+ARE,United Arab Emirates,2017,TM.TAX.MRCH.WM.AR.ZS,Applied Tariff Weighted Mean All Products (%),4.75
+ARE,United Arab Emirates,2017,TM.VAL.MRCH.CD.WT,Merchandise Imports (Current USD),257733000000.0
+ARE,United Arab Emirates,2017,TX.VAL.MRCH.CD.WT,Merchandise Exports (Current USD),313603000000.0
+ARE,United Arab Emirates,2016,IS.SHP.GOOD.TU,Container Port Traffic (TEU),20652200.0
+ARE,United Arab Emirates,2016,NE.EXP.GNFS.ZS,Exports of Goods & Services (% of GDP),94.4747
+ARE,United Arab Emirates,2016,NE.IMP.GNFS.ZS,Imports of Goods & Services (% of GDP),70.9202
+ARE,United Arab Emirates,2016,TM.TAX.MRCH.SM.AR.ZS,Applied Tariff Simple Mean All Products (%),3.99
+ARE,United Arab Emirates,2016,TM.TAX.MRCH.WM.AR.ZS,Applied Tariff Weighted Mean All Products (%),2.82
+ARE,United Arab Emirates,2016,TM.VAL.MRCH.CD.WT,Merchandise Imports (Current USD),266576000000.0
+ARE,United Arab Emirates,2016,TX.VAL.MRCH.CD.WT,Merchandise Exports (Current USD),295031000000.0
+ARE,United Arab Emirates,2015,IS.SHP.GOOD.TU,Container Port Traffic (TEU),21238293.0
+ARE,United Arab Emirates,2015,NE.EXP.GNFS.ZS,Exports of Goods & Services (% of GDP),93.8625
+ARE,United Arab Emirates,2015,NE.IMP.GNFS.ZS,Imports of Goods & Services (% of GDP),70.4236
+ARE,United Arab Emirates,2015,TM.TAX.MRCH.SM.AR.ZS,Applied Tariff Simple Mean All Products (%),4.03
+ARE,United Arab Emirates,2015,TM.TAX.MRCH.WM.AR.ZS,Applied Tariff Weighted Mean All Products (%),2.99
+ARE,United Arab Emirates,2015,TM.VAL.MRCH.CD.WT,Merchandise Imports (Current USD),263417000000.0
+ARE,United Arab Emirates,2015,TX.VAL.MRCH.CD.WT,Merchandise Exports (Current USD),300477000000.0
+ARE,United Arab Emirates,2014,IS.SHP.GOOD.TU,Container Port Traffic (TEU),20186679.0
+ARE,United Arab Emirates,2014,NE.EXP.GNFS.ZS,Exports of Goods & Services (% of GDP),94.7739
+ARE,United Arab Emirates,2014,NE.IMP.GNFS.ZS,Imports of Goods & Services (% of GDP),64.7418
+ARE,United Arab Emirates,2014,TM.TAX.MRCH.SM.AR.ZS,Applied Tariff Simple Mean All Products (%),4.06
+ARE,United Arab Emirates,2014,TM.TAX.MRCH.WM.AR.ZS,Applied Tariff Weighted Mean All Products (%),3.21
+ARE,United Arab Emirates,2014,TM.VAL.MRCH.CD.WT,Merchandise Imports (Current USD),276025000000.0
+ARE,United Arab Emirates,2014,TX.VAL.MRCH.CD.WT,Merchandise Exports (Current USD),343036000000.0
+ARE,United Arab Emirates,2013,IS.SHP.GOOD.TU,Container Port Traffic (TEU),18657222.0
+ARE,United Arab Emirates,2013,NE.EXP.GNFS.ZS,Exports of Goods & Services (% of GDP),95.7552
+ARE,United Arab Emirates,2013,NE.IMP.GNFS.ZS,Imports of Goods & Services (% of GDP),61.6429
+ARE,United Arab Emirates,2013,TM.TAX.MRCH.SM.AR.ZS,Applied Tariff Simple Mean All Products (%),4.35
+ARE,United Arab Emirates,2013,TM.TAX.MRCH.WM.AR.ZS,Applied Tariff Weighted Mean All Products (%),3.61
+ARE,United Arab Emirates,2013,TM.VAL.MRCH.CD.WT,Merchandise Imports (Current USD),270579000000.0
+ARE,United Arab Emirates,2013,TX.VAL.MRCH.CD.WT,Merchandise Exports (Current USD),374214000000.0
+ARE,United Arab Emirates,2012,IS.SHP.GOOD.TU,Container Port Traffic (TEU),18063296.0
+ARE,United Arab Emirates,2012,NE.EXP.GNFS.ZS,Exports of Goods & Services (% of GDP),95.6008
+ARE,United Arab Emirates,2012,NE.IMP.GNFS.ZS,Imports of Goods & Services (% of GDP),61.0368
+ARE,United Arab Emirates,2012,TM.TAX.MRCH.SM.AR.ZS,Applied Tariff Simple Mean All Products (%),4.35
+ARE,United Arab Emirates,2012,TM.TAX.MRCH.WM.AR.ZS,Applied Tariff Weighted Mean All Products (%),3.53
+ARE,United Arab Emirates,2012,TM.VAL.MRCH.CD.WT,Merchandise Imports (Current USD),256528000000.0
+ARE,United Arab Emirates,2012,TX.VAL.MRCH.CD.WT,Merchandise Exports (Current USD),359728000000.0
+ARE,United Arab Emirates,2011,IS.SHP.GOOD.TU,Container Port Traffic (TEU),17028713.0
+ARE,United Arab Emirates,2011,NE.EXP.GNFS.ZS,Exports of Goods & Services (% of GDP),85.6287
+ARE,United Arab Emirates,2011,NE.IMP.GNFS.ZS,Imports of Goods & Services (% of GDP),58.5482
+ARE,United Arab Emirates,2011,TM.TAX.MRCH.SM.AR.ZS,Applied Tariff Simple Mean All Products (%),4.76
+ARE,United Arab Emirates,2011,TM.TAX.MRCH.WM.AR.ZS,Applied Tariff Weighted Mean All Products (%),3.87
+ARE,United Arab Emirates,2011,TM.VAL.MRCH.CD.WT,Merchandise Imports (Current USD),229932000000.0
+ARE,United Arab Emirates,2011,TX.VAL.MRCH.CD.WT,Merchandise Exports (Current USD),302037000000.0
+ARE,United Arab Emirates,2010,IS.SHP.GOOD.TU,Container Port Traffic (TEU),15140524.0
+ARE,United Arab Emirates,2010,NE.EXP.GNFS.ZS,Exports of Goods & Services (% of GDP),77.4456
+ARE,United Arab Emirates,2010,NE.IMP.GNFS.ZS,Imports of Goods & Services (% of GDP),58.0402
+ARE,United Arab Emirates,2010,TM.VAL.MRCH.CD.WT,Merchandise Imports (Current USD),187001000000.0
+ARE,United Arab Emirates,2010,TX.VAL.MRCH.CD.WT,Merchandise Exports (Current USD),213539000000.0

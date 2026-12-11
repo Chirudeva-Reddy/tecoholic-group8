@@ -1,23 +1,25 @@
 """Serve the Masar workspace and its synthetic disruption workflow."""
 
 import logging
-import os
 from pathlib import Path
 from typing import Literal
 from uuid import uuid4
 
-from dotenv import load_dotenv
+from azure.core.exceptions import ClientAuthenticationError
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, Response
 from starlette.middleware.base import RequestResponseEndpoint
 from typing_extensions import TypedDict  # pydantic rejects typing.TypedDict on Python < 3.12
 from fastapi.staticfiles import StaticFiles
 from openai import APIError
+from opentelemetry.trace import SpanKind, StatusCode, get_current_span
 from pydantic import BaseModel, ConfigDict, Field
 
 from supplychain_copilot.agent.respond import answer_disruption
 from supplychain_copilot.agent.workflow import prepare_disruption_evidence
 from supplychain_copilot.guardrails.injection import screen_passages
+from supplychain_copilot.llm.foundry import FoundryConfigurationError, read_foundry_settings
+from supplychain_copilot.observability.tracing import trace_operation
 from supplychain_copilot.tools.inventory import InventoryRisk
 from supplychain_copilot.tools.inventory_data import REPOSITORY_ROOT, load_inventory
 
@@ -95,23 +97,30 @@ def evidence(scenario: ScenarioRequest) -> Evidence:
 
 
 @app.post("/api/plan")
-def plan(scenario: PlanRequest, request: Request) -> dict[str, str]:
+def plan(scenario: PlanRequest) -> dict[str, str]:
     """Ask the existing Foundry workflow to draft a cited recommendation."""
-    load_dotenv()
-    if not os.getenv("FOUNDRY_PROJECT_ENDPOINT") or not os.getenv("FOUNDRY_MODEL_DEPLOYMENT"):
-        raise HTTPException(503, "Configure the Microsoft Foundry endpoint and model deployment in .env.")
     language: str = "Arabic" if scenario.language == "ar" else "English"
     try:
+        read_foundry_settings()
         answer: str = answer_disruption(
             question=f"{scenario.question}\n\nWrite the recovery recommendation in {language}.",
             product=scenario.product,
             arrival_delay_days=scenario.delay,
             safety_stock=scenario.safety_stock,
         )
+    except FoundryConfigurationError as error:
+        raise HTTPException(503, "Configure the Microsoft Foundry endpoint and model deployment in .env.") from error
     except LookupError as error:
         raise HTTPException(404, "Product was not found in the synthetic inventory.") from error
-    except (APIError, RuntimeError, ValueError) as error:
-        logger.exception("Foundry plan failed", extra={"product_id": scenario.product, "path": request.url.path})
+    except (APIError, ClientAuthenticationError, RuntimeError, ValueError) as error:
+        logger.warning(
+            "Foundry plan failed",
+            extra={
+                "trace_id": f"{get_current_span().get_span_context().trace_id:032x}",
+                "error_type": type(error).__name__,
+                "upstream_status": getattr(error, "status_code", None),
+            },
+        )
         raise HTTPException(502, "Foundry could not return a verified plan. Check the server logs.") from error
     return {"answer": answer}
 
@@ -119,10 +128,21 @@ def plan(scenario: PlanRequest, request: Request) -> dict[str, str]:
 @app.middleware("http")
 async def log_request(request: Request, call_next: RequestResponseEndpoint) -> Response:
     request_id: str = str(uuid4())
-    response: Response = await call_next(request)
+    with trace_operation("masar.http.request", SpanKind.SERVER) as span:
+        span.set_attribute("masar.request.id", request_id)
+        span.set_attribute("http.request.method", request.method)
+        response: Response = await call_next(request)
+        route = getattr(request.scope.get("route"), "path", None)
+        if route is not None:
+            span.set_attribute("http.route", route)
+            span.update_name(f"{request.method} {route}")
+        span.set_attribute("http.response.status_code", response.status_code)
+        if response.status_code >= 500:
+            span.set_status(StatusCode.ERROR)
+        trace_id = f"{span.get_span_context().trace_id:032x}"
     response.headers["X-Request-ID"] = request_id
     logger.info("Web request", extra={
-        "request_id": request_id, "path": request.url.path,
+        "request_id": request_id, "trace_id": trace_id, "route": route,
         "method": request.method, "status": response.status_code,
     })
     return response

@@ -1,0 +1,295 @@
+country_iso3,country_name,year,indicator_code,indicator_name,value
+ARE,United Arab Emirates,2022,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.7
+ARE,United Arab Emirates,2022,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),4.1
+ARE,United Arab Emirates,2022,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.8
+ARE,United Arab Emirates,2022,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),4.0
+ARE,United Arab Emirates,2022,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),4.0
+ARE,United Arab Emirates,2022,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),4.2
+ARE,United Arab Emirates,2022,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),4.1
+ARE,United Arab Emirates,2018,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.63
+ARE,United Arab Emirates,2018,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),4.02
+ARE,United Arab Emirates,2018,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.85
+ARE,United Arab Emirates,2018,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.92
+ARE,United Arab Emirates,2018,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.96
+ARE,United Arab Emirates,2018,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),4.38
+ARE,United Arab Emirates,2018,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.96
+ARE,United Arab Emirates,2016,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.8351
+ARE,United Arab Emirates,2016,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),4.0693
+ARE,United Arab Emirates,2016,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.8938
+ARE,United Arab Emirates,2016,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.8224
+ARE,United Arab Emirates,2016,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.9418
+ARE,United Arab Emirates,2016,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),4.1342
+ARE,United Arab Emirates,2016,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.9087
+ARE,United Arab Emirates,2014,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.4198
+ARE,United Arab Emirates,2014,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.7039
+ARE,United Arab Emirates,2014,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.201
+ARE,United Arab Emirates,2014,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.4971
+ARE,United Arab Emirates,2014,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.5391
+ARE,United Arab Emirates,2014,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.9157
+ARE,United Arab Emirates,2014,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.5743
+ARE,United Arab Emirates,2012,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.61
+ARE,United Arab Emirates,2012,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.84
+ARE,United Arab Emirates,2012,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.59
+ARE,United Arab Emirates,2012,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.74
+ARE,United Arab Emirates,2012,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.78
+ARE,United Arab Emirates,2012,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),4.1
+ARE,United Arab Emirates,2012,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.81
+ARE,United Arab Emirates,2010,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.49
+ARE,United Arab Emirates,2010,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.81
+ARE,United Arab Emirates,2010,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.48
+ARE,United Arab Emirates,2010,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.53
+ARE,United Arab Emirates,2010,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.63
+ARE,United Arab Emirates,2010,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.94
+ARE,United Arab Emirates,2010,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.58
+BHR,Bahrain,2022,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.3
+BHR,Bahrain,2022,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.6
+BHR,Bahrain,2022,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.1
+BHR,Bahrain,2022,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.3
+BHR,Bahrain,2022,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.5
+BHR,Bahrain,2022,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),4.1
+BHR,Bahrain,2022,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.4
+BHR,Bahrain,2018,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),2.67
+BHR,Bahrain,2018,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),2.72
+BHR,Bahrain,2018,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.02
+BHR,Bahrain,2018,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),2.86
+BHR,Bahrain,2018,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),2.93
+BHR,Bahrain,2018,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.29
+BHR,Bahrain,2018,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.01
+BHR,Bahrain,2016,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.1411
+BHR,Bahrain,2016,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.0951
+BHR,Bahrain,2016,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.3275
+BHR,Bahrain,2016,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.383
+BHR,Bahrain,2016,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.314
+BHR,Bahrain,2016,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.5834
+BHR,Bahrain,2016,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.3248
+BHR,Bahrain,2014,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.29
+BHR,Bahrain,2014,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.04
+BHR,Bahrain,2014,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.04
+BHR,Bahrain,2014,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.04
+BHR,Bahrain,2014,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.0831
+BHR,Bahrain,2014,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),2.8
+BHR,Bahrain,2014,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.29
+BHR,Bahrain,2012,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),2.67
+BHR,Bahrain,2012,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.08
+BHR,Bahrain,2012,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),2.83
+BHR,Bahrain,2012,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),2.94
+BHR,Bahrain,2012,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.05
+BHR,Bahrain,2012,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.42
+BHR,Bahrain,2012,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.42
+BHR,Bahrain,2010,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.05
+BHR,Bahrain,2010,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.36
+BHR,Bahrain,2010,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.05
+BHR,Bahrain,2010,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.36
+BHR,Bahrain,2010,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.37
+BHR,Bahrain,2010,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.85
+BHR,Bahrain,2010,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.63
+KWT,Kuwait,2022,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.2
+KWT,Kuwait,2022,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.6
+KWT,Kuwait,2022,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.2
+KWT,Kuwait,2022,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),2.9
+KWT,Kuwait,2022,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.2
+KWT,Kuwait,2022,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),2.8
+KWT,Kuwait,2022,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.3
+KWT,Kuwait,2018,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),2.73
+KWT,Kuwait,2018,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.02
+KWT,Kuwait,2018,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),2.63
+KWT,Kuwait,2018,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),2.8
+KWT,Kuwait,2018,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),2.86
+KWT,Kuwait,2018,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.37
+KWT,Kuwait,2018,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),2.66
+KWT,Kuwait,2016,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),2.8333
+KWT,Kuwait,2016,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),2.923
+KWT,Kuwait,2016,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.6187
+KWT,Kuwait,2016,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),2.7861
+KWT,Kuwait,2016,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.1516
+KWT,Kuwait,2016,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.5076
+KWT,Kuwait,2016,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.1611
+KWT,Kuwait,2014,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),2.6947
+KWT,Kuwait,2014,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.1591
+KWT,Kuwait,2014,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),2.7591
+KWT,Kuwait,2014,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),2.9565
+KWT,Kuwait,2014,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.0113
+KWT,Kuwait,2014,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.395
+KWT,Kuwait,2014,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.1591
+KWT,Kuwait,2012,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),2.73
+KWT,Kuwait,2012,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),2.82
+KWT,Kuwait,2012,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),2.68
+KWT,Kuwait,2012,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),2.68
+KWT,Kuwait,2012,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),2.83
+KWT,Kuwait,2012,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.11
+KWT,Kuwait,2012,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),2.98
+KWT,Kuwait,2010,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.03
+KWT,Kuwait,2010,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.33
+KWT,Kuwait,2010,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.12
+KWT,Kuwait,2010,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.11
+KWT,Kuwait,2010,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.28
+KWT,Kuwait,2010,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.7
+KWT,Kuwait,2010,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.44
+OMN,Oman,2022,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.0
+OMN,Oman,2022,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.2
+OMN,Oman,2022,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.4
+OMN,Oman,2022,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.2
+OMN,Oman,2022,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.3
+OMN,Oman,2022,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.1
+OMN,Oman,2022,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.9
+OMN,Oman,2018,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),2.87
+OMN,Oman,2018,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.16
+OMN,Oman,2018,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.3
+OMN,Oman,2018,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.05
+OMN,Oman,2018,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.2
+OMN,Oman,2018,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.8
+OMN,Oman,2018,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),2.97
+OMN,Oman,2016,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),2.7647
+OMN,Oman,2016,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.4365
+OMN,Oman,2016,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.3461
+OMN,Oman,2016,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.2611
+OMN,Oman,2016,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.2343
+OMN,Oman,2016,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.4972
+OMN,Oman,2016,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.0944
+OMN,Oman,2014,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),2.6346
+OMN,Oman,2014,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),2.8846
+OMN,Oman,2014,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.4091
+OMN,Oman,2014,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),2.8374
+OMN,Oman,2014,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),2.995
+OMN,Oman,2014,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.292
+OMN,Oman,2014,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),2.8374
+OMN,Oman,2012,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.1
+OMN,Oman,2012,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),2.96
+OMN,Oman,2012,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),2.78
+OMN,Oman,2012,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),2.73
+OMN,Oman,2012,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),2.89
+OMN,Oman,2012,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.17
+OMN,Oman,2012,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),2.59
+OMN,Oman,2010,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.38
+OMN,Oman,2010,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.06
+OMN,Oman,2010,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),2.31
+OMN,Oman,2010,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),2.37
+OMN,Oman,2010,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),2.84
+OMN,Oman,2010,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.94
+OMN,Oman,2010,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),2.04
+QAT,Qatar,2022,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.1
+QAT,Qatar,2022,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.8
+QAT,Qatar,2022,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.1
+QAT,Qatar,2022,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.9
+QAT,Qatar,2022,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.5
+QAT,Qatar,2022,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.5
+QAT,Qatar,2022,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.6
+QAT,Qatar,2018,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.0
+QAT,Qatar,2018,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.38
+QAT,Qatar,2018,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.75
+QAT,Qatar,2018,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.42
+QAT,Qatar,2018,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.47
+QAT,Qatar,2018,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.7
+QAT,Qatar,2018,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.56
+QAT,Qatar,2016,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.5512
+QAT,Qatar,2016,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.568
+QAT,Qatar,2016,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.5827
+QAT,Qatar,2016,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.5437
+QAT,Qatar,2016,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.5992
+QAT,Qatar,2016,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.8325
+QAT,Qatar,2016,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.5034
+QAT,Qatar,2014,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.2068
+QAT,Qatar,2014,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.4391
+QAT,Qatar,2014,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.5503
+QAT,Qatar,2014,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.5503
+QAT,Qatar,2014,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.5167
+QAT,Qatar,2014,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.8697
+QAT,Qatar,2014,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.4697
+QAT,Qatar,2012,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.12
+QAT,Qatar,2012,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.23
+QAT,Qatar,2012,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),2.88
+QAT,Qatar,2012,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.25
+QAT,Qatar,2012,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.32
+QAT,Qatar,2012,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),4.0
+QAT,Qatar,2012,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.5
+QAT,Qatar,2010,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),2.25
+QAT,Qatar,2010,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),2.75
+QAT,Qatar,2010,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),2.92
+QAT,Qatar,2010,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),2.57
+QAT,Qatar,2010,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),2.95
+QAT,Qatar,2010,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),4.09
+QAT,Qatar,2010,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.09
+SAU,Saudi Arabia,2022,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.0
+SAU,Saudi Arabia,2022,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.6
+SAU,Saudi Arabia,2022,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.3
+SAU,Saudi Arabia,2022,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.3
+SAU,Saudi Arabia,2022,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.4
+SAU,Saudi Arabia,2022,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.6
+SAU,Saudi Arabia,2022,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.5
+SAU,Saudi Arabia,2018,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),2.66
+SAU,Saudi Arabia,2018,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.11
+SAU,Saudi Arabia,2018,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),2.99
+SAU,Saudi Arabia,2018,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),2.86
+SAU,Saudi Arabia,2018,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.01
+SAU,Saudi Arabia,2018,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.3
+SAU,Saudi Arabia,2018,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.17
+SAU,Saudi Arabia,2016,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),2.6914
+SAU,Saudi Arabia,2016,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.2354
+SAU,Saudi Arabia,2016,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.2284
+SAU,Saudi Arabia,2016,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.0025
+SAU,Saudi Arabia,2016,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.1564
+SAU,Saudi Arabia,2016,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.5328
+SAU,Saudi Arabia,2016,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.2501
+SAU,Saudi Arabia,2014,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),2.8564
+SAU,Saudi Arabia,2014,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.3422
+SAU,Saudi Arabia,2014,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),2.9321
+SAU,Saudi Arabia,2014,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.1123
+SAU,Saudi Arabia,2014,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.1484
+SAU,Saudi Arabia,2014,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.5546
+SAU,Saudi Arabia,2014,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.1493
+SAU,Saudi Arabia,2012,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),2.79
+SAU,Saudi Arabia,2012,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.22
+SAU,Saudi Arabia,2012,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.1
+SAU,Saudi Arabia,2012,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),2.99
+SAU,Saudi Arabia,2012,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.18
+SAU,Saudi Arabia,2012,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.76
+SAU,Saudi Arabia,2012,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.21
+SAU,Saudi Arabia,2010,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),2.91
+SAU,Saudi Arabia,2010,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),3.27
+SAU,Saudi Arabia,2010,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),2.8
+SAU,Saudi Arabia,2010,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.33
+SAU,Saudi Arabia,2010,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),3.22
+SAU,Saudi Arabia,2010,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),3.78
+SAU,Saudi Arabia,2010,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.32
+SGP,Singapore,2022,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),4.2
+SGP,Singapore,2022,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),4.6
+SGP,Singapore,2022,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),4.0
+SGP,Singapore,2022,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),4.4
+SGP,Singapore,2022,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),4.3
+SGP,Singapore,2022,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),4.3
+SGP,Singapore,2022,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),4.4
+SGP,Singapore,2018,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),3.89
+SGP,Singapore,2018,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),4.06
+SGP,Singapore,2018,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.58
+SGP,Singapore,2018,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),4.1
+SGP,Singapore,2018,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),4.0
+SGP,Singapore,2018,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),4.32
+SGP,Singapore,2018,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),4.08
+SGP,Singapore,2016,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),4.1789
+SGP,Singapore,2016,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),4.204
+SGP,Singapore,2016,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.9566
+SGP,Singapore,2016,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),4.0935
+SGP,Singapore,2016,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),4.1436
+SGP,Singapore,2016,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),4.3952
+SGP,Singapore,2016,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),4.0474
+SGP,Singapore,2014,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),4.0071
+SGP,Singapore,2014,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),4.2786
+SGP,Singapore,2014,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.7032
+SGP,Singapore,2014,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),3.9667
+SGP,Singapore,2014,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),4.0044
+SGP,Singapore,2014,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),4.2496
+SGP,Singapore,2014,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),3.9049
+SGP,Singapore,2012,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),4.1
+SGP,Singapore,2012,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),4.15
+SGP,Singapore,2012,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.99
+SGP,Singapore,2012,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),4.07
+SGP,Singapore,2012,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),4.13
+SGP,Singapore,2012,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),4.39
+SGP,Singapore,2012,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),4.07
+SGP,Singapore,2010,LP.LPI.CUST.XQ,LPI Customs Clearance Efficiency (1-5),4.02
+SGP,Singapore,2010,LP.LPI.INFR.XQ,LPI Trade & Transport Infrastructure (1-5),4.22
+SGP,Singapore,2010,LP.LPI.ITRN.XQ,LPI International Shipments Ease (1-5),3.86
+SGP,Singapore,2010,LP.LPI.LOGS.XQ,LPI Logistics Services Quality (1-5),4.12
+SGP,Singapore,2010,LP.LPI.OVRL.XQ,LPI Overall Score (1-5),4.09
+SGP,Singapore,2010,LP.LPI.TIME.XQ,LPI Shipment Timeliness (1-5),4.23
+SGP,Singapore,2010,LP.LPI.TRAC.XQ,LPI Track & Trace Ability (1-5),4.15
