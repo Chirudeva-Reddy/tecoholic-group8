@@ -9,6 +9,7 @@ from supplychain_copilot.tools.corridors import (
     load_corridors,
 )
 from supplychain_copilot.tools.working_calendar import load_calendars
+from supplychain_copilot.tools.uae_benchmarks import load_port_alternatives
 
 
 CALENDARS = load_calendars()
@@ -45,10 +46,31 @@ def test_corridors_ranked_by_shortage_then_cost():
     assert jebel_ali.extra_cost_aed == 0
     assert by_id["khor_fakkan"].delivered == date(2026, 10, 13)
     assert by_id["khor_fakkan"].shortage_days == pytest.approx(3)
-    assert by_id["khor_fakkan"].extra_cost_aed == pytest.approx(3000)
-    assert by_id["dwc_sea_air"].extra_cost_aed == pytest.approx(56000)
+    assert by_id["khor_fakkan"].extra_cost_aed == pytest.approx(5600)
+    assert by_id["dwc_sea_air"].extra_cost_aed is None
+    assert by_id["dwc_sea_air"].missing_inputs == ("cargo_weight_kg",)
     assert all(
         r.available and r.delivered and r.shortage_units is not None for r in results
+    )
+
+
+def test_sea_air_cost_uses_supplied_total_cargo_weight():
+    results = compare_corridors(
+        replace(SCENARIO, cargo_weight_kg=10000), CORRIDORS, CALENDARS
+    )
+    sea_air = next(result for result in results if result.corridor_id == "dwc_sea_air")
+    assert sea_air.extra_cost_aed == 90000
+    assert sea_air.missing_inputs == ()
+
+
+def test_calendar_comparator_uses_same_port_rates():
+    ports = {port.option_id: port for port in load_port_alternatives()}
+    corridors = {corridor.id: corridor for corridor in CORRIDORS}
+    assert corridors["khor_fakkan"].extra_cost_aed_per_container == (
+        2 * ports["KFK"].extra_cost_aed_per_teu
+    )
+    assert (
+        corridors["dwc_sea_air"].air_cost_aed_per_kg == ports["DWC"].air_cost_aed_per_kg
     )
 
 

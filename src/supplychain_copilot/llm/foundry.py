@@ -1,8 +1,9 @@
 from dataclasses import dataclass
 import os
+from typing import Any
 
 from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from dotenv import load_dotenv
 from openai import OpenAI
 from openai.types.responses import Response
@@ -46,12 +47,37 @@ def create_foundry_model() -> FoundryModel:
     )
 
 
+def generate_embeddings(texts: list[str]) -> list[list[float]]:
+    """Generate vectors using the resource endpoint and Entra credentials."""
+    load_dotenv()
+    endpoint = os.getenv("FOUNDRY_EMBEDDING_ENDPOINT", "").strip()
+    deployment = os.getenv("FOUNDRY_EMBEDDING_DEPLOYMENT", "").strip()
+    if not endpoint or not deployment:
+        raise FoundryConfigurationError(
+            "Set FOUNDRY_EMBEDDING_ENDPOINT and FOUNDRY_EMBEDDING_DEPLOYMENT"
+        )
+    with trace_operation("foundry.embeddings.create", SpanKind.CLIENT):
+        with DefaultAzureCredential() as credential:
+            token_provider = get_bearer_token_provider(
+                credential, "https://cognitiveservices.azure.com/.default"
+            )
+            with OpenAI(
+                base_url=endpoint, api_key=token_provider, max_retries=4
+            ) as client:
+                result = client.embeddings.create(model=deployment, input=texts)
+    return [item.embedding for item in sorted(result.data, key=lambda item: item.index)]
+
+
 def generate_foundry_response(
     instructions: str,
-    input_text: str,
+    input_text: str | list[Any],
     max_output_tokens: int,
+    **options: Any,
 ) -> Response:
-    """Generate a response with Entra authentication and metadata-only tracing."""
+    """Generate a response with Entra authentication and metadata-only tracing.
+
+    options passes Responses API settings such as tools and the output format.
+    """
     with trace_operation("foundry.responses.create", SpanKind.CLIENT) as span:
         model = create_foundry_model()
         span.set_attribute("gen_ai.provider.name", "azure.ai.openai")
@@ -62,6 +88,7 @@ def generate_foundry_response(
                 instructions=instructions,
                 input=input_text,
                 max_output_tokens=max_output_tokens,
+                **options,
             )
         if response.status is not None:
             span.set_attribute("masar.foundry.response.status", response.status)
@@ -69,5 +96,7 @@ def generate_foundry_response(
             span.set_status(StatusCode.ERROR)
         if response.usage is not None:
             span.set_attribute("gen_ai.usage.input_tokens", response.usage.input_tokens)
-            span.set_attribute("gen_ai.usage.output_tokens", response.usage.output_tokens)
+            span.set_attribute(
+                "gen_ai.usage.output_tokens", response.usage.output_tokens
+            )
         return response

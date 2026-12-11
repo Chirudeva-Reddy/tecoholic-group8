@@ -29,19 +29,25 @@ Use `npm run dev` for frontend development while the API is running on port 8000
 Inventory analysis and document excerpts use local data. Drafting a cited plan requires
 the Foundry endpoint and deployment in `.env` and Azure credentials with project access.
 
+The workspace stores each analysis as a decision record through `/api/decisions`: an immutable
+snapshot, its current Foundry draft, and the planner's reviews. Records live in one local SQLite
+file, `.masar/decisions.db` by default (`MASAR_DECISIONS_DB` overrides it), and export as a PDF
+brief in English or Arabic. The store has no sign-in, so it is for the demo only.
+
 ## Deadlines
 
-| Date | Milestone |
-|---|---|
+| Date            | Milestone                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------ |
 | Mon 30 Nov 2026 | Team (max 5) formed; problem, identified user, measurable baseline and non-AI alternative chosen |
-| Wed 2 Dec 2026 | Design review with a Dubai practitioner |
-| Sat 5 Dec 2026 | Final presentation + live demo (15–20 min per team) |
+| Wed 2 Dec 2026  | Design review with a Dubai practitioner                                                          |
+| Sat 5 Dec 2026  | Final presentation + live demo (15–20 min per team)                                              |
 
 ## Capstone requirements: check every change against these
 
 Treat these as hard requirements. Before finishing a task, say which ones the change touches and whether they are still met.
 
 ### Mandatory (project guidelines)
+
 - [ ] **Dubai-relevant problem** with an **identified user**, a **measurable baseline**, and an **ethical or non-AI alternative** (documented and compared against).
 - [ ] **Built primarily on Microsoft Foundry** (models, evaluation, tracing via Azure).
 - [ ] **At least two capability areas combined.** This project uses:
@@ -51,6 +57,7 @@ Treat these as hard requirements. Before finishing a task, say which ones the ch
 - [ ] **Every team member** documents their own contribution (`docs/contributions/<name>.md`) and presents their part of the demo on camera.
 
 ### Technical requirements (optional in the brief, adopted by this team)
+
 - [ ] **Evaluation dataset** reporting **quality, safety, latency and cost** results (`eval/datasets/`). Raw run outputs go to `eval/results/` (gitignored); commit summaries only.
 - [ ] **Content filters / guardrails**, **prompt-injection tests** (`tests/security/`), and **logs and traces** for every request.
 - [ ] **Governance docs** in `docs/governance/`:
@@ -65,7 +72,7 @@ Treat these as hard requirements. Before finishing a task, say which ones the ch
 ## Design rules
 
 - **Numbers come from tools, never from the model.** Stock levels, stockout days, costs, duties and transit times must be computed by deterministic, typed tool functions with unit tests. The model chooses the tools and explains the results.
-- **Human approval for actions.** Anything that commits money, places orders or contacts suppliers is a *recommendation* that needs approval. The agent never executes it.
+- **Human approval for actions.** Anything that commits money, places orders or contacts suppliers is a _recommendation_ that needs approval. The agent never executes it.
 - **Every factual claim about policy, contracts, customs or regulation needs a citation** from the RAG index. If no source supports it, the answer says so.
 - **Ask for missing facts instead of assuming them** (e.g. original ETA, daily demand, safety stock).
 - **Dubai specifics belong in tools and data, not in prompt prose.** Examples: alternative ports (Khalifa, Khor Fakkan, Fujairah), sea-air via DWC, free zone (JAFZA) vs mainland clearance, Ramadan/Eid demand and working hours, UAE vs KSA weekend mismatch.

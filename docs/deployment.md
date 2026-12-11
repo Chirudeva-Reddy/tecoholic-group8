@@ -33,6 +33,10 @@ az containerapp update -g $RG -n $APP --set-env-vars \
   APP_ENV=demo FOUNDRY_PROJECT_ENDPOINT=<endpoint> FOUNDRY_MODEL_DEPLOYMENT=<deployment>
 ```
 
+Decision records live in a SQLite file inside the container, so a restart or a new revision erases
+them and replicas do not share them. Keep the app at one replica for the demo. The app has no
+sign-in: anyone who can reach it can create records and spend model quota.
+
 ## GitHub OIDC identity
 
 ```bash
@@ -54,19 +58,19 @@ az role assignment create --assignee $SP --role Contributor --scope $RG_ID
 In **Settings → Environments**, create `production`, add the team as required reviewers, and add
 these **environment secrets**:
 
-| Secret | Value |
-|---|---|
-| `AZURE_CLIENT_ID` | `$SP` |
-| `AZURE_TENANT_ID` | `az account show --query tenantId -o tsv` |
-| `AZURE_SUBSCRIPTION_ID` | `az account show --query id -o tsv` |
+| Secret                  | Value                                     |
+| ----------------------- | ----------------------------------------- |
+| `AZURE_CLIENT_ID`       | `$SP`                                     |
+| `AZURE_TENANT_ID`       | `az account show --query tenantId -o tsv` |
+| `AZURE_SUBSCRIPTION_ID` | `az account show --query id -o tsv`       |
 
 In **Settings → Secrets and variables → Actions → Variables**, add these **repository variables**
 (repository level, because the job's skip check runs before it enters the environment):
 
-| Variable | Value |
-|---|---|
-| `ACR_NAME` | `$ACR` |
-| `AZURE_RESOURCE_GROUP` | `$RG` |
-| `CONTAINER_APP_NAME` | `$APP` |
+| Variable               | Value  |
+| ---------------------- | ------ |
+| `ACR_NAME`             | `$ACR` |
+| `AZURE_RESOURCE_GROUP` | `$RG`  |
+| `CONTAINER_APP_NAME`   | `$APP` |
 
 Then run **Actions → CD → Run workflow**, or push to `main`.

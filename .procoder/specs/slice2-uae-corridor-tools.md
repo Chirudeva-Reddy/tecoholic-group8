@@ -69,15 +69,16 @@ pipeline needs these tools before it can recommend anything.
   `compare_corridors(scenario, corridors, calendars) -> list[CorridorResult]`.
 - `tools/landed_cost.py`: `calculate_landed_cost(...) -> LandedCost`.
 - `tools/contract_impact.py`: `calculate_exposure(bl, contract,
-  port_arrival, port_exit, delivered, disruption_cause) -> Exposure`.
+port_arrival, port_exit, delivered, disruption_cause) -> Exposure`.
 
 ## Data
 
 - `data/synthetic/gcc_calendar.json`: weekends, holidays and Ramadan
   ranges for UAE and KSA, 2026-2027. Islamic dates are approximate
   (moon-sighting dependent) and labelled so.
-- `data/synthetic/uae_corridors.json`: per-corridor sea delta, dwell,
-  clearance working days, inland days, cost per container, Hormuz flag.
+- `data/synthetic/uae_port_alternatives.csv`: port transit, dwell,
+  inland, cost per TEU or kilogram, and Hormuz assumptions shared by both
+  comparators. The calendar comparator adds one UAE clearance working day.
 - General customs duty (5%) and VAT (5%) rates are constants in
   `tools/landed_cost.py` with their legal source named beside them.
 
@@ -102,26 +103,25 @@ pipeline needs these tools before it can recommend anything.
 ## Acceptance criteria
 
 - [ ] [S-1] `tests/unit/test_calendar.py::test_weekend_mismatch_between_uae_and_ksa`, run by `procoder test`: 2 working days from a Wednesday end Friday
-  in UAE and Sunday in KSA; fails if the weekends are swapped or ignored.
+      in UAE and Sunday in KSA; fails if the weekends are swapped or ignored.
 - [ ] [S-1] `tests/unit/test_calendar.py::test_holiday_skipped_and_ramadan_counts_three_quarters`, run by `procoder test`; fails if holidays count as working days or
-  Ramadan capacity is ignored.
+      Ramadan capacity is ignored.
 - [ ] [S-1] `tests/unit/test_calendar.py::test_date_outside_coverage_raises`, run by `procoder test`; fails if uncovered dates are treated as
-  working days.
-- [ ] [S-2] `tests/unit/test_corridors.py::test_corridors_ranked_by_shortage_then_cost`, run by `procoder test`; fails if any corridor lacks arrival, cost
-  or shortage days, or the order differs.
+      working days.
+- [ ] [S-2] `tests/unit/test_corridors.py::test_corridors_ranked_by_shortage_then_cost`, run by `procoder test`; fails if arrival, shortage or the order differs, or missing sea-air weight is not reported.
 - [ ] [S-2] `tests/unit/test_corridors.py::test_hormuz_closure_marks_gulf_ports_unavailable`, run by `procoder test`; fails if Jebel Ali or Khalifa stay
-  available or the east-coast options disappear.
+      available or the east-coast options disappear.
 - [ ] [S-3] `tests/unit/test_landed_cost.py::test_mainland_duty_and_vat` and `::test_free_zone_defers_duty_and_vat`, run by `procoder test`; fail if duty is not 5% of CIF, VAT
-  not 5% of CIF plus duty, or JAFZA storage is charged.
+      not 5% of CIF plus duty, or JAFZA storage is charged.
 - [ ] [S-4] `tests/unit/test_contract_impact.py::test_demurrage_beyond_free_time`, run by `procoder test`; fails if demurrage is charged at
-  exactly free time or not multiplied by containers.
+      exactly free time or not multiplied by containers.
 - [ ] [S-4] `tests/unit/test_contract_impact.py::test_destination_charges_payer_by_incoterm`, run by `procoder test`; fails if DDP/DPU are billed to the
-  buyer, DAP is not flagged for review, or an unknown Incoterm is accepted.
+      buyer, DAP is not flagged for review, or an unknown Incoterm is accepted.
 - [ ] [S-4] `tests/unit/test_contract_impact.py::test_penalty_grace_cap_and_force_majeure_flag`, run by `procoder test`; fails if grace or cap is ignored or
-  force majeure zeroes the penalty.
+      force majeure zeroes the penalty.
 - [ ] [S-1] [S-2] [S-3] [S-4] `test_invalid_inputs_raise` in each of the four test files, run by
-  `procoder test`; fails if a negative, non-finite or unknown input is
-  accepted.
+      `procoder test`; fails if a negative, non-finite or unknown input is
+      accepted.
 
 ## Open questions
 

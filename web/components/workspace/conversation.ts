@@ -1,22 +1,22 @@
-import type { Language } from '../../copy';
-import type { Evidence, Scenario } from './api';
+import type { DecisionRecord, Facts } from "./api";
 
-export type Decision = 'approve' | 'hold' | 'escalate';
-export type Reviews = Partial<Record<number, Decision>>;
-export type Plan =
-  | { phase: 'idle' | 'loading' }
-  | { phase: 'error'; unavailable: boolean }
-  | { phase: 'ready'; answer: string; language: Language; reviews: Reviews };
-export type Turn = { id: number; scenario: Scenario; productName: string } & (
-  | { phase: 'loading' | 'error' }
-  | { phase: 'ready'; evidence: Evidence; plan: Plan }
+export type DraftState = "idle" | "loading" | "error" | "unavailable";
+export type Turn = { id: number; facts: Facts; productName: string } & (
+  | { phase: "loading" | "error" }
+  | { phase: "ready"; record: DecisionRecord; draft: DraftState }
 );
+export type ReadyTurn = Extract<Turn, { phase: "ready" }>;
 
-export function draftLines(answer: string): string[] {
-  const supplierAppendix = '\n\nSupplier directory matches (availability unconfirmed):';
-  return answer.split(supplierAppendix, 1)[0].split('\n');
+const storageKey = "masar-decisions";
+
+/** Decisions live on the server. This browser only remembers the last few it opened. */
+export function rememberedDecisions(): string[] {
+  const saved: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+  return Array.isArray(saved)
+    ? saved.filter((id): id is string => typeof id === "string")
+    : [];
 }
 
-export function actionText(line: string): string | undefined {
-  return line.match(/^\s*(?:[-*+•]|[\d٠-٩۰-۹]+[.)\-])\s+(\S.*)$/u)?.[1];
+export function rememberDecisions(ids: string[]): void {
+  localStorage.setItem(storageKey, JSON.stringify(ids.slice(-5)));
 }
