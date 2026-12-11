@@ -1,0 +1,65 @@
+{
+  "label": "SYNTHETIC planning estimates for the Masar capstone, not live freight quotes. Offsets are days relative to the base date; costs are extra AED per 40ft container versus the original Jebel Ali plan.",
+  "corridors": [
+    {
+      "id": "jebel_ali_wait",
+      "name": "Wait for Jebel Ali berth",
+      "mode": "sea",
+      "inside_hormuz": true,
+      "base": "delayed_eta",
+      "offset_days": 0,
+      "dwell_days": 2,
+      "clearance_working_days": 1,
+      "inland_days": 1,
+      "extra_cost_aed_per_container": 0
+    },
+    {
+      "id": "khalifa",
+      "name": "Divert to Khalifa Port (Abu Dhabi), truck to Dubai",
+      "mode": "sea",
+      "inside_hormuz": true,
+      "base": "original_eta",
+      "offset_days": 1,
+      "dwell_days": 2,
+      "clearance_working_days": 1,
+      "inland_days": 2,
+      "extra_cost_aed_per_container": 1800
+    },
+    {
+      "id": "khor_fakkan",
+      "name": "Divert to Khor Fakkan (east coast), truck to Dubai",
+      "mode": "sea",
+      "inside_hormuz": false,
+      "base": "original_eta",
+      "offset_days": -1,
+      "dwell_days": 2,
+      "clearance_working_days": 1,
+      "inland_days": 1,
+      "extra_cost_aed_per_container": 1500
+    },
+    {
+      "id": "fujairah",
+      "name": "Divert to Fujairah (east coast), truck to Dubai",
+      "mode": "sea",
+      "inside_hormuz": false,
+      "base": "original_eta",
+      "offset_days": -1,
+      "dwell_days": 3,
+      "clearance_working_days": 1,
+      "inland_days": 1,
+      "extra_cost_aed_per_container": 2200
+    },
+    {
+      "id": "dwc_sea_air",
+      "name": "Sea-air via transhipment hub, air into Dubai World Central",
+      "mode": "sea_air",
+      "inside_hormuz": false,
+      "base": "decision_date",
+      "offset_days": 4,
+      "dwell_days": 0,
+      "clearance_working_days": 1,
+      "inland_days": 1,
+      "extra_cost_aed_per_container": 28000
+    }
+  ]
+}

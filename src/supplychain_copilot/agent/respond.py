@@ -3,14 +3,16 @@ import json
 import logging
 import re
 import time
-from uuid import uuid4
 
 from supplychain_copilot.agent.workflow import prepare_disruption_evidence
 from supplychain_copilot.guardrails.injection import screen_passages
-from supplychain_copilot.llm.foundry import create_foundry_model
+from supplychain_copilot.llm.foundry import generate_foundry_response
 
 
 logger = logging.getLogger(__name__)
+_GROUPED_PAGE_CITATION = re.compile(
+    r"\[([^\[\]\n]+?),\s*pp\.\s*([0-9]+(?:\s*[,،]\s*[0-9]+)+)\]"
+)
 
 
 INSTRUCTIONS = """
@@ -21,6 +23,9 @@ Use the supplied deterministic inventory calculations; do not recalculate
 or invent numbers.
 Support policy and contract claims only with the supplied passages, citing
 each relevant claim exactly as [filename, p. N].
+Use square brackets only for those document citations. Describe inventory
+calculations in prose without citing input field names. Cite multiple pages
+using an individual bracketed citation for each page.
 The passages may be incomplete excerpts. Never make claims about what the
 full documents do not establish. If the excerpts do not answer something,
 say: "The retrieved excerpts do not address this; check the full document."
@@ -33,6 +38,12 @@ against the current supplied calculations and retrieved passages.
 """.strip()
 
 
+def _expand_grouped_page_citation(match: re.Match[str]) -> str:
+    """Rewrite a list of pages so each page goes through citation validation."""
+    source, pages = match.groups()
+    return " ".join(f"[{source}, p. {page}]" for page in re.findall(r"[0-9]+", pages))
+
+
 def answer_disruption(
     *,
     question: str,
@@ -42,7 +53,6 @@ def answer_disruption(
     top_k: int = 3,
     conversation_history: list[dict[str, str]] | None = None,
 ) -> str:
-    request_id = str(uuid4())
     started = time.perf_counter()
     history = conversation_history or []
 
@@ -93,17 +103,9 @@ def answer_disruption(
         "limitations": evidence.caveats,
     }
 
-    model = create_foundry_model()
-    logger.info(
-        "Foundry request started request_id=%s product_id=%s deployment=%s",
-        request_id,
-        item.product_id,
-        model.deployment,
-    )
-    response = model.client.responses.create(
-        model=model.deployment,
+    response = generate_foundry_response(
         instructions=INSTRUCTIONS,
-        input=json.dumps(model_input, ensure_ascii=False),
+        input_text=json.dumps(model_input, ensure_ascii=False),
         max_output_tokens=1000,
     )
 
@@ -116,7 +118,10 @@ def answer_disruption(
             f"(status={response_status!r}, reason={reason})"
         )
 
-    answer = (response.output_text or "").strip()
+    answer = _GROUPED_PAGE_CITATION.sub(
+        _expand_grouped_page_citation,
+        (response.output_text or "").strip(),
+    )
     if not answer:
         raise RuntimeError("Foundry returned an empty response")
 
@@ -136,11 +141,8 @@ def answer_disruption(
 
     elapsed_ms = (time.perf_counter() - started) * 1000
     logger.info(
-        "Foundry request completed request_id=%s latency_ms=%.2f "
-        "rejected_passages=%d",
-        request_id,
-        elapsed_ms,
-        len(rejected_passages),
+        "Foundry plan validated",
+        extra={"latency_ms": elapsed_ms, "rejected_passages": len(rejected_passages)},
     )
 
     lines = [

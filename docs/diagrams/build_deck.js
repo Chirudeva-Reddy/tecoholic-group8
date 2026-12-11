@@ -109,7 +109,7 @@ pres.addSection({ title: "Design" });
     T(s, sub, { x: x + 0.08, y: yy + (hh > 1 ? 0.66 : 0.4), w: ww - 0.16, h: hh > 1 ? 0.5 : 0.28, fontSize: 10.5, color: MUTED, align: "center" });
   };
   let x = 0.6;
-  node(x, C.background2, GREY, "Planner", "CLI chat"); x += w + gap;
+  node(x, C.background2, GREY, "Planner", "Web workspace"); x += w + gap;
   arrow(s, x - gap, y + h / 2, x, y + h / 2);
   node(x, AMBER_T, AMBER, "Intent router", "Disruption or sourcing?"); x += w + gap;
   // tools stack
@@ -202,6 +202,75 @@ pres.addSection({ title: "Safety" });
   T(s, "Tested in tests/security: injected passages are excluded before they reach the model. Every Foundry call is logged with a request ID and latency.", { x: 0.6, y: 6.1, w: 12.1, h: 0.5, fontSize: 12, color: MUTED });
 }
 
+// ---------- 7. Front end ----------
+pres.addSection({ title: "Implementation" });
+{
+  const s = content("Implementation", "Front end · Masar web workspace", "Planners work in a bilingual browser workspace");
+  // the planner's four steps, from docs/diagrams/demo-workflow.mmd
+  const steps = [["1", "Enter disruption", "Pick a product, enter the delay"], ["2", "Review evidence", "Stock exposure, cited excerpts, suppliers"], ["3", "Draft plan", "Cited plan from Microsoft Foundry"], ["4", "Planner decides", "Recommendations need approval"]];
+  const w = 2.8, gap = 0.3;
+  steps.forEach(([num, head, sub], i) => {
+    const x = 0.6 + i * (w + gap);
+    const human = i === 3, model = i === 2;
+    box(s, x, 1.95, w, 1.6, human ? C.background2 : model ? AMBER_T : TEAL_T, `step ${num}`, human ? GREY : model ? AMBER : TEAL);
+    T(s, num, { x: x + 0.25, y: 2.08, w: 0.6, h: 0.5, fontSize: 26, bold: true, color: human ? INK : model ? AMBER : TEAL });
+    T(s, head, { x: x + 0.25, y: 2.6, w: w - 0.5, h: 0.35, fontSize: 16, bold: true });
+    T(s, sub, { x: x + 0.25, y: 2.97, w: w - 0.5, h: 0.5, fontSize: 12, color: MUTED });
+    if (i < 3) arrow(s, x + w, 2.75, x + w + gap, 2.75);
+  });
+  // left: what the browser does
+  box(s, 0.6, 3.85, 5.9, 2.4, C.background2, "web stack");
+  T(s, "IN THE BROWSER", { x: 0.9, y: 4.05, w: 5.3, h: 0.3, fontSize: 11, bold: true, color: MUTED, charSpacing: 2 });
+  s.addText([
+    "React 19 + TypeScript, built with Vite",
+    "English and Arabic with right-to-left layout",
+    "Landing page plus /workspace for the analysis",
+    "Synthetic data and AI-generated imagery are labelled",
+  ].map((t, j, a) => ({ text: t, options: { bullet: true, breakLine: j < a.length - 1 } })),
+  { isTextBox: true, x: 0.9, y: 4.45, w: 5.4, h: 1.7, fontSize: 13, color: INK, margin: 0, valign: "top", paraSpaceAfter: 6 });
+  // right: typed API
+  box(s, 6.83, 3.85, 5.9, 2.4, TEAL_T, "typed api");
+  T(s, "TYPED FASTAPI BACKEND", { x: 7.13, y: 4.05, w: 5.3, h: 0.3, fontSize: 11, bold: true, color: TEAL, charSpacing: 2 });
+  [["GET  /api/products", "Products in the synthetic inventory"], ["POST /api/evidence", "Tool results, screened citations, suppliers"], ["POST /api/plan", "Foundry-drafted plan in English or Arabic"]].forEach(([route, what], i) => {
+    const y = 4.45 + i * 0.55;
+    T(s, route, { x: 7.13, y, w: 2.5, h: 0.3, fontSize: 12, bold: true, fontFace: "Courier New" });
+    T(s, what, { x: 9.6, y, w: 2.95, h: 0.45, fontSize: 12, color: MUTED });
+  });
+  T(s, "The browser shows tool results; it never calculates them. Every request is logged with a request ID.", { x: 0.6, y: 6.4, w: 12.1, h: 0.35, fontSize: 12, color: MUTED });
+}
+
+// ---------- 8. CI/CD ----------
+{
+  const s = content("Implementation", "CI/CD · GitHub Actions", "Every change is tested and scanned before it ships");
+  // CI jobs → container smoke test → CD stages
+  const lane = (y, label, col) => T(s, label, { x: 0.6, y, w: 8, h: 0.3, fontSize: 11, bold: true, color: col, charSpacing: 2 });
+  lane(1.9, "CI · EVERY PUSH AND PULL REQUEST", TEAL);
+  const ci = [["Lint", "ruff"], ["Test", "pytest: unit + security"], ["Security", "gitleaks · pip-audit · npm audit"], ["Build", "Python package, web demo, Docker image"]];
+  const w = 2.8, gap = 0.3;
+  ci.forEach(([head, sub], i) => {
+    const x = 0.6 + i * (w + gap);
+    box(s, x, 2.25, w, 1.15, TEAL_T, `ci ${head}`, TEAL);
+    T(s, head, { x: x + 0.25, y: 2.38, w: w - 0.5, h: 0.35, fontSize: 16, bold: true });
+    T(s, sub, { x: x + 0.25, y: 2.75, w: w - 0.5, h: 0.55, fontSize: 12, color: MUTED });
+  });
+  // ponytail: no arrows here: lint, test and security run in parallel and the caption says build waits for lint and test
+  T(s, "Lint, test and security run in parallel; build waits for lint and test, then smoke-tests the container.", { x: 0.6, y: 3.5, w: 12.1, h: 0.3, fontSize: 11, color: MUTED });
+  lane(4.0, "CD · MAIN, AFTER CI PASSES", AMBER);
+  const cd = [["Reviewer approves", "production environment gate", C.background2, GREY], ["OIDC sign-in", "No Azure password stored in GitHub", AMBER_T, AMBER], ["Build in ACR", "Image tagged with the commit SHA", AMBER_T, AMBER], ["Container Apps", "Roll out, then smoke-test the live URL", AMBER_T, AMBER]];
+  cd.forEach(([head, sub, fill, line], i) => {
+    const x = 0.6 + i * (w + gap);
+    box(s, x, 4.35, w, 1.15, fill, `cd ${head}`, line);
+    T(s, head, { x: x + 0.25, y: 4.48, w: w - 0.5, h: 0.35, fontSize: 16, bold: true });
+    T(s, sub, { x: x + 0.25, y: 4.85, w: w - 0.5, h: 0.55, fontSize: 12, color: MUTED });
+    if (i < 3) arrow(s, x + w, 4.92, x + w + gap, 4.92);
+  });
+  [["Pinned actions", "Third-party actions pinned to commit SHAs"], ["Least privilege", "Read-only token; deploy job alone may request OIDC"], ["Non-root image", "Node builds the site, Python 3.11 serves it"]].forEach(([k, v], i) => {
+    const x = 0.6 + i * 4.1;
+    T(s, k, { x, y: 5.75, w: 3.85, h: 0.32, fontSize: 14, bold: true });
+    T(s, v, { x, y: 6.07, w: 3.85, h: 0.5, fontSize: 12, color: MUTED });
+  });
+}
+
 // ---------- 7. Evaluation ----------
 pres.addSection({ title: "Results" });
 {
@@ -241,8 +310,8 @@ pres.addSection({ title: "Results" });
 pres.addSection({ title: "Conclusion" });
 {
   const s = content("Conclusion", "Status & next steps", "Working end to end; Dubai depth comes next");
-  [["Built", TEAL_T, TEAL, ["Inventory, retrieval and supplier tools", "Foundry-backed answers with citation check", "Injection screen + security tests", "Local evaluation: 3 / 3 pass"]],
-   ["Next · by 5 Dec", AMBER_T, AMBER, ["Port alternatives: Khalifa, Khor Fakkan, Fujairah", "Arabic retrieval and answers", "Foundry evaluation of generated answers", "API, container and CI"]],
+  [["Built", TEAL_T, TEAL, ["Inventory, retrieval and supplier tools", "Foundry-backed answers with citation check", "Injection screen + security tests", "Local evaluation: 3 / 3 pass", "Bilingual web workspace + typed API", "CI/CD to Azure Container Apps"]],
+   ["Next · by 5 Dec", AMBER_T, AMBER, ["Port alternatives: Khalifa, Khor Fakkan, Fujairah", "Arabic retrieval", "Foundry evaluation of generated answers"]],
    ["Governance", C.background2, INK, ["UAE AI Charter risk register", "PDPL data-handling note", "System card + oversight design"]]].forEach(([head, fill, col, items], i) => {
     const x = 0.6 + i * 4.1, w = 3.85;
     box(s, x, 1.95, w, 3.75, fill, head);

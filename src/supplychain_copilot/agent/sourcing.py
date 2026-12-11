@@ -2,10 +2,9 @@ import json
 import logging
 import re
 import time
-from uuid import uuid4
 
 from supplychain_copilot.guardrails.injection import screen_passages
-from supplychain_copilot.llm.foundry import create_foundry_model
+from supplychain_copilot.llm.foundry import generate_foundry_response
 from supplychain_copilot.rag.documents import load_document_chunks
 from supplychain_copilot.rag.retrieval import retrieve
 from supplychain_copilot.tools.suppliers import (
@@ -69,7 +68,6 @@ def answer_supplier_sourcing(
     top_k: int = 5,
 ) -> str:
     """Summarize cited contract guidance and list synthetic directory matches."""
-    request_id = str(uuid4())
     started = time.perf_counter()
     history = conversation_history or []
 
@@ -102,16 +100,9 @@ def answer_supplier_sourcing(
         ],
     }
 
-    model = create_foundry_model()
-    logger.info(
-        "Supplier sourcing request started request_id=%s product=%s",
-        request_id,
-        product,
-    )
-    response = model.client.responses.create(
-        model=model.deployment,
+    response = generate_foundry_response(
         instructions=INSTRUCTIONS,
-        input=json.dumps(model_input, ensure_ascii=False),
+        input_text=json.dumps(model_input, ensure_ascii=False),
         max_output_tokens=700,
     )
 
@@ -144,12 +135,12 @@ def answer_supplier_sourcing(
 
     elapsed_ms = (time.perf_counter() - started) * 1000
     logger.info(
-        "Supplier sourcing request completed request_id=%s latency_ms=%.2f "
-        "candidate_count=%d rejected_passages=%d",
-        request_id,
-        elapsed_ms,
-        len(candidates),
-        len(rejected_passages),
+        "Supplier sourcing response validated",
+        extra={
+            "latency_ms": elapsed_ms,
+            "candidate_count": len(candidates),
+            "rejected_passages": len(rejected_passages),
+        },
     )
 
     lines = [

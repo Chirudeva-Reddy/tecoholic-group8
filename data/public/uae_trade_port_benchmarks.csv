@@ -1,0 +1,15 @@
+source,entity,period,metric,unit,value,source_url
+World Bank WITS (UNSD Comtrade),United Arab Emirates (ARE),2023,Merchandise Exports,USD Millions,570245,https://wits.worldbank.org/countrysnapshot/ARE
+World Bank WITS (UNSD Comtrade),United Arab Emirates (ARE),2023,Merchandise Imports,USD Millions,470536,https://wits.worldbank.org/countrysnapshot/ARE
+World Bank WITS (UNSD Comtrade),United Arab Emirates (ARE),2023,Total Merchandise Trade,USD Millions,1040781,https://wits.worldbank.org/countrysnapshot/ARE
+World Bank WITS,United Arab Emirates (ARE),2023,Applied Tariff Simple Average,Percent,3.95,https://wits.worldbank.org/countrysnapshot/ARE
+World Bank WITS,United Arab Emirates (ARE),2023,Applied Tariff Weighted Average,Percent,2.78,https://wits.worldbank.org/countrysnapshot/ARE
+World Bank WITS,United Arab Emirates (ARE),2023,Duty-Free Tariff Lines Share,Percent,27.04,https://wits.worldbank.org/countrysnapshot/ARE
+World Bank WITS,United Arab Emirates (ARE),2023,Duty-Free Imports,USD Thousands,164862153.81,https://wits.worldbank.org/countrysnapshot/ARE
+World Bank WITS,United Arab Emirates (ARE),2023,Imports of Goods and Services,Percent of GDP,93.72,https://wits.worldbank.org/countrysnapshot/ARE
+World Bank WITS,United Arab Emirates (ARE),2023,Exports of Goods and Services,Percent of GDP,108.61,https://wits.worldbank.org/countrysnapshot/ARE
+World Bank WITS,United Arab Emirates (ARE),2023,Trade Balance,USD Millions,76550.00,https://wits.worldbank.org/countrysnapshot/ARE
+DP World,Jebel Ali Port (UAE),2024-07,Monthly Container Throughput Record,TEU,1400000,https://www.dpworld.com/en/news/releases/uae/jebel-ali-port-hits-new-monthly-container-handling-record
+DP World,Jebel Ali Port (UAE),2024-1H,Half-Year Container Throughput,TEU,7300000,https://www.dpworld.com/en/news/releases/uae/jebel-ali-port-hits-new-monthly-container-handling-record
+DP World,Jebel Ali Port (UAE),2025-Q2,Quarterly Container Throughput,TEU,3800000,https://dpw-p-001.sitecorecontenthub.cloud/api/public/content/725af87634d64fe9aacf36767b496d14?v=be31d9ef
+DP World,Jebel Ali Port (UAE),2025-1H,Half-Year Container Throughput,TEU,7774000,https://dpw-p-001.sitecorecontenthub.cloud/api/public/content/725af87634d64fe9aacf36767b496d14?v=be31d9ef
