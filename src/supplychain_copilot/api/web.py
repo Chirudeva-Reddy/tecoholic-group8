@@ -1,21 +1,21 @@
 """Serve the Masar workspace and its synthetic disruption workflow."""
 
 import logging
-import os
 from pathlib import Path
 from typing import Literal
 from uuid import uuid4
 
-from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, Response
 from starlette.middleware.base import RequestResponseEndpoint
 from typing_extensions import TypedDict  # pydantic rejects typing.TypedDict on Python < 3.12
 from fastapi.staticfiles import StaticFiles
+from anthropic import APIError as AnthropicAPIError
 from openai import APIError
 from pydantic import BaseModel, ConfigDict, Field
 
 from supplychain_copilot.agent.respond import answer_disruption
+from supplychain_copilot.config import get_settings
 from supplychain_copilot.agent.workflow import (
     UaeContext,
     prepare_disruption_evidence,
@@ -124,9 +124,8 @@ def evidence(scenario: EvidenceRequest) -> Evidence:
 @app.post("/api/plan")
 def plan(scenario: PlanRequest, request: Request) -> dict[str, str]:
     """Ask the existing Foundry workflow to draft a cited recommendation."""
-    load_dotenv()
-    if not os.getenv("FOUNDRY_PROJECT_ENDPOINT") or not os.getenv("FOUNDRY_MODEL_DEPLOYMENT"):
-        raise HTTPException(503, "Configure the Microsoft Foundry endpoint and model deployment in .env.")
+    if not get_settings().foundry_configured:
+        raise HTTPException(503, "Configure the Microsoft Foundry resource and model deployment in .env.")
     language: str = "Arabic" if scenario.language == "ar" else "English"
     try:
         answer: str = answer_disruption(
@@ -137,7 +136,7 @@ def plan(scenario: PlanRequest, request: Request) -> dict[str, str]:
         )
     except LookupError as error:
         raise HTTPException(404, "Product was not found in the synthetic inventory.") from error
-    except (APIError, RuntimeError, ValueError) as error:
+    except (APIError, AnthropicAPIError, RuntimeError, ValueError) as error:
         logger.exception("Foundry plan failed", extra={"product_id": scenario.product, "path": request.url.path})
         raise HTTPException(502, "Foundry could not return a verified plan. Check the server logs.") from error
     return {"answer": answer}

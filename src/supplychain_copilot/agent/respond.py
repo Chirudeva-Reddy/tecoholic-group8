@@ -7,7 +7,7 @@ from uuid import uuid4
 
 from supplychain_copilot.agent.workflow import prepare_disruption_evidence
 from supplychain_copilot.guardrails.injection import screen_passages
-from supplychain_copilot.llm.foundry import create_foundry_model
+from supplychain_copilot.llm.gateway import create_chat_model
 
 
 logger = logging.getLogger(__name__)
@@ -93,32 +93,19 @@ def answer_disruption(
         "limitations": evidence.caveats,
     }
 
-    model = create_foundry_model()
+    model = create_chat_model()
     logger.info(
         "Foundry request started request_id=%s product_id=%s deployment=%s",
         request_id,
         item.product_id,
         model.deployment,
     )
-    response = model.client.responses.create(
-        model=model.deployment,
-        instructions=INSTRUCTIONS,
-        input=json.dumps(model_input, ensure_ascii=False),
-        max_output_tokens=1000,
+    run = model.run(
+        system=INSTRUCTIONS,
+        user=json.dumps(model_input, ensure_ascii=False),
+        max_tokens=4000,
     )
-
-    response_status = getattr(response, "status", None)
-    if response_status != "completed":
-        details = getattr(response, "incomplete_details", None)
-        reason = getattr(details, "reason", "unknown")
-        raise RuntimeError(
-            f"Foundry response did not complete "
-            f"(status={response_status!r}, reason={reason})"
-        )
-
-    answer = (response.output_text or "").strip()
-    if not answer:
-        raise RuntimeError("Foundry returned an empty response")
+    answer = run.text
 
     allowed_citations = {passage.citation for passage in safe_passages}
     answer_citations = set(re.findall(r"\[([^\]]+)\]", answer))

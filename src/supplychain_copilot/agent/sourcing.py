@@ -5,7 +5,7 @@ import time
 from uuid import uuid4
 
 from supplychain_copilot.guardrails.injection import screen_passages
-from supplychain_copilot.llm.foundry import create_foundry_model
+from supplychain_copilot.llm.gateway import create_chat_model
 from supplychain_copilot.rag.documents import load_document_chunks
 from supplychain_copilot.rag.retrieval import retrieve
 from supplychain_copilot.tools.suppliers import (
@@ -102,31 +102,17 @@ def answer_supplier_sourcing(
         ],
     }
 
-    model = create_foundry_model()
+    model = create_chat_model()
     logger.info(
         "Supplier sourcing request started request_id=%s product=%s",
         request_id,
         product,
     )
-    response = model.client.responses.create(
-        model=model.deployment,
-        instructions=INSTRUCTIONS,
-        input=json.dumps(model_input, ensure_ascii=False),
-        max_output_tokens=700,
-    )
-
-    response_status = getattr(response, "status", None)
-    if response_status != "completed":
-        details = getattr(response, "incomplete_details", None)
-        reason = getattr(details, "reason", "unknown")
-        raise RuntimeError(
-            f"Foundry response did not complete "
-            f"(status={response_status!r}, reason={reason})"
-        )
-
-    answer = (response.output_text or "").strip()
-    if not answer:
-        raise RuntimeError("Foundry returned an empty response")
+    answer = model.run(
+        system=INSTRUCTIONS,
+        user=json.dumps(model_input, ensure_ascii=False),
+        max_tokens=4000,
+    ).text
 
     allowed_citations = {passage.citation for passage in safe_passages}
     answer_citations = set(re.findall(r"\[([^\]]+)\]", answer))
