@@ -409,11 +409,13 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
     const s = pres.addSlide({ masterName: "PLAIN", sectionTitle: "Conclusion" });
     s.anim = [];
     motif(s);
-    T(s, "Which disruption takes your team the most time today?", { x: 0.6, y: 1.2, w: 12.1, h: 3.6, fontSize: 60, fontFace: F.ask, bold: true, valign: "middle", objectName: "ask q" });
+    T(s, "Thank you", { x: 0.6, y: 1.3, w: 12.1, h: 2.6, fontSize: 110, fontFace: F.ask, bold: true, valign: "middle", objectName: "ask q" });
     A(s, "ask q", "zoom", 100, 1000);
+    T(s, "Our question for you: which disruption takes your team the most time today?", { x: 0.6, y: 4.2, w: 9.5, h: 0.9, fontSize: S_TITLE - 6, fontFace: F.body, color: GREY, objectName: "ask sub" });
+    A(s, "ask sub", "fade", 700, 600);
     T(s, "Group 8: Mehul Gupta, Chirudeva Reddy, Vania Roy, Ankitha Gupta", { x: 0.6, y: 6.3, w: 12, h: 0.35, fontSize: S_SMALL, color: GREY, objectName: "team" });
     A(s, "team", "fade", 800, 500);
-    s.addNotes("End on the question to the practitioner. Then show the live demo.");
+    s.addNotes("Thank the panel. Ask the practitioner the question, then show the live demo.");
   }
 
   const out = process.argv[2] || "Tecoholic-MetaMinds.pptx";
