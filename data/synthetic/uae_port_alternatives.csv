@@ -1,0 +1,6 @@
+option_id,name,emirate,mode,inside_strait_of_hormuz,extra_transit_days,port_dwell_days,inland_transfer_days,extra_cost_aed_per_teu,air_cost_aed_per_kg,description,data_classification
+JEA,Jebel Ali Port,Dubai,sea,yes,0,2,0.5,0,0,Planned discharge port next to JAFZA; baseline for every comparison,synthetic
+KHP,Khalifa Port,Abu Dhabi,sea,yes,0.5,2,1,900,0,Divert to Khalifa Port (KIZAD) and truck about 100 km to Dubai,synthetic
+KFK,Khor Fakkan Port,Sharjah,sea,no,-1,2,1,1400,0,East-coast port outside the Strait of Hormuz; truck across the Hajar mountains to Dubai,synthetic
+FJR,Port of Fujairah,Fujairah,sea,no,-1,3,1,1500,0,East-coast port outside the Strait of Hormuz with fewer mainline container calls,synthetic
+DWC,Sea-air via DWC,Dubai,sea-air,no,-2,1,1,0,9,Discharge at an Indian Ocean hub and fly into Al Maktoum International (DWC); priced per kg,synthetic
