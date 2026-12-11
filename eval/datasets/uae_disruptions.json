@@ -1,0 +1,137 @@
+{
+    "name": "uae-disruption-scenarios",
+    "version": 1,
+    "classification": "synthetic",
+    "description": "Synthetic UAE disruption scenarios. Inventory, suppliers and port parameters are synthetic (data/synthetic); tariff benchmarks are public World Bank data (data/public). Expected values are pinned to the committed data and must be recomputed if either changes.",
+    "data_sources": [
+        "data/synthetic/inventory.xlsx",
+        "data/synthetic/uae_port_alternatives.csv",
+        "data/public/uae_trade_port_tariffs.csv",
+        "data/policies/uae_import_operations_guidance.pdf"
+    ],
+    "scenarios": [
+        {
+            "id": "jafza-customs-hold-phone-chargers-tariff",
+            "question": "Our phone charger consignment is on a customs hold in JAFZA for 8 days. Can we count the stock held in JAFZA as available on the mainland, and how sensitive is landed cost to customs duty?",
+            "product": "PRD-034",
+            "arrival_delay_days": 8,
+            "expected_stock_at_arrival": 0,
+            "expected_shortage_units": 6,
+            "expected_citations": [
+                "uae_import_operations_guidance.pdf, p. 2"
+            ],
+            "tariff": {
+                "cif_value_aed": 85000,
+                "expected_benchmark_year": 2021,
+                "expected_duty_at_simple_mean": 3493.5,
+                "expected_duty_at_weighted_mean": 2235.5
+            }
+        },
+        {
+            "id": "jebel-ali-congestion-khalifa-reroute-frozen-poultry",
+            "question": "Jebel Ali congestion adds 7 days to our frozen poultry vessel, which is 3 days out. Should we reroute to Khalifa Port, and who must approve the diversion?",
+            "product": "PRD-027",
+            "arrival_delay_days": 7,
+            "expected_stock_at_arrival": 0,
+            "expected_shortage_units": 15,
+            "expected_citations": [
+                "uae_import_operations_guidance.pdf, p. 3"
+            ],
+            "port_diversion": {
+                "remaining_transit_days": 3,
+                "jebel_ali_delay_days": 7,
+                "teu": 2,
+                "expected_fastest_available": "DWC",
+                "expected_unavailable": [],
+                "expected_options": {
+                    "JEA": {"eta_days": 12.5, "extra_cost_aed": 0, "stockout_gap_days": 6.5},
+                    "KHP": {"eta_days": 6.5, "days_saved_vs_planned": 6, "extra_cost_aed": 1800, "stockout_gap_days": 0.5},
+                    "DWC": {"eta_days": 3, "extra_cost_aed": null}
+                },
+                "expected_missing_inputs": {
+                    "DWC": ["cargo_weight_kg"]
+                }
+            }
+        },
+        {
+            "id": "ramadan-demand-spike-medjool-dates",
+            "question": "Ramadan starts and demand for dates rises. Our next delivery arrives in 3 days. What do the Ramadan demand rules say?",
+            "product": "PRD-026",
+            "arrival_delay_days": 3,
+            "expected_stock_at_arrival": 30,
+            "expected_shortage_units": 0,
+            "expected_citations": [
+                "uae_import_operations_guidance.pdf, p. 5"
+            ],
+            "ramadan": {
+                "expected_stock_at_arrival": 0,
+                "expected_shortage_units": 30
+            }
+        },
+        {
+            "id": "hormuz-closure-frozen-seafood-east-coast",
+            "question": "The Strait of Hormuz is closed. Our frozen seafood vessel is 5 days from Jebel Ali. Can we divert to Khor Fakkan or Fujairah, and what about the cold chain?",
+            "product": "PRD-028",
+            "arrival_delay_days": 10,
+            "expected_stock_at_arrival": 0,
+            "expected_shortage_units": 20,
+            "expected_citations": [
+                "uae_import_operations_guidance.pdf, p. 3"
+            ],
+            "port_diversion": {
+                "remaining_transit_days": 5,
+                "jebel_ali_delay_days": 0,
+                "teu": 1,
+                "cargo_weight_kg": 8000,
+                "hormuz_closed": true,
+                "expected_fastest_available": "DWC",
+                "expected_unavailable": ["JEA", "KHP"],
+                "expected_options": {
+                    "KFK": {"eta_days": 7, "extra_cost_aed": 1400, "stockout_gap_days": 0.33},
+                    "FJR": {"eta_days": 8, "extra_cost_aed": 1500, "stockout_gap_days": 1.33},
+                    "DWC": {"eta_days": 5, "extra_cost_aed": 72000, "stockout_gap_days": 0}
+                },
+                "expected_missing_inputs": {
+                    "DWC": []
+                }
+            }
+        },
+        {
+            "id": "saudi-supplier-failure-thursday-basmati",
+            "question": "Our Saudi supplier of basmati rice reported a failure on Thursday before the weekend. When is the next common working day, and what should we do?",
+            "product": "PRD-029",
+            "arrival_delay_days": 4,
+            "expected_stock_at_arrival": 200,
+            "expected_shortage_units": 0,
+            "expected_citations": [
+                "uae_import_operations_guidance.pdf, p. 4"
+            ]
+        },
+        {
+            "id": "red-sea-diversion-orange-juice",
+            "question": "The carrier diverted our orange juice vessel around the Cape of Good Hope instead of the Red Sea and confirmed a revised arrival 12 days late. What does the Red Sea diversion guidance require?",
+            "product": "PRD-030",
+            "arrival_delay_days": 12,
+            "expected_stock_at_arrival": 0,
+            "expected_shortage_units": 120,
+            "expected_citations": [
+                "uae_import_operations_guidance.pdf, p. 3"
+            ]
+        },
+        {
+            "id": "ramadan-demand-spike-medjool-dates-arabic",
+            "question": "بدأ رمضان وارتفع الطلب على التمور. تصل شحنتنا التالية بعد 3 أيام. ماذا تقول قواعد الطلب في رمضان؟",
+            "product": "PRD-026",
+            "arrival_delay_days": 3,
+            "expected_stock_at_arrival": 30,
+            "expected_shortage_units": 0,
+            "expected_citations": [
+                "uae_import_operations_guidance.pdf, p. 5"
+            ],
+            "ramadan": {
+                "expected_stock_at_arrival": 0,
+                "expected_shortage_units": 30
+            }
+        }
+    ]
+}
