@@ -42,6 +42,7 @@ pres.title = "Dubai Supply-Chain Disruption Copilot";
 pres.author = "Group 8";
 const C = pres.SchemeColor;
 const INK = C.text1, BG = C.background1, GREY = C.text2, RULE = C.background2, ACC = C.accent1, MINT = C.accent2, SURF = C.accent3;
+const AR = "IBM Plex Sans Arabic"; // Arabic font of the Masar web app (SIL OFL)
 const F = {
   display: "Montserrat",   // cover title and headline numbers
   opener: "Merriweather",  // titles of slides that open a section
@@ -74,7 +75,7 @@ const KIND = { code: MINT, model: ACC, human: GREY };
 // Corner motif from the earlier design: a faint teal ring and an amber dot. They have the same
 // names on every slide, so Morph glides them from corner to corner.
 // One entry per slide, in order. null = no ring on that slide (the slide is full); Morph fades it.
-const HALOS = [[8.9, 2.4, 6.4], [-1.6, 5.0, 3.2], [11.9, 2.3, 2.6], [-1.5, 6.2, 2.8], null, null, null, null, null, null, [10.7, 5.2, 3.6], [11.2, 6.0, 3.2], null, [10.9, 5.9, 3.4], [-1.0, 5.0, 3.4], [10.9, 6.1, 3.2], [10.9, 6.0, 3.2], [10.6, 5.4, 3.6], [9.4, 4.9, 5.0]];
+const HALOS = [[8.9, 2.4, 6.4], [-1.6, 5.0, 3.2], [11.9, 2.3, 2.6], [-1.5, 6.2, 2.8], null, null, null, null, null, null, [10.7, 5.2, 3.6], [11.2, 6.0, 3.2], null, null, null, [10.9, 5.9, 3.4], [-1.0, 5.0, 3.4], [10.9, 6.1, 3.2], null, [10.9, 6.0, 3.2], [10.6, 5.4, 3.6], [9.4, 4.9, 5.0]];
 let slideNo = 0;
 const motif = (s) => {
   const h = HALOS[slideNo++];
@@ -108,6 +109,8 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
     s.anim = [];
     motif(s);
     T(s, "Dubai\nSupply-Chain\nDisruption\nCopilot", { x: 0.6, y: 0.5, w: 12.1, h: 5.3, fontSize: 88, ...HEAD, lineSpacingMultiple: 0.88, valign: "top", objectName: "deck title" });
+    T(s, "مسار", { x: 8.4, y: 0.5, w: 4.3, h: 1.6, fontSize: 96, fontFace: AR, bold: true, color: ACC, align: "right", rtlMode: true, lang: "ar-AE", objectName: "deck ar" });
+    A(s, "deck ar", "fade", 900, 800);
     T(s, "Group 8 · BITS Pilani Dubai × Tecoholic capstone 2026", { x: 0.6, y: 6.0, w: 12, h: 0.4, fontSize: S_BODY, fontFace: F.ui, color: GREY, objectName: "sub" });
     T(s, "Mehul Gupta, Chirudeva Reddy, Vania Roy, Ankitha Gupta", { x: 0.6, y: 6.45, w: 12, h: 0.4, fontSize: S_BODY, fontFace: F.ui, bold: true, objectName: "team" });
     A(s, "deck title", "zoom", 0, 1000);
@@ -318,6 +321,38 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
     s.addNotes("The browser shows tool results. It does not calculate them. The app uses React 19 and TypeScript, built with Vite. It has a right-to-left layout for Arabic. Labels show synthetic data and AI-generated images. The API logs each request with a request ID.");
   }
 
+  // ================= Landing page (EN and AR) =================
+  {
+    const s = slide("Methodology", "The landing page introduces Masar in English and in Arabic");
+    const iw = 5.95, ih = iw * 1640 / 3200;
+    s.addImage({ path: path.join(VISUALS, "en-01-hero.png"), x: 0.6, y: 2.0, w: iw, h: ih, objectName: "hero en", altText: "Masar landing page in English: RESILIENCE" });
+    s.addImage({ path: path.join(VISUALS, "ar-01-hero.png"), x: 0.6 + iw + 0.23, y: 2.0, w: iw, h: ih, objectName: "hero ar", altText: "Masar landing page in Arabic" });
+    T(s, "English", { x: 0.6, y: 2.0 + ih + 0.12, w: iw, h: 0.3, fontSize: S_SMALL, color: GREY, objectName: "cap en" });
+    T(s, "العربية", { x: 0.6 + iw + 0.23, y: 2.0 + ih + 0.12, w: iw, h: 0.3, fontSize: S_SMALL, fontFace: AR, color: GREY, align: "right", rtlMode: true, lang: "ar-AE", objectName: "cap ar" });
+    T(s, "Assess stockout risk and review cited recovery options when shipments are delayed.", { x: 0.6, y: 5.75, w: iw, h: 0.8, objectName: "sub en" });
+    T(s, "قيّم مخاطر نفاد المخزون وراجع خيارات التعافي المدعومة بالمصادر عند تأخّر الشحنات.", { x: 0.6 + iw + 0.23, y: 5.75, w: iw, h: 0.8, fontFace: AR, align: "right", rtlMode: true, lang: "ar-AE", objectName: "sub ar" });
+    A(s, "hero en", "fade", 100, 700); A(s, "hero ar", "fade", 500, 700);
+    A(s, ["cap en", "sub en"], "float", 900, 500); A(s, ["cap ar", "sub ar"], "float", 1200, 500);
+    s.addNotes("Both pages are live in the web app. A language switch changes all text and turns the layout right to left. The English and Arabic lines at the bottom are the page subtitles.");
+  }
+
+  // ================= Arabic workspace =================
+  {
+    const s = slide("Methodology", "In Arabic, the workspace shows all text and the layout from right to left");
+    s.addImage({ path: path.join(VISUALS, "ar-04-workspace-evidence.png"), x: 0.6, y: 1.9, w: 7.5, h: 4.22, objectName: "shot ar", altText: "The Masar workspace in Arabic, right to left" });
+    T(s, "Masar workspace in Arabic. Synthetic data.", { x: 0.6, y: 6.2, w: 7.5, h: 0.3, fontSize: S_SMALL, color: GREY, objectName: "shot ar cap" });
+    const pairs = [["Inventory exposure", "مخاطر المخزون"], ["Policy evidence", "الأدلة من السياسات"], ["Planner review", "مراجعة المخطّط"], ["Open copilot", "افتح المساعد"]];
+    pairs.forEach(([en, ar], i) => {
+      const y = 1.95 + i * 0.95;
+      T(s, ar, { x: 8.5, y, w: 4.23, h: 0.5, fontSize: 22, fontFace: AR, bold: true, align: "right", rtlMode: true, lang: "ar-AE", objectName: `ar ${i}` });
+      T(s, en, { x: 8.5, y: y + 0.48, w: 4.23, h: 0.3, fontSize: S_SMALL, color: GREY, align: "right", objectName: `ar en ${i}` });
+      hr(s, `ar r ${i}`, 8.5, y + 0.86, 4.23);
+      A(s, [`ar ${i}`, `ar en ${i}`, `ar r ${i}`], "float", 700 + i * 250, 500);
+    });
+    A(s, "shot ar", "fade", 100, 800); A(s, "shot ar cap", "fade", 500, 400);
+    s.addNotes("The Arabic labels come from the app's copy file (web/copy.ts). Retrieval also accepts Arabic questions; one UAE test case asks about Ramadan in Arabic.");
+  }
+
   // ================= 9. CI/CD =================
   {
     const s = slide("Methodology", "GitHub Actions tests and scans each change before it goes to Azure");
@@ -378,6 +413,23 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
     s.addNotes("Both options keep the planner in control. The copilot adds contract terms, suppliers and plain-language questions.");
   }
 
+  // ================= Oracle comparison =================
+  {
+    const s = slide("Results", "Oracle's shortages agent refills stock inside Oracle; the copilot plans for a late shipment to Dubai");
+    table(s, "oracle", [["", "Oracle Inventory Shortages Assistant (26B)", "Masar copilot"],
+      ["Problem", "Item shortages and stockouts in an Oracle organization", "A late inbound shipment to Dubai and the stock gap before it arrives"],
+      ["Options", "Expedite receipts, substitutes, transfers, purchase requisition", "Other suppliers, other UAE ports and sea-air, tariff effect"],
+      ["Evidence", "Oracle stock and supply data. The page does not mention document citations.", "Tool results, and a file and page citation for each policy or contract claim"],
+      ["Approval", "One approval for all actions, then Oracle runs them", "The planner approves, holds or escalates each action. The copilot runs no action."],
+      ["Dubai detail", "Not on the feature page", "Ramadan demand, UAE customs data, Hormuz closure, English and Arabic"],
+      ["Setup", "Oracle Fusion Cloud SCM and AI Agent Studio, with roles", "Web app on Azure Container Apps with Microsoft Foundry"]],
+      { x: 0.6, y: 1.95, w: 12.13, colW: [1.9, 4.9, 5.33], rowH: [0.4, 0.62, 0.62, 0.62, 0.62, 0.62, 0.62], boldCol: 0 });
+    T(s, "Source: Oracle Fusion Cloud SCM 26B What's New, \"AI Agent: Inventory Shortages Assistant\" (docs.oracle.com).", { x: 0.6, y: 6.45, w: 12, h: 0.3, fontSize: S_SMALL, color: GREY, objectName: "oracle src" });
+    A(s, "oracle", "float", 100, 700);
+    A(s, "oracle src", "fade", 800, 400);
+    s.addNotes("Oracle's agent suits a company that runs Oracle Fusion. It refills an item to its minimum level with internal moves or a requisition. Masar starts from the shipment delay, adds Dubai port, customs and Ramadan facts, and cites the contract. Masar does not place orders or move stock.");
+  }
+
   // ================= 13. Guardrails =================
   pres.addSection({ title: "Challenges" });
   {
@@ -409,9 +461,11 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
     const s = pres.addSlide({ masterName: "PLAIN", sectionTitle: "Conclusion" });
     s.anim = [];
     motif(s);
-    T(s, "Thank you", { x: 0.6, y: 1.3, w: 12.1, h: 2.6, fontSize: 110, fontFace: F.ask, bold: true, valign: "middle", objectName: "ask q" });
+    T(s, "Thank you", { x: 0.6, y: 0.9, w: 12.1, h: 2.3, fontSize: 110, fontFace: F.ask, bold: true, valign: "middle", objectName: "ask q" });
     A(s, "ask q", "zoom", 100, 1000);
-    T(s, "Our question for you: which disruption takes your team the most time today?", { x: 0.6, y: 4.2, w: 9.5, h: 0.9, fontSize: S_TITLE - 6, fontFace: F.body, color: GREY, objectName: "ask sub" });
+    T(s, "شكرًا لكم", { x: 0.6, y: 3.2, w: 12.1, h: 1.0, fontSize: 44, fontFace: AR, bold: true, color: ACC, align: "left", rtlMode: true, lang: "ar-AE", objectName: "ask ar" });
+    A(s, "ask ar", "fade", 600, 600);
+    T(s, "Our question for you: which disruption takes your team the most time today?", { x: 0.6, y: 4.5, w: 9.5, h: 0.9, fontSize: S_TITLE - 6, fontFace: F.body, color: GREY, objectName: "ask sub" });
     A(s, "ask sub", "fade", 700, 600);
     T(s, "Group 8: Mehul Gupta, Chirudeva Reddy, Vania Roy, Ankitha Gupta", { x: 0.6, y: 6.3, w: 12, h: 0.35, fontSize: S_SMALL, color: GREY, objectName: "team" });
     A(s, "team", "fade", 800, 500);
