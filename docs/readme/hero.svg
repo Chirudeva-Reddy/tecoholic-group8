@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 300" width="1280" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Masar: Dubai supply-chain disruption copilot</title>
+  <desc id="d">Masar computes the impact of a shipment delay with tested tools, cites the governing policy and contract pages, and drafts a recovery plan for a planner to approve.</desc>
+  <style>
+    .title { font: 700 72px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #FFFFFF; letter-spacing: 1px; }
+    .ar { font: 700 54px 'Geeza Pro', 'Segoe UI', Tahoma, Arial, sans-serif; fill: #F3A847; }
+    .sub { font: 400 24px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #A9BEC0; }
+    .tag { font: 600 15px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #3CC6B8; letter-spacing: 2px; }
+    .route { fill: none; stroke: #F3A847; stroke-width: 3; stroke-dasharray: 10 10; animation: flow 1.6s linear infinite; }
+    .route-base { fill: none; stroke: #2B4A50; stroke-width: 3; }
+    .ring { fill: none; stroke: #3CC6B8; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
+    
+    @keyframes flow { to { stroke-dashoffset: -40; } }
+    @keyframes ping { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(2.6); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="1280" height="300" rx="18" fill="#0B1D22"/>
+  <g opacity=".35" stroke="#2B4A50">
+    <path d="M40 0V300"/><path d="M80 0V300"/><path d="M120 0V300"/><path d="M160 0V300"/><path d="M200 0V300"/><path d="M240 0V300"/><path d="M280 0V300"/><path d="M320 0V300"/><path d="M360 0V300"/><path d="M400 0V300"/><path d="M440 0V300"/><path d="M480 0V300"/><path d="M520 0V300"/><path d="M560 0V300"/><path d="M600 0V300"/><path d="M640 0V300"/><path d="M680 0V300"/><path d="M720 0V300"/><path d="M760 0V300"/><path d="M800 0V300"/><path d="M840 0V300"/><path d="M880 0V300"/><path d="M920 0V300"/><path d="M960 0V300"/><path d="M1000 0V300"/><path d="M1040 0V300"/><path d="M1080 0V300"/><path d="M1120 0V300"/><path d="M1160 0V300"/><path d="M1200 0V300"/><path d="M1240 0V300"/>
+    <path d="M0 20H1280"/><path d="M0 60H1280"/><path d="M0 100H1280"/><path d="M0 140H1280"/><path d="M0 180H1280"/><path d="M0 220H1280"/><path d="M0 260H1280"/>
+  </g>
+  <text class="tag" x="64" y="78">GROUP 8 · METAMINDS · BITS PILANI DUBAI × TECOHOLIC</text>
+  <text class="title" x="60" y="160">Masar <tspan class="ar" dx="10">مسار</tspan></text>
+  <text class="sub" x="64" y="208">A disruption copilot for Dubai logistics planners.</text>
+  <text class="sub" x="64" y="242">Tools do the maths. Sources are cited. A person approves.</text>
+  <path class="route-base" d="M800 250 C870 130 980 96 1090 120 S1210 200 1248 150"/>
+  <path class="route" d="M800 250 C870 130 980 96 1090 120 S1210 200 1248 150"/>
+  <path d="M800 250 C840 296 900 290 940 268" fill="none" stroke="#3CC6B8" stroke-width="3" stroke-dasharray="10 10" opacity=".9">
+    <animate attributeName="stroke-dashoffset" from="0" to="-40" dur="1.6s" repeatCount="indefinite"/>
+  </path>
+  <circle cx="800" cy="250" r="7" fill="#F3A847"/><circle class="ring" cx="800" cy="250" r="7"/>
+  <circle cx="1090" cy="120" r="6" fill="#3CC6B8"/><circle class="ring" cx="1090" cy="120" r="6" style="animation-delay:.8s"/>
+  <circle cx="940" cy="268" r="6" fill="#3CC6B8"/><circle class="ring" cx="940" cy="268" r="6" style="animation-delay:1.6s"/>
+  <circle r="6" fill="#FFFFFF">
+    <animateMotion dur="5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="M800 250 C870 130 980 96 1090 120 S1210 200 1248 150"/>
+  </circle>
+  <text x="770" y="284" style="font: 600 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #F3A847;">Jebel Ali</text>
+  <text x="1036" y="98" style="font: 600 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #A9BEC0;">Strait of Hormuz</text>
+  <text x="954" y="290" style="font: 600 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #A9BEC0;">DWC sea-air</text>
+</svg>

@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1314 720" width="1314" height="720" role="img" aria-labelledby="t d">
+  <title id="t">Masar architecture</title>
+  <desc id="d">The planner posts a scenario to the FastAPI service. The evidence workflow calls deterministic tools and BM25 retrieval over the policy and contract PDFs. Retrieved passages are screened for prompt injection, then Microsoft Foundry drafts a plan. A citation check rejects unknown sources, and a person signs off each action.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#A9BEC0"/>
+    </marker>
+  </defs>
+  <style>
+    .bt { font: 600 16px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+    .bs { font: 400 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #A9BEC0; text-anchor: middle; }
+    .el { font: 500 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #A9BEC0; }
+    .num { font: 700 13px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #0B1D22; text-anchor: middle; }
+    .zone { font: 600 13px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; letter-spacing: 1.5px; }
+    .wire { fill: none; stroke-width: 1.6; opacity: .55; }
+    .pulse { fill: none; stroke-width: 2.4; stroke-dasharray: 6 14; animation: flow 1.2s linear infinite; }
+    
+    @keyframes flow { to { stroke-dashoffset: -40; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="1314" height="720" rx="18" fill="#0B1D22"/>
+  <rect x="16" y="18" width="212" height="286" rx="14" fill="none" stroke="#2B4A50" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="32" y="40" class="zone" fill="#A9BEC0">BROWSER</text>
+  <rect x="264" y="18" width="740" height="606" rx="14" fill="#0F2429" stroke="#F3A847" stroke-opacity=".45"/>
+  <text x="282" y="40" class="zone" fill="#F3A847">AZURE CONTAINER APPS · MASAR API</text>
+  <rect x="1084" y="192" width="216" height="124" rx="14" fill="none" stroke="#F3A847" stroke-dasharray="5 5" stroke-opacity=".7"/>
+  <text x="1192.0" y="302" class="zone" fill="#F3A847" text-anchor="middle">AZURE AI</text>
+  <path d="M214 247.0H286" class="wire" stroke="#3CC6B8" marker-end="url(#arrow)"/>
+  <path d="M214 247.0H286" class="pulse" stroke="#3CC6B8"/>
+  <text x="252.0" y="237.0" class="el" text-anchor="middle">POST</text>
+  <path d="M474 247.0H540" class="wire" stroke="#A9BEC0" marker-end="url(#arrow)"/>
+  <path d="M474 247.0H540" class="pulse" stroke="#A9BEC0"/>
+  <text x="509.0" y="237.0" class="el" text-anchor="middle">scenario</text>
+  <path d="M586.0 280V308H382.0V376" class="wire" stroke="#A9BEC0" marker-end="url(#arrow)"/>
+  <path d="M586.0 280V308H382.0V376" class="pulse" stroke="#A9BEC0"/>
+  <text x="390.0" y="366" class="el" text-anchor="start">stock, delay</text>
+  <path d="M636.0 280V376" class="wire" stroke="#A9BEC0" marker-end="url(#arrow)"/>
+  <path d="M636.0 280V376" class="pulse" stroke="#A9BEC0"/>
+  <text x="644.0" y="366" class="el" text-anchor="start">CIF, TEU, transit</text>
+  <path d="M686.0 280V308H860.0V376" class="wire" stroke="#A9BEC0" marker-end="url(#arrow)"/>
+  <path d="M686.0 280V308H860.0V376" class="pulse" stroke="#A9BEC0"/>
+  <text x="852.0" y="366" class="el" text-anchor="end">question</text>
+  <path d="M382.0 446V528" class="wire" stroke="#A9BEC0" marker-end="url(#arrow)"/>
+  <path d="M382.0 446V528" class="pulse" stroke="#A9BEC0"/>
+  <text x="390.0" y="493.0" class="el" text-anchor="start">read xlsx</text>
+  <path d="M636.0 446V528" class="wire" stroke="#A9BEC0" marker-end="url(#arrow)"/>
+  <path d="M636.0 446V528" class="pulse" stroke="#A9BEC0"/>
+  <text x="644.0" y="493.0" class="el" text-anchor="start">read csv, json</text>
+  <path d="M890.0 446V528" class="wire" stroke="#A9BEC0" marker-end="url(#arrow)"/>
+  <path d="M890.0 446V528" class="pulse" stroke="#A9BEC0"/>
+  <text x="898.0" y="493.0" class="el" text-anchor="start">read pages</text>
+  <path d="M952 380V284" class="wire" stroke="#A9BEC0" marker-end="url(#arrow)"/>
+  <path d="M952 380V284" class="pulse" stroke="#A9BEC0"/>
+  <text x="960" y="366" class="el" text-anchor="start">passages</text>
+  <path d="M982 247.0H1096" class="wire" stroke="#F3A847" marker-end="url(#arrow)"/>
+  <path d="M982 247.0H1096" class="pulse" stroke="#F3A847"/>
+  <text x="1041.0" y="221.0" class="el" text-anchor="middle">safe evidence</text>
+  <text x="1041.0" y="236.0" class="el" text-anchor="middle">+ numbers</text>
+  <path d="M1192.0 214V87.0H986" class="wire" stroke="#A9BEC0" marker-end="url(#arrow)"/>
+  <path d="M1192.0 214V87.0H986" class="pulse" stroke="#A9BEC0"/>
+  <text x="1202.0" y="140" class="el" text-anchor="start">draft plan</text>
+  <path d="M798 87.0H218" class="wire" stroke="#3CC6B8" marker-end="url(#arrow)"/>
+  <path d="M798 87.0H218" class="pulse" stroke="#3CC6B8"/>
+  <text x="506.0" y="77.0" class="el" text-anchor="middle">cited plan</text>
+  <g>
+    <rect x="30" y="54" width="184" height="66" rx="10" fill="#11292F" stroke="#3CC6B8" stroke-width="1.6"/>
+    <text x="122.0" y="83" class="bt">Sign-off</text>
+    <text x="122.0" y="104" class="bs">A person approves</text>
+  </g>
+  <g>
+    <rect x="30" y="214" width="184" height="66" rx="10" fill="#11292F" stroke="#A9BEC0" stroke-width="1.6"/>
+    <text x="122.0" y="243" class="bt">Planner</text>
+    <text x="122.0" y="264" class="bs">Web workspace, EN / AR</text>
+  </g>
+  <g>
+    <rect x="290" y="214" width="184" height="66" rx="10" fill="#11292F" stroke="#3CC6B8" stroke-width="1.6"/>
+    <text x="382.0" y="243" class="bt">FastAPI service</text>
+    <text x="382.0" y="264" class="bs">/api/evidence, /api/plan</text>
+  </g>
+  <g>
+    <rect x="544" y="214" width="184" height="66" rx="10" fill="#11292F" stroke="#3CC6B8" stroke-width="1.6"/>
+    <text x="636.0" y="243" class="bt">Evidence workflow</text>
+    <text x="636.0" y="264" class="bs">agent/workflow.py</text>
+  </g>
+  <g>
+    <rect x="798" y="214" width="184" height="66" rx="10" fill="#11292F" stroke="#E9798A" stroke-width="1.6"/>
+    <text x="890.0" y="243" class="bt">Injection screen</text>
+    <text x="890.0" y="264" class="bs">Drops unsafe passages</text>
+  </g>
+  <g>
+    <rect x="798" y="54" width="184" height="66" rx="10" fill="#11292F" stroke="#E9798A" stroke-width="1.6"/>
+    <text x="890.0" y="83" class="bt">Citation check</text>
+    <text x="890.0" y="104" class="bs">Rejects unknown sources</text>
+  </g>
+  <g>
+    <rect x="1100" y="214" width="184" height="66" rx="10" fill="#11292F" stroke="#F3A847" stroke-width="1.6"/>
+    <text x="1192.0" y="243" class="bt">Microsoft Foundry</text>
+    <text x="1192.0" y="264" class="bs">Model drafts the plan</text>
+  </g>
+  <g>
+    <rect x="290" y="380" width="184" height="66" rx="10" fill="#11292F" stroke="#3CC6B8" stroke-width="1.6"/>
+    <text x="382.0" y="409" class="bt">Inventory + suppliers</text>
+    <text x="382.0" y="430" class="bs">Cover, shortage, matches</text>
+  </g>
+  <g>
+    <rect x="544" y="380" width="184" height="66" rx="10" fill="#11292F" stroke="#3CC6B8" stroke-width="1.6"/>
+    <text x="636.0" y="409" class="bt">UAE tools</text>
+    <text x="636.0" y="430" class="bs">Tariff, ports, Ramadan</text>
+  </g>
+  <g>
+    <rect x="798" y="380" width="184" height="66" rx="10" fill="#11292F" stroke="#3CC6B8" stroke-width="1.6"/>
+    <text x="890.0" y="409" class="bt">BM25 retrieval</text>
+    <text x="890.0" y="430" class="bs">Returns page citations</text>
+  </g>
+  <g>
+    <rect x="312.0" y="532" width="394" height="66" rx="10" fill="#11292F" stroke="#9C8CF0" stroke-width="1.6"/>
+    <text x="509.0" y="561" class="bt">Synthetic + public data</text>
+    <text x="509.0" y="582" class="bs">data/synthetic, data/public</text>
+  </g>
+  <g>
+    <rect x="798" y="532" width="184" height="66" rx="10" fill="#11292F" stroke="#9C8CF0" stroke-width="1.6"/>
+    <text x="890.0" y="561" class="bt">Policy + contract PDFs</text>
+    <text x="890.0" y="582" class="bs">data/policies, contracts</text>
+  </g>
+  <circle cx="252.0" cy="267.0" r="12" fill="#F3A847" stroke="#0B1D22" stroke-width="3"/><text x="252.0" y="272.0" class="num">1</text>
+  <circle cx="509.0" cy="267.0" r="12" fill="#F3A847" stroke="#0B1D22" stroke-width="3"/><text x="509.0" y="272.0" class="num">2</text>
+  <circle cx="773.0" cy="308" r="12" fill="#F3A847" stroke="#0B1D22" stroke-width="3"/><text x="773.0" y="313" class="num">3</text>
+  <circle cx="952" cy="308" r="12" fill="#F3A847" stroke="#0B1D22" stroke-width="3"/><text x="952" y="313" class="num">4</text>
+  <circle cx="1041.0" cy="269.0" r="12" fill="#F3A847" stroke="#0B1D22" stroke-width="3"/><text x="1041.0" y="274.0" class="num">5</text>
+  <circle cx="1170.0" cy="136" r="12" fill="#F3A847" stroke="#0B1D22" stroke-width="3"/><text x="1170.0" y="141" class="num">6</text>
+  <circle cx="506.0" cy="107.0" r="12" fill="#F3A847" stroke="#0B1D22" stroke-width="3"/><text x="506.0" y="112.0" class="num">7</text>
+  <circle r="7" fill="#F3A847" opacity=".95">
+    <animateMotion dur="9s" repeatCount="indefinite" path="M122.0 247.0H686.0V308H860.0V413.0H952V247.0H1192.0V87.0H122.0"/>
+  </circle>
+  <g transform="translate(32 666)" style="font: 500 13px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #A9BEC0;">
+    <rect width="14" height="14" rx="3" fill="#11292F" stroke="#3CC6B8"/><text x="22" y="12">App and tools</text>
+    <rect x="150" width="14" height="14" rx="3" fill="#11292F" stroke="#E9798A"/><text x="172" y="12">Guardrail</text>
+    <rect x="270" width="14" height="14" rx="3" fill="#11292F" stroke="#9C8CF0"/><text x="292" y="12">Data in the repo</text>
+    <rect x="420" width="14" height="14" rx="3" fill="#11292F" stroke="#F3A847"/><text x="442" y="12">Model on Microsoft Foundry</text>
+    <circle cx="657" cy="7" r="10" fill="#F3A847"/><text x="657" y="12" class="num">1</text><text x="676" y="12">Request order (see "How a request flows")</text>
+  </g>
+</svg>
