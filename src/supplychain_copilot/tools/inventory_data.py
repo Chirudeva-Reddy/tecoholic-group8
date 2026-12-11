@@ -17,6 +17,7 @@ REQUIRED_HEADERS = (
     "average daily demand",
     "as of date",
 )
+RAMADAN_MULTIPLIER_HEADER = "ramadan demand multiplier"
 
 
 class InventoryItem:
@@ -27,16 +28,22 @@ class InventoryItem:
         quantity: float,
         average_daily_demand: float,
         as_of_date: date,
+        ramadan_demand_multiplier: float = 1.0,
     ) -> None:
         self.product_id = product_id
         self.product_name = product_name
         self.quantity = quantity
         self.average_daily_demand = average_daily_demand
         self.as_of_date = as_of_date
+        self.ramadan_demand_multiplier = ramadan_demand_multiplier
 
     @property
     def days_of_cover(self) -> float:
         return self.quantity / self.average_daily_demand
+
+    @property
+    def ramadan_daily_demand(self) -> float:
+        return self.average_daily_demand * self.ramadan_demand_multiplier
 
 
 def _normalise(value: str) -> str:
@@ -58,9 +65,9 @@ def _read_number(value: object, field: str, row_number: int) -> float:
         raise ValueError(
             f"Row {row_number}: {field} must be finite and non-negative"
         )
-    if field == "Average Daily Demand" and number == 0:
+    if field in {"Average Daily Demand", "Ramadan Demand Multiplier"} and number == 0:
         raise ValueError(
-            f"Row {row_number}: Average Daily Demand must be greater than zero"
+            f"Row {row_number}: {field} must be greater than zero"
         )
 
     return number
@@ -132,6 +139,11 @@ def load_inventory(
             )
 
         indexes = {header: headers.index(header) for header in REQUIRED_HEADERS}
+        multiplier_index = (
+            headers.index(RAMADAN_MULTIPLIER_HEADER)
+            if RAMADAN_MULTIPLIER_HEADER in headers
+            else None
+        )
         items: list[InventoryItem] = []
         seen_ids: set[str] = set()
         seen_names: set[str] = set()
@@ -163,6 +175,16 @@ def load_inventory(
             seen_ids.add(normalized_id)
             seen_names.add(normalized_name)
 
+            multiplier = 1.0
+            if multiplier_index is not None:
+                raw_multiplier = (
+                    row[multiplier_index] if multiplier_index < len(row) else None
+                )
+                if raw_multiplier is not None and str(raw_multiplier).strip():
+                    multiplier = _read_number(
+                        raw_multiplier, "Ramadan Demand Multiplier", row_number
+                    )
+
             items.append(
                 InventoryItem(
                     product_id=product_id,
@@ -176,6 +198,7 @@ def load_inventory(
                         row_number,
                     ),
                     as_of_date=_read_date(values["as of date"], row_number),
+                    ramadan_demand_multiplier=multiplier,
                 )
             )
 
