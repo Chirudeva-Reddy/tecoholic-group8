@@ -17,6 +17,19 @@ from supplychain_copilot.tools.suppliers import (
     Supplier,
     find_suppliers_for_product,
 )
+from supplychain_copilot.tools.uae_benchmarks import (
+    DEFAULT_LPI_FILE,
+    DEFAULT_PORT_FILE,
+    DEFAULT_TRADE_FILE,
+    ContainerThroughput,
+    LpiComponentBenchmark,
+    PortOption,
+    TariffSensitivity,
+    calculate_tariff_sensitivity,
+    clearance_benchmark,
+    compare_port_alternatives,
+    uae_container_throughput,
+)
 
 
 @dataclass(frozen=True)
@@ -73,4 +86,81 @@ def prepare_disruption_evidence(
             "The user must contact suppliers and approve any action.",
             "Only retrieved passages support policy or contract claims.",
         ),
+    )
+
+@dataclass(frozen=True)
+class UaeContext:
+    ramadan_demand_multiplier: float
+    ramadan_daily_demand: float
+    ramadan_inventory: InventoryRisk
+    clearance_benchmarks: tuple[LpiComponentBenchmark, ...]
+    container_throughput: ContainerThroughput
+    tariff: TariffSensitivity | None
+    port_options: tuple[PortOption, ...] | None
+    missing_inputs: tuple[str, ...]
+
+
+def prepare_uae_context(
+    *,
+    item: InventoryItem,
+    arrival_delay_days: float,
+    safety_stock: float = 0,
+    cif_value_aed: float | None = None,
+    remaining_transit_days: float | None = None,
+    teu: float | None = None,
+    cargo_weight_kg: float | None = None,
+    hormuz_closed: bool = False,
+    lpi_file: str | Path = DEFAULT_LPI_FILE,
+    trade_file: str | Path = DEFAULT_TRADE_FILE,
+    port_file: str | Path = DEFAULT_PORT_FILE,
+) -> UaeContext:
+    """Compute UAE-specific evidence for a product with the deterministic tools.
+
+    arrival_delay_days is treated as the delay to the planned Jebel Ali
+    arrival. Tariff sensitivity needs a CIF value; port comparison needs the
+    remaining transit days and TEU. Any input not given is listed in
+    missing_inputs instead of being assumed.
+    """
+    missing: list[str] = []
+
+    tariff = None
+    if cif_value_aed is None:
+        missing.append("cif_value_aed")
+    else:
+        tariff = calculate_tariff_sensitivity(cif_value_aed, path=trade_file)
+
+    port_options = None
+    if remaining_transit_days is None:
+        missing.append("remaining_transit_days")
+    if teu is None:
+        missing.append("teu")
+    if remaining_transit_days is not None and teu is not None:
+        port_options = tuple(
+            compare_port_alternatives(
+                remaining_transit_days=remaining_transit_days,
+                jebel_ali_delay_days=arrival_delay_days,
+                teu=teu,
+                cargo_weight_kg=cargo_weight_kg,
+                days_of_cover=item.days_of_cover,
+                hormuz_closed=hormuz_closed,
+                path=port_file,
+            )
+        )
+        for option in port_options:
+            missing.extend(i for i in option.missing_inputs if i not in missing)
+
+    return UaeContext(
+        ramadan_demand_multiplier=item.ramadan_demand_multiplier,
+        ramadan_daily_demand=item.ramadan_daily_demand,
+        ramadan_inventory=calculate_inventory_risk(
+            current_stock=item.quantity,
+            daily_demand=item.ramadan_daily_demand,
+            arrival_delay_days=arrival_delay_days,
+            safety_stock=safety_stock,
+        ),
+        clearance_benchmarks=clearance_benchmark(path=lpi_file),
+        container_throughput=uae_container_throughput(path=trade_file),
+        tariff=tariff,
+        port_options=port_options,
+        missing_inputs=tuple(missing),
     )

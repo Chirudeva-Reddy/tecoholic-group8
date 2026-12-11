@@ -16,7 +16,11 @@ from openai import APIError
 from pydantic import BaseModel, ConfigDict, Field
 
 from supplychain_copilot.agent.respond import answer_disruption
-from supplychain_copilot.agent.workflow import prepare_disruption_evidence
+from supplychain_copilot.agent.workflow import (
+    UaeContext,
+    prepare_disruption_evidence,
+    prepare_uae_context,
+)
 from supplychain_copilot.guardrails.injection import screen_passages
 from supplychain_copilot.tools.inventory import InventoryRisk
 from supplychain_copilot.tools.inventory_data import REPOSITORY_ROOT, load_inventory
@@ -33,6 +37,16 @@ class ScenarioRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     delay: float = Field(ge=0, le=365)
     safety_stock: float = Field(ge=0, le=1_000_000)
+
+
+class EvidenceRequest(ScenarioRequest):
+    """Optional shipment facts for UAE tariff and port-diversion evidence."""
+
+    cif_value_aed: float | None = Field(default=None, ge=0, le=1_000_000_000)
+    remaining_transit_days: float | None = Field(default=None, ge=0, le=365)
+    teu: float | None = Field(default=None, ge=0, le=10_000)
+    cargo_weight_kg: float | None = Field(default=None, ge=0, le=10_000_000)
+    hormuz_closed: bool = False
 
 
 class PlanRequest(ScenarioRequest):
@@ -58,6 +72,7 @@ class Evidence(TypedDict):
     passages: list[Passage]
     suppliers: list[str]
     excluded_passages: int
+    uae: UaeContext
 
 
 @app.get("/api/products")
@@ -66,8 +81,9 @@ def products() -> list[Product]:
 
 
 @app.post("/api/evidence")
-def evidence(scenario: ScenarioRequest) -> Evidence:
-    """Return calculated exposure, screened citations, and supplier candidates."""
+def evidence(scenario: EvidenceRequest) -> Evidence:
+    """Return calculated exposure, screened citations, supplier candidates,
+    and UAE tariff, port-diversion, Ramadan and clearance benchmarks."""
     try:
         result = prepare_disruption_evidence(
             question=scenario.question,
@@ -79,6 +95,16 @@ def evidence(scenario: ScenarioRequest) -> Evidence:
         raise HTTPException(404, "Product was not found in the synthetic inventory.") from error
 
     item = result.inventory_item
+    uae = prepare_uae_context(
+        item=item,
+        arrival_delay_days=scenario.delay,
+        safety_stock=scenario.safety_stock,
+        cif_value_aed=scenario.cif_value_aed,
+        remaining_transit_days=scenario.remaining_transit_days,
+        teu=scenario.teu,
+        cargo_weight_kg=scenario.cargo_weight_kg,
+        hormuz_closed=scenario.hormuz_closed,
+    )
     passages, rejected = screen_passages(result.policy_passages)
     return {
         "product": {"id": item.product_id, "name": item.product_name},
@@ -91,6 +117,7 @@ def evidence(scenario: ScenarioRequest) -> Evidence:
         ],
         "suppliers": [supplier.name for supplier in result.supplier_matches],
         "excluded_passages": len(rejected),
+        "uae": uae,
     }
 
 
