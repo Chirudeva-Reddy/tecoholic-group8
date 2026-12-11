@@ -136,8 +136,6 @@ python -m supplychain_copilot.agent.demo --product PRD-001 --delay-days 5
 
 ### Dubai specifics live in tools and data
 
-<img src="docs/readme/gulf-routes.svg" alt="Illustrative map of the inbound corridor through the Strait of Hormuz to Jebel Ali, with recovery routes to Khalifa Port, Khor Fakkan and DWC sea-air" width="420" align="right">
-
 | Tool | What it answers |
 |---|---|
 | `compare_port_alternatives` | ETA and extra cost if a Jebel Ali shipment goes to Khalifa, Khor Fakkan, Fujairah or sea-air via DWC. Ports inside Hormuz drop out when the strait is closed. |
@@ -150,7 +148,7 @@ python -m supplychain_copilot.agent.demo --product PRD-001 --delay-days 5
 
 <sub>The first four feed `/api/evidence` today. The last three are built and unit-tested and are not yet called by the API.</sub>
 
-<br clear="right">
+<p align="center"><img src="docs/readme/gulf-routes.svg" alt="Illustrative map of the inbound corridor through the Strait of Hormuz to Jebel Ali, with recovery routes to Khalifa Port, Khor Fakkan and DWC sea-air" width="640"></p>
 
 ## Quick start
 

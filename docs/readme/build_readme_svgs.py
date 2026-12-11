@@ -45,7 +45,7 @@ def hero() -> str:
     .route {{ fill: none; stroke: {AMBER}; stroke-width: 3; stroke-dasharray: 10 10; animation: flow 1.6s linear infinite; }}
     .route-base {{ fill: none; stroke: {LINE}; stroke-width: 3; }}
     .ring {{ fill: none; stroke: {TEAL}; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }}
-    .fade {{ opacity: 0; animation: in .9s ease-out forwards; }}
+    .fade {{ animation: in .9s ease-out backwards; }}
     .d2 {{ animation-delay: .3s; }} .d3 {{ animation-delay: .6s; }}
     @keyframes flow {{ to {{ stroke-dashoffset: -40; }} }}
     @keyframes ping {{ 0% {{ transform: scale(.6); opacity: 1; }} 100% {{ transform: scale(2.6); opacity: 0; }} }}
@@ -214,7 +214,7 @@ def architecture() -> str:
     .zone {{ font: 600 13px {FONT}; letter-spacing: 1.5px; }}
     .wire {{ fill: none; stroke-width: 1.6; opacity: .55; }}
     .pulse {{ fill: none; stroke-width: 2.4; stroke-dasharray: 6 14; animation: flow 1.2s linear infinite; }}
-    .box {{ opacity: 0; animation: pop .6s ease-out forwards; }}
+    .box {{ animation: pop .6s ease-out backwards; }}
     @keyframes flow {{ to {{ stroke-dashoffset: -40; }} }}
     @keyframes pop {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
     {REDUCED}
@@ -301,7 +301,7 @@ def route_map() -> str:
         ("DWC sea-air", 373, 310, 386, 354, TEAL),
     ]
     alt_paths = "".join(
-        f'<path d="{d}" class="alt" style="animation-delay:{1.2 + i * .3:.1f}s, {1.2 + i * .3:.1f}s"/>'
+        f'<path d="{d}" class="alt" style="animation-delay:{1.2 + i * .3:.1f}s"/>'
         for i, d in enumerate(alternatives)
     )
     hub_marks = "".join(
@@ -324,12 +324,12 @@ def route_map() -> str:
     .hub {{ font: 600 15px {FONT}; fill: {TEXT}; }}
     .water {{ font: 600 14px {FONT}; fill: {MUTED}; letter-spacing: 4px; }}
     .legend {{ font: 500 12px {FONT}; fill: {MUTED}; }}
-    .in, .alt {{ fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; }}
-    .in {{ stroke: {AMBER}; animation: draw 1.4s ease-out forwards; }}
-    .alt {{ stroke: {TEAL}; animation: draw 1.1s ease-out forwards; }}
+    .in, .alt {{ fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 600; }}
+    .in {{ stroke: {AMBER}; animation: draw 1.4s ease-out backwards; }}
+    .alt {{ stroke: {TEAL}; animation: draw 1.1s ease-out backwards; }}
     .flow {{ fill: none; stroke: {BG}; stroke-width: 1.6; stroke-dasharray: 5 9; animation: march 1s linear infinite; }}
     .ring {{ fill: none; stroke-width: 1.6; transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }}
-    @keyframes draw {{ to {{ stroke-dashoffset: 0; }} }}
+    @keyframes draw {{ from {{ stroke-dashoffset: 600; }} to {{ stroke-dashoffset: 0; }} }}
     @keyframes march {{ to {{ stroke-dashoffset: -28; }} }}
     @keyframes ping {{ 0% {{ transform: scale(.7); opacity: 1; }} 100% {{ transform: scale(2.4); opacity: 0; }} }}
     {REDUCED}

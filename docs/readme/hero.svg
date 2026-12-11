@@ -9,7 +9,7 @@
     .route { fill: none; stroke: #F3A847; stroke-width: 3; stroke-dasharray: 10 10; animation: flow 1.6s linear infinite; }
     .route-base { fill: none; stroke: #2B4A50; stroke-width: 3; }
     .ring { fill: none; stroke: #3CC6B8; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
-    .fade { opacity: 0; animation: in .9s ease-out forwards; }
+    .fade { animation: in .9s ease-out backwards; }
     .d2 { animation-delay: .3s; } .d3 { animation-delay: .6s; }
     @keyframes flow { to { stroke-dashoffset: -40; } }
     @keyframes ping { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(2.6); opacity: 0; } }

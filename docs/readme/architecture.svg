@@ -14,7 +14,7 @@
     .zone { font: 600 13px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; letter-spacing: 1.5px; }
     .wire { fill: none; stroke-width: 1.6; opacity: .55; }
     .pulse { fill: none; stroke-width: 2.4; stroke-dasharray: 6 14; animation: flow 1.2s linear infinite; }
-    .box { opacity: 0; animation: pop .6s ease-out forwards; }
+    .box { animation: pop .6s ease-out backwards; }
     @keyframes flow { to { stroke-dashoffset: -40; } }
     @keyframes pop { from { opacity: 0; } to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
