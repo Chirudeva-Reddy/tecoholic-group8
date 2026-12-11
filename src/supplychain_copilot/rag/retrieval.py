@@ -1,7 +1,7 @@
-from collections import Counter
-from dataclasses import dataclass
 import math
 import re
+from collections import Counter
+from dataclasses import dataclass
 
 from supplychain_copilot.rag.documents import DocumentChunk
 
@@ -18,8 +18,40 @@ class RetrievedPassage:
         return f"{self.source}, p. {self.page_number}"
 
 
+_ARABIC_DIACRITICS = re.compile(r"[\u064B-\u065F\u0670]")
+_ARABIC_ALIF = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا"})
+_ARABIC_SEARCH_TERMS: dict[str, tuple[str, ...]] = {
+    "تاخر": ("delay", "delayed"),
+    "تاخير": ("delay", "delayed"),
+    "متاخرة": ("delay", "delayed"),
+    "الشحنة": ("shipment",),
+    "شحنتنا": ("shipment",),
+    "المخزون": ("inventory", "stock"),
+    "مخزوننا": ("inventory", "stock"),
+    "العقد": ("contract", "agreement"),
+    "العقود": ("contract", "agreement"),
+    "التخليص": ("clearance",),
+    "الجمركي": ("customs",),
+    "الجمارك": ("customs",),
+    "جافزا": ("jafza",),
+    "هرمز": ("hormuz",),
+    "المسار": ("route", "reroute"),
+    "المورد": ("supplier",),
+    "الموردين": ("suppliers",),
+}
+
+
 def _tokens(text: str) -> list[str]:
-    return re.findall(r"[^\W_]+", text.casefold())
+    normalized = _ARABIC_DIACRITICS.sub("", text).translate(_ARABIC_ALIF)
+    return re.findall(r"[^\W_]+", normalized.casefold())
+
+
+def _query_terms(query: str) -> set[str]:
+    """Match Arabic disruption vocabulary against English source documents."""
+    terms = set(_tokens(query))
+    return terms | {
+        keyword for term in terms for keyword in _ARABIC_SEARCH_TERMS.get(term, ())
+    }
 
 
 def retrieve(
@@ -35,7 +67,7 @@ def retrieve(
     if not chunks:
         return []
 
-    query_terms = set(_tokens(query))
+    query_terms = _query_terms(query)
     if not query_terms:
         return []
 
