@@ -45,11 +45,9 @@ def hero() -> str:
     .route {{ fill: none; stroke: {AMBER}; stroke-width: 3; stroke-dasharray: 10 10; animation: flow 1.6s linear infinite; }}
     .route-base {{ fill: none; stroke: {LINE}; stroke-width: 3; }}
     .ring {{ fill: none; stroke: {TEAL}; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }}
-    .fade {{ animation: in .9s ease-out backwards; }}
-    .d2 {{ animation-delay: .3s; }} .d3 {{ animation-delay: .6s; }}
+    
     @keyframes flow {{ to {{ stroke-dashoffset: -40; }} }}
     @keyframes ping {{ 0% {{ transform: scale(.6); opacity: 1; }} 100% {{ transform: scale(2.6); opacity: 0; }} }}
-    @keyframes in {{ from {{ opacity: 0; transform: translateY(8px); }} to {{ opacity: 1; transform: none; }} }}
     {REDUCED}
   </style>
   <rect width="1280" height="300" rx="18" fill="{BG}"/>
@@ -57,10 +55,10 @@ def hero() -> str:
     {''.join(f'<path d="M{x} 0V300"/>' for x in range(40, 1280, 40))}
     {''.join(f'<path d="M0 {y}H1280"/>' for y in range(20, 300, 40))}
   </g>
-  <text class="tag fade" x="64" y="78">GROUP 8 · METAMINDS · BITS PILANI DUBAI × TECOHOLIC</text>
-  <text class="title fade d2" x="60" y="160">Masar <tspan class="ar" dx="10">مسار</tspan></text>
-  <text class="sub fade d3" x="64" y="208">A disruption copilot for Dubai logistics planners.</text>
-  <text class="sub fade d3" x="64" y="242">Tools do the maths. Sources are cited. A person approves.</text>
+  <text class="tag" x="64" y="78">GROUP 8 · METAMINDS · BITS PILANI DUBAI × TECOHOLIC</text>
+  <text class="title" x="60" y="160">Masar <tspan class="ar" dx="10">مسار</tspan></text>
+  <text class="sub" x="64" y="208">A disruption copilot for Dubai logistics planners.</text>
+  <text class="sub" x="64" y="242">Tools do the maths. Sources are cited. A person approves.</text>
   <path class="route-base" d="{route}"/>
   <path class="route" d="{route}"/>
   <path d="M800 250 C840 296 900 290 940 268" fill="none" stroke="{TEAL}" stroke-width="3" stroke-dasharray="10 10" opacity=".9">
@@ -174,7 +172,7 @@ TOUR = (
 def box(key: str, i: int) -> str:
     x, y, title, sub, colour, w = BOXES[key]
     return f"""
-  <g class="box" style="animation-delay:{0.08 * i:.2f}s">
+  <g>
     <rect x="{x}" y="{y}" width="{w}" height="{H}" rx="10" fill="{PANEL}" stroke="{colour}" stroke-width="1.6"/>
     <text x="{x + w / 2}" y="{y + 29}" class="bt">{title}</text>
     <text x="{x + w / 2}" y="{y + 50}" class="bs">{sub}</text>
@@ -214,9 +212,8 @@ def architecture() -> str:
     .zone {{ font: 600 13px {FONT}; letter-spacing: 1.5px; }}
     .wire {{ fill: none; stroke-width: 1.6; opacity: .55; }}
     .pulse {{ fill: none; stroke-width: 2.4; stroke-dasharray: 6 14; animation: flow 1.2s linear infinite; }}
-    .box {{ animation: pop .6s ease-out backwards; }}
+    
     @keyframes flow {{ to {{ stroke-dashoffset: -40; }} }}
-    @keyframes pop {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
     {REDUCED}
   </style>
   <rect width="{vw}" height="720" rx="18" fill="{BG}"/>
@@ -224,8 +221,8 @@ def architecture() -> str:
   <text x="32" y="40" class="zone" fill="{MUTED}">BROWSER</text>
   <rect x="{C1 - 26}" y="18" width="{right('screen') + 22 - (C1 - 26)}" height="{bottom('data') + 26 - 18}" rx="14" fill="#0F2429" stroke="{AMBER}" stroke-opacity=".45"/>
   <text x="{C1 - 8}" y="40" class="zone" fill="{AMBER}">AZURE CONTAINER APPS · MASAR API</text>
-  <rect x="{C4 - 16}" y="{R1 - 40}" width="{W + 32}" height="{H + 66}" rx="14" fill="none" stroke="{AMBER}" stroke-dasharray="5 5" stroke-opacity=".7"/>
-  <text x="{C4}" y="{R1 - 18}" class="zone" fill="{AMBER}">MICROSOFT FOUNDRY</text>""",
+  <rect x="{C4 - 16}" y="{R1 - 22}" width="{W + 32}" height="{H + 58}" rx="14" fill="none" stroke="{AMBER}" stroke-dasharray="5 5" stroke-opacity=".7"/>
+  <text x="{C4 + W / 2}" y="{R1 + H + 22}" class="zone" fill="{AMBER}" text-anchor="middle">AZURE AI</text>""",
     ]
     for e in EDGES:
         parts.append(edge(*e))
@@ -267,21 +264,22 @@ def stock_runway() -> str:
     .s {{ font: 400 14px {FONT}; fill: {MUTED}; }}
     .tick {{ font: 400 12px {MONO}; fill: {MUTED}; text-anchor: middle; }}
     .k {{ font: 700 15px {FONT}; }}
-    .bar {{ transform-box: fill-box; transform-origin: left; animation: drain 6s linear infinite; }}
-    .gap {{ opacity: 0; animation: gap 6s linear infinite; }}
-    @keyframes drain {{ 0%,8% {{ transform: scaleX(0); }} 62%,100% {{ transform: scaleX(1); }} }}
-    @keyframes gap {{ 0%,70% {{ opacity: 0; }} 76%,100% {{ opacity: 1; }} }}
+    .cursor {{ animation: walk 6s linear infinite; }}
+    .gap {{ animation: blink 1.5s ease-in-out infinite alternate; }}
+    @keyframes walk {{ 0% {{ transform: translateX(0); }} 85%,100% {{ transform: translateX({x1 - x0}px); }} }}
+    @keyframes blink {{ from {{ opacity: .2; }} to {{ opacity: .5; }} }}
     {REDUCED}
   </style>
   <rect width="1120" height="300" rx="18" fill="{BG}"/>
   <text x="80" y="48" class="h">Worked example · Pet Food (PRD-001), shipment 5 days late</text>
   <text x="80" y="74" class="s">145 units in stock, 32 units sold per day. Synthetic data. Numbers from tools/inventory.py, not from the model.</text>
   <rect x="{x0}" y="112" width="{x1 - x0}" height="62" rx="8" fill="{PANEL}" stroke="{LINE}"/>
-  <rect class="bar" x="{x0}" y="112" width="{stockout_x - x0:.1f}" height="62" rx="8" fill="{TEAL}" opacity=".85"/>
+  <rect x="{x0}" y="112" width="{stockout_x - x0:.1f}" height="62" rx="8" fill="{TEAL}" opacity=".85"/>
   <rect class="gap" x="{stockout_x:.1f}" y="112" width="{x1 - stockout_x:.1f}" height="62" fill="{ROSE}" opacity=".35"/>
   <path d="M{stockout_x:.1f} 100V186" stroke="{ROSE}" stroke-width="2" stroke-dasharray="4 4"/>
   <path d="M{x1} 100V186" stroke="{AMBER}" stroke-width="3"/>
   {ticks}
+  <path class="cursor" d="M{x0} 106V180" stroke="{TEXT}" stroke-width="3" stroke-linecap="round"/>
   <text x="{stockout_x - 8:.1f}" y="96" class="k" fill="{ROSE}" text-anchor="end">stock-out at 4.53 days</text>
   <text x="{x1 + 12}" y="138" class="k" fill="{AMBER}">shipment</text><text x="{x1 + 12}" y="158" class="k" fill="{AMBER}">arrives</text>
   <text x="80" y="258" class="k" fill="{TEXT}">4.53 days of cover · 0 units at arrival · <tspan fill="{ROSE}">15 units short</tspan> · cites [contract.pdf, p. 7]</text>
@@ -301,7 +299,7 @@ def route_map() -> str:
         ("DWC sea-air", 373, 310, 386, 354, TEAL),
     ]
     alt_paths = "".join(
-        f'<path d="{d}" class="alt" style="animation-delay:{1.2 + i * .3:.1f}s"/>'
+        f'<path d="{d}" class="alt" />'
         for i, d in enumerate(alternatives)
     )
     hub_marks = "".join(
@@ -324,12 +322,11 @@ def route_map() -> str:
     .hub {{ font: 600 15px {FONT}; fill: {TEXT}; }}
     .water {{ font: 600 14px {FONT}; fill: {MUTED}; letter-spacing: 4px; }}
     .legend {{ font: 500 12px {FONT}; fill: {MUTED}; }}
-    .in, .alt {{ fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 600; }}
-    .in {{ stroke: {AMBER}; animation: draw 1.4s ease-out backwards; }}
-    .alt {{ stroke: {TEAL}; animation: draw 1.1s ease-out backwards; }}
+    .in, .alt {{ fill: none; stroke-width: 3; stroke-linecap: round; }}
+    .in {{ stroke: {AMBER}; }}
+    .alt {{ stroke: {TEAL}; }}
     .flow {{ fill: none; stroke: {BG}; stroke-width: 1.6; stroke-dasharray: 5 9; animation: march 1s linear infinite; }}
     .ring {{ fill: none; stroke-width: 1.6; transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }}
-    @keyframes draw {{ from {{ stroke-dashoffset: 600; }} to {{ stroke-dashoffset: 0; }} }}
     @keyframes march {{ to {{ stroke-dashoffset: -28; }} }}
     @keyframes ping {{ 0% {{ transform: scale(.7); opacity: 1; }} 100% {{ transform: scale(2.4); opacity: 0; }} }}
     {REDUCED}

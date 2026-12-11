@@ -9,11 +9,9 @@
     .route { fill: none; stroke: #F3A847; stroke-width: 3; stroke-dasharray: 10 10; animation: flow 1.6s linear infinite; }
     .route-base { fill: none; stroke: #2B4A50; stroke-width: 3; }
     .ring { fill: none; stroke: #3CC6B8; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
-    .fade { animation: in .9s ease-out backwards; }
-    .d2 { animation-delay: .3s; } .d3 { animation-delay: .6s; }
+    
     @keyframes flow { to { stroke-dashoffset: -40; } }
     @keyframes ping { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(2.6); opacity: 0; } }
-    @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   </style>
   <rect width="1280" height="300" rx="18" fill="#0B1D22"/>
@@ -21,10 +19,10 @@
     <path d="M40 0V300"/><path d="M80 0V300"/><path d="M120 0V300"/><path d="M160 0V300"/><path d="M200 0V300"/><path d="M240 0V300"/><path d="M280 0V300"/><path d="M320 0V300"/><path d="M360 0V300"/><path d="M400 0V300"/><path d="M440 0V300"/><path d="M480 0V300"/><path d="M520 0V300"/><path d="M560 0V300"/><path d="M600 0V300"/><path d="M640 0V300"/><path d="M680 0V300"/><path d="M720 0V300"/><path d="M760 0V300"/><path d="M800 0V300"/><path d="M840 0V300"/><path d="M880 0V300"/><path d="M920 0V300"/><path d="M960 0V300"/><path d="M1000 0V300"/><path d="M1040 0V300"/><path d="M1080 0V300"/><path d="M1120 0V300"/><path d="M1160 0V300"/><path d="M1200 0V300"/><path d="M1240 0V300"/>
     <path d="M0 20H1280"/><path d="M0 60H1280"/><path d="M0 100H1280"/><path d="M0 140H1280"/><path d="M0 180H1280"/><path d="M0 220H1280"/><path d="M0 260H1280"/>
   </g>
-  <text class="tag fade" x="64" y="78">GROUP 8 · METAMINDS · BITS PILANI DUBAI × TECOHOLIC</text>
-  <text class="title fade d2" x="60" y="160">Masar <tspan class="ar" dx="10">مسار</tspan></text>
-  <text class="sub fade d3" x="64" y="208">A disruption copilot for Dubai logistics planners.</text>
-  <text class="sub fade d3" x="64" y="242">Tools do the maths. Sources are cited. A person approves.</text>
+  <text class="tag" x="64" y="78">GROUP 8 · METAMINDS · BITS PILANI DUBAI × TECOHOLIC</text>
+  <text class="title" x="60" y="160">Masar <tspan class="ar" dx="10">مسار</tspan></text>
+  <text class="sub" x="64" y="208">A disruption copilot for Dubai logistics planners.</text>
+  <text class="sub" x="64" y="242">Tools do the maths. Sources are cited. A person approves.</text>
   <path class="route-base" d="M800 250 C870 130 980 96 1090 120 S1210 200 1248 150"/>
   <path class="route" d="M800 250 C870 130 980 96 1090 120 S1210 200 1248 150"/>
   <path d="M800 250 C840 296 900 290 940 268" fill="none" stroke="#3CC6B8" stroke-width="3" stroke-dasharray="10 10" opacity=".9">

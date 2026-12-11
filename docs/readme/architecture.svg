@@ -14,9 +14,8 @@
     .zone { font: 600 13px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; letter-spacing: 1.5px; }
     .wire { fill: none; stroke-width: 1.6; opacity: .55; }
     .pulse { fill: none; stroke-width: 2.4; stroke-dasharray: 6 14; animation: flow 1.2s linear infinite; }
-    .box { animation: pop .6s ease-out backwards; }
+    
     @keyframes flow { to { stroke-dashoffset: -40; } }
-    @keyframes pop { from { opacity: 0; } to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   </style>
   <rect width="1314" height="720" rx="18" fill="#0B1D22"/>
@@ -24,8 +23,8 @@
   <text x="32" y="40" class="zone" fill="#A9BEC0">BROWSER</text>
   <rect x="264" y="18" width="740" height="606" rx="14" fill="#0F2429" stroke="#F3A847" stroke-opacity=".45"/>
   <text x="282" y="40" class="zone" fill="#F3A847">AZURE CONTAINER APPS · MASAR API</text>
-  <rect x="1084" y="174" width="216" height="132" rx="14" fill="none" stroke="#F3A847" stroke-dasharray="5 5" stroke-opacity=".7"/>
-  <text x="1100" y="196" class="zone" fill="#F3A847">MICROSOFT FOUNDRY</text>
+  <rect x="1084" y="192" width="216" height="124" rx="14" fill="none" stroke="#F3A847" stroke-dasharray="5 5" stroke-opacity=".7"/>
+  <text x="1192.0" y="302" class="zone" fill="#F3A847" text-anchor="middle">AZURE AI</text>
   <path d="M214 247.0H286" class="wire" stroke="#3CC6B8" marker-end="url(#arrow)"/>
   <path d="M214 247.0H286" class="pulse" stroke="#3CC6B8"/>
   <text x="252.0" y="237.0" class="el" text-anchor="middle">POST</text>
@@ -63,62 +62,62 @@
   <path d="M798 87.0H218" class="wire" stroke="#3CC6B8" marker-end="url(#arrow)"/>
   <path d="M798 87.0H218" class="pulse" stroke="#3CC6B8"/>
   <text x="506.0" y="77.0" class="el" text-anchor="middle">cited plan</text>
-  <g class="box" style="animation-delay:0.00s">
+  <g>
     <rect x="30" y="54" width="184" height="66" rx="10" fill="#11292F" stroke="#3CC6B8" stroke-width="1.6"/>
     <text x="122.0" y="83" class="bt">Sign-off</text>
     <text x="122.0" y="104" class="bs">A person approves</text>
   </g>
-  <g class="box" style="animation-delay:0.08s">
+  <g>
     <rect x="30" y="214" width="184" height="66" rx="10" fill="#11292F" stroke="#A9BEC0" stroke-width="1.6"/>
     <text x="122.0" y="243" class="bt">Planner</text>
     <text x="122.0" y="264" class="bs">Web workspace, EN / AR</text>
   </g>
-  <g class="box" style="animation-delay:0.16s">
+  <g>
     <rect x="290" y="214" width="184" height="66" rx="10" fill="#11292F" stroke="#3CC6B8" stroke-width="1.6"/>
     <text x="382.0" y="243" class="bt">FastAPI service</text>
     <text x="382.0" y="264" class="bs">/api/evidence, /api/plan</text>
   </g>
-  <g class="box" style="animation-delay:0.24s">
+  <g>
     <rect x="544" y="214" width="184" height="66" rx="10" fill="#11292F" stroke="#3CC6B8" stroke-width="1.6"/>
     <text x="636.0" y="243" class="bt">Evidence workflow</text>
     <text x="636.0" y="264" class="bs">agent/workflow.py</text>
   </g>
-  <g class="box" style="animation-delay:0.32s">
+  <g>
     <rect x="798" y="214" width="184" height="66" rx="10" fill="#11292F" stroke="#E9798A" stroke-width="1.6"/>
     <text x="890.0" y="243" class="bt">Injection screen</text>
     <text x="890.0" y="264" class="bs">Drops unsafe passages</text>
   </g>
-  <g class="box" style="animation-delay:0.40s">
+  <g>
     <rect x="798" y="54" width="184" height="66" rx="10" fill="#11292F" stroke="#E9798A" stroke-width="1.6"/>
     <text x="890.0" y="83" class="bt">Citation check</text>
     <text x="890.0" y="104" class="bs">Rejects unknown sources</text>
   </g>
-  <g class="box" style="animation-delay:0.48s">
+  <g>
     <rect x="1100" y="214" width="184" height="66" rx="10" fill="#11292F" stroke="#F3A847" stroke-width="1.6"/>
     <text x="1192.0" y="243" class="bt">Microsoft Foundry</text>
     <text x="1192.0" y="264" class="bs">Model drafts the plan</text>
   </g>
-  <g class="box" style="animation-delay:0.56s">
+  <g>
     <rect x="290" y="380" width="184" height="66" rx="10" fill="#11292F" stroke="#3CC6B8" stroke-width="1.6"/>
     <text x="382.0" y="409" class="bt">Inventory + suppliers</text>
     <text x="382.0" y="430" class="bs">Cover, shortage, matches</text>
   </g>
-  <g class="box" style="animation-delay:0.64s">
+  <g>
     <rect x="544" y="380" width="184" height="66" rx="10" fill="#11292F" stroke="#3CC6B8" stroke-width="1.6"/>
     <text x="636.0" y="409" class="bt">UAE tools</text>
     <text x="636.0" y="430" class="bs">Tariff, ports, Ramadan</text>
   </g>
-  <g class="box" style="animation-delay:0.72s">
+  <g>
     <rect x="798" y="380" width="184" height="66" rx="10" fill="#11292F" stroke="#3CC6B8" stroke-width="1.6"/>
     <text x="890.0" y="409" class="bt">BM25 retrieval</text>
     <text x="890.0" y="430" class="bs">Returns page citations</text>
   </g>
-  <g class="box" style="animation-delay:0.80s">
+  <g>
     <rect x="312.0" y="532" width="394" height="66" rx="10" fill="#11292F" stroke="#9C8CF0" stroke-width="1.6"/>
     <text x="509.0" y="561" class="bt">Synthetic + public data</text>
     <text x="509.0" y="582" class="bs">data/synthetic, data/public</text>
   </g>
-  <g class="box" style="animation-delay:0.88s">
+  <g>
     <rect x="798" y="532" width="184" height="66" rx="10" fill="#11292F" stroke="#9C8CF0" stroke-width="1.6"/>
     <text x="890.0" y="561" class="bt">Policy + contract PDFs</text>
     <text x="890.0" y="582" class="bs">data/policies, contracts</text>

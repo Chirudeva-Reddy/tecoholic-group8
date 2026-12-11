@@ -11,12 +11,11 @@
     .hub { font: 600 15px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #FFFFFF; }
     .water { font: 600 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #A9BEC0; letter-spacing: 4px; }
     .legend { font: 500 12px 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #A9BEC0; }
-    .in, .alt { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 600; }
-    .in { stroke: #F3A847; animation: draw 1.4s ease-out backwards; }
-    .alt { stroke: #3CC6B8; animation: draw 1.1s ease-out backwards; }
+    .in, .alt { fill: none; stroke-width: 3; stroke-linecap: round; }
+    .in { stroke: #F3A847; }
+    .alt { stroke: #3CC6B8; }
     .flow { fill: none; stroke: #0B1D22; stroke-width: 1.6; stroke-dasharray: 5 9; animation: march 1s linear infinite; }
     .ring { fill: none; stroke-width: 1.6; transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
-    @keyframes draw { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
     @keyframes march { to { stroke-dashoffset: -28; } }
     @keyframes ping { 0% { transform: scale(.7); opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
@@ -29,7 +28,7 @@
   <g fill="none" stroke="#43626a" opacity=".5"><circle cx="335" cy="275" r="68"/><circle cx="335" cy="275" r="120"/><circle cx="335" cy="275" r="173"/></g>
   <text x="170" y="173" class="water">THE GULF</text>
   <path d="M655 150 Q605 109 548 119 C444 114 361 189 335 275" class="in"/>
-  <path d="M548 119 Q591 173 548 265" class="alt" style="animation-delay:1.2s"/><path d="M335 275 Q267 267 239 341" class="alt" style="animation-delay:1.5s"/><path d="M335 275 Q347 304 373 310" class="alt" style="animation-delay:1.8s"/>
+  <path d="M548 119 Q591 173 548 265" class="alt" /><path d="M335 275 Q267 267 239 341" class="alt" /><path d="M335 275 Q347 304 373 310" class="alt" />
   <path d="M655 150 Q605 109 548 119 C444 114 361 189 335 275" class="flow"/>
   <path d="M548 119 Q591 173 548 265" class="flow"/><path d="M335 275 Q267 267 239 341" class="flow"/><path d="M335 275 Q347 304 373 310" class="flow"/>
   <circle cx="548" cy="119" r="10" class="ring" stroke="#3CC6B8" style="animation-delay:0.0s"/><circle cx="548" cy="119" r="5" fill="#3CC6B8"/><text x="470" y="88" class="hub">Strait of Hormuz</text><circle cx="335" cy="275" r="10" class="ring" stroke="#F3A847" style="animation-delay:0.4s"/><circle cx="335" cy="275" r="5" fill="#F3A847"/><text x="262" y="251" class="hub">Jebel Ali</text><circle cx="239" cy="341" r="10" class="ring" stroke="#3CC6B8" style="animation-delay:0.8s"/><circle cx="239" cy="341" r="5" fill="#3CC6B8"/><text x="130" y="317" class="hub">Khalifa Port</text><circle cx="548" cy="265" r="10" class="ring" stroke="#3CC6B8" style="animation-delay:1.2s"/><circle cx="548" cy="265" r="5" fill="#3CC6B8"/><text x="520" y="301" class="hub">Khor Fakkan</text><circle cx="373" cy="310" r="10" class="ring" stroke="#3CC6B8" style="animation-delay:1.6s"/><circle cx="373" cy="310" r="5" fill="#3CC6B8"/><text x="386" y="354" class="hub">DWC sea-air</text>
