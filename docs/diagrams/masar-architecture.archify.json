@@ -1,395 +1,68 @@
 {
- "schema_version": 1,
- "diagram_type": "architecture",
- "meta": {
-  "title": "Masar disruption copilot",
-  "output": ".archify/architecture-masar-20261212-020800/masar.html",
-  "quality_profile": "showcase",
-  "locale": "en",
-  "repository": {
-   "url": "https://github.com/Chirudeva-Reddy/tecoholic-group8.git",
-   "provider": "github",
-   "link_mode": "web",
-   "revision": "de43d2c988ab18c45d558c5a126937de831cb43b"
-  }
- },
- "layout": {
-  "mode": "grid",
-  "cols": 6,
-  "cellW": 170,
-  "cellH": 64,
-  "gapX": 70,
-  "gapY": 62,
-  "origin": [
-   40,
-   40
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Masar disruption copilot",
+    "output": ".archify/architecture-masar-20261212-040800/masar.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": { "url": "https://github.com/Chirudeva-Reddy/tecoholic-group8.git", "provider": "github", "link_mode": "web", "revision": "3e2fc1e576df9408b3ba09f02d5b079b8622bd83" }
+  },
+  "layout": { "mode": "grid", "cols": 6, "cellW": 176, "cellH": 64, "gapX": 74, "gapY": 62, "origin": [40, 40] },
+  "components": [
+    { "id": "signoff", "type": "frontend", "label": "Review and brief", "sublabel": "Per action, PDF EN / AR", "row": 0, "col": 0, "size": [176, 64],
+      "sources": [{ "path": "src/supplychain_copilot/api/decisions.py", "line": 390, "end_line": 427 }, { "path": "src/supplychain_copilot/api/brief.py", "line": 398, "end_line": 449 }] },
+    { "id": "store", "type": "database", "label": "Decision records", "sublabel": "SQLite: snapshot, plan, reviews", "row": 0, "col": 3, "size": [176, 64],
+      "sources": [{ "path": "src/supplychain_copilot/api/decisions.py", "line": 180, "end_line": 206 }] },
+    { "id": "bplanner", "type": "backend", "label": "Bounded planner", "sublabel": "Rejects new numbers", "row": 0, "col": 4, "size": [176, 64],
+      "sources": [{ "path": "src/supplychain_copilot/agent/planner.py", "line": 99, "end_line": 130 }, { "path": "src/supplychain_copilot/agent/planner.py", "line": 180, "end_line": 207 }, { "path": "src/supplychain_copilot/api/decisions.py", "line": 346, "end_line": 388 }] },
+    { "id": "foundry", "type": "cloud", "label": "Microsoft Foundry", "sublabel": "Model and embeddings", "row": 0, "col": 5, "size": [176, 64],
+      "sources": [{ "path": "src/supplychain_copilot/llm/foundry.py", "line": 37, "end_line": 102 }] },
+    { "id": "planner", "type": "external", "label": "Planner", "sublabel": "Workspace, EN / AR", "row": 1, "col": 0, "size": [176, 64],
+      "sources": [{ "path": "web/workspace.tsx", "line": 160, "end_line": 260 }] },
+    { "id": "api", "type": "backend", "label": "FastAPI service", "sublabel": "/api/decisions, /api/chat", "row": 1, "col": 1, "size": [176, 64],
+      "sources": [{ "path": "src/supplychain_copilot/api/web.py", "line": 36, "end_line": 41 }, { "path": "src/supplychain_copilot/api/web.py", "line": 253, "end_line": 260 }] },
+    { "id": "snapshot", "type": "backend", "label": "Decision snapshot", "sublabel": "Runs every tool once", "row": 1, "col": 2, "size": [176, 64],
+      "sources": [{ "path": "src/supplychain_copilot/api/decisions.py", "line": 232, "end_line": 260 }, { "path": "src/supplychain_copilot/api/decisions.py", "line": 309, "end_line": 338 }] },
+    { "id": "retrieval", "type": "backend", "label": "Retrieval", "sublabel": "BM25 or Azure hybrid", "row": 1, "col": 3, "size": [176, 64],
+      "sources": [{ "path": "src/supplychain_copilot/agent/workflow.py", "line": 79, "end_line": 88 }] },
+    { "id": "screen", "type": "security", "label": "Injection screen", "sublabel": "Local check first", "row": 1, "col": 4, "size": [176, 64],
+      "sources": [{ "path": "src/supplychain_copilot/agent/workflow.py", "line": 89, "end_line": 96 }, { "path": "src/supplychain_copilot/guardrails/injection.py" }] },
+    { "id": "shields", "type": "security", "label": "Prompt Shields", "sublabel": "Azure AI Content Safety", "row": 1, "col": 5, "size": [176, 64],
+      "sources": [{ "path": "src/supplychain_copilot/guardrails/prompt_shields.py", "line": 19, "end_line": 40 }] },
+    { "id": "data", "type": "database", "label": "Synthetic + public data", "sublabel": "xlsx, csv files", "row": 2, "col": 1, "size": [176, 64],
+      "sources": [{ "path": "src/supplychain_copilot/tools/uae_benchmarks.py", "line": 17, "end_line": 19 }] },
+    { "id": "tools", "type": "backend", "label": "Tools", "sublabel": "Stock, ports, tariff, days", "row": 2, "col": 2, "size": [176, 64],
+      "sources": [{ "path": "src/supplychain_copilot/api/decisions.py", "line": 238, "end_line": 260 }, { "path": "src/supplychain_copilot/tools/corridors.py", "line": 169, "end_line": 252 }] },
+    { "id": "corpus", "type": "database", "label": "Policy + contract PDFs", "sublabel": "data/policies, contracts", "row": 2, "col": 3, "size": [176, 64],
+      "sources": [{ "path": "src/supplychain_copilot/rag/documents.py", "line": 9, "end_line": 12 }] },
+    { "id": "aisearch", "type": "cloud", "label": "Azure AI Search", "sublabel": "Hybrid index", "row": 2, "col": 5, "size": [176, 64],
+      "sources": [{ "path": "src/supplychain_copilot/rag/azure_search.py", "line": 142, "end_line": 165 }] },
+    { "id": "insights", "type": "cloud", "label": "Application Insights", "sublabel": "Metadata-only spans", "row": 3, "col": 5, "size": [176, 64],
+      "sources": [{ "path": "src/supplychain_copilot/observability/tracing.py", "line": 20, "end_line": 32 }] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Azure Container Apps", "wraps": ["api", "snapshot", "retrieval", "screen", "store", "bplanner", "tools", "data", "corpus"] }
+  ],
+  "connections": [
+    { "id": "ask", "from": "planner", "to": "api", "label": "POST", "variant": "emphasis" },
+    { "id": "facts", "from": "api", "to": "snapshot", "label": "facts" },
+    { "id": "calc", "from": "snapshot", "to": "tools", "label": "stock, ETA" },
+    { "id": "rows", "from": "tools", "to": "data", "label": "read" },
+    { "id": "search", "from": "snapshot", "to": "retrieval", "label": "question" },
+    { "id": "pages", "from": "retrieval", "to": "corpus", "label": "BM25" },
+    { "id": "hybrid", "from": "retrieval", "to": "aisearch", "label": "opt-in", "variant": "dashed" },
+    { "id": "passages", "from": "retrieval", "to": "screen", "label": "passages" },
+    { "id": "shield", "from": "screen", "to": "shields", "label": "opt-in", "variant": "security" },
+    { "id": "save", "from": "snapshot", "to": "store", "label": "save" },
+    { "id": "read", "from": "store", "to": "bplanner", "label": "snapshot" },
+    { "id": "model", "from": "bplanner", "to": "foundry", "label": "tool calls" },
+    { "id": "plan", "from": "store", "to": "signoff", "label": "checked plan", "variant": "emphasis" },
+    { "id": "spans", "from": "api", "to": "insights", "label": "spans", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Numbers", "items": ["Tools calculate every figure once, in the snapshot", "The planner model reads results through allowlisted tools only"] },
+    { "dot": "rose", "title": "Safety", "items": ["Retrieved text is screened locally, then by Prompt Shields when enabled", "A plan with unread citations or new numbers is rejected"] },
+    { "dot": "cyan", "title": "Human approval", "items": ["The planner approves, holds or escalates each action", "Nothing is sent or executed"] }
   ]
- },
- "components": [
-  {
-   "id": "planner",
-   "type": "external",
-   "label": "Planner",
-   "sublabel": "Web workspace, EN / AR",
-   "sources": [
-    {
-     "path": "web/workspace.tsx",
-     "line": 80,
-     "end_line": 135
-    }
-   ],
-   "row": 1,
-   "col": 0,
-   "size": [
-    170,
-    64
-   ]
-  },
-  {
-   "id": "api",
-   "type": "backend",
-   "label": "FastAPI service",
-   "sublabel": "/api/evidence, /api/plan",
-   "sources": [
-    {
-     "path": "src/supplychain_copilot/api/web.py",
-     "line": 83,
-     "end_line": 144
-    },
-    {
-     "path": ".github/workflows/cd.yml",
-     "line": 51,
-     "end_line": 60
-    }
-   ],
-   "row": 1,
-   "col": 1,
-   "size": [
-    170,
-    64
-   ]
-  },
-  {
-   "id": "evidence",
-   "type": "backend",
-   "label": "Evidence workflow",
-   "sublabel": "Gathers tool results",
-   "sources": [
-    {
-     "path": "src/supplychain_copilot/agent/workflow.py",
-     "line": 44,
-     "end_line": 89
-    }
-   ],
-   "row": 1,
-   "col": 2,
-   "size": [
-    170,
-    64
-   ]
-  },
-  {
-   "id": "invtools",
-   "type": "backend",
-   "label": "Inventory and suppliers",
-   "sublabel": "Cover, shortage, matches",
-   "sources": [
-    {
-     "path": "src/supplychain_copilot/tools/inventory.py",
-     "line": 17,
-     "end_line": 43
-    },
-    {
-     "path": "src/supplychain_copilot/tools/suppliers.py",
-     "line": 128,
-     "end_line": 143
-    }
-   ],
-   "row": 2,
-   "col": 2,
-   "size": [
-    170,
-    64
-   ]
-  },
-  {
-   "id": "uaetools",
-   "type": "backend",
-   "label": "UAE tools",
-   "sublabel": "Tariff, ports, Ramadan",
-   "sources": [
-    {
-     "path": "src/supplychain_copilot/agent/workflow.py",
-     "line": 103,
-     "end_line": 166
-    }
-   ],
-   "row": 2,
-   "col": 1,
-   "size": [
-    170,
-    64
-   ]
-  },
-  {
-   "id": "rag",
-   "type": "backend",
-   "label": "BM25 retrieval",
-   "sublabel": "Page citations",
-   "sources": [
-    {
-     "path": "src/supplychain_copilot/rag/retrieval.py",
-     "line": 85,
-     "end_line": 130
-    }
-   ],
-   "row": 1,
-   "col": 3,
-   "size": [
-    170,
-    64
-   ]
-  },
-  {
-   "id": "corpus",
-   "type": "database",
-   "label": "Policy and contract PDFs",
-   "sublabel": "data/policies, contracts",
-   "sources": [
-    {
-     "path": "src/supplychain_copilot/rag/documents.py",
-     "line": 9,
-     "end_line": 12
-    }
-   ],
-   "row": 3,
-   "col": 3,
-   "size": [
-    170,
-    64
-   ]
-  },
-  {
-   "id": "data",
-   "type": "database",
-   "label": "Synthetic and public data",
-   "sublabel": "xlsx and csv files",
-   "sources": [
-    {
-     "path": "src/supplychain_copilot/tools/uae_benchmarks.py",
-     "line": 17,
-     "end_line": 19
-    }
-   ],
-   "row": 3,
-   "col": 1,
-   "size": [
-    170,
-    64
-   ]
-  },
-  {
-   "id": "screen",
-   "type": "security",
-   "label": "Injection screen",
-   "sublabel": "Drops unsafe passages",
-   "sources": [
-    {
-     "path": "src/supplychain_copilot/guardrails/injection.py",
-     "line": 24,
-     "end_line": 37
-    }
-   ],
-   "row": 1,
-   "col": 4,
-   "size": [
-    170,
-    64
-   ]
-  },
-  {
-   "id": "foundry",
-   "type": "cloud",
-   "label": "Microsoft Foundry",
-   "sublabel": "Model drafts the plan",
-   "sources": [
-    {
-     "path": "src/supplychain_copilot/llm/foundry.py",
-     "line": 17,
-     "end_line": 35
-    },
-    {
-     "path": "src/supplychain_copilot/agent/respond.py",
-     "line": 96,
-     "end_line": 108
-    }
-   ],
-   "row": 1,
-   "col": 5,
-   "size": [
-    170,
-    64
-   ]
-  },
-  {
-   "id": "citecheck",
-   "type": "security",
-   "label": "Citation check",
-   "sublabel": "Rejects unknown sources",
-   "sources": [
-    {
-     "path": "src/supplychain_copilot/agent/respond.py",
-     "line": 123,
-     "end_line": 135
-    }
-   ],
-   "row": 0,
-   "col": 4,
-   "size": [
-    170,
-    64
-   ]
-  },
-  {
-   "id": "signoff",
-   "type": "frontend",
-   "label": "Sign-off",
-   "sublabel": "A person approves",
-   "sources": [
-    {
-     "path": "web/components/workspace/SignOffDialog.tsx",
-     "line": 13,
-     "end_line": 42
-    },
-    {
-     "path": "web/components/workspace/PlanCard.tsx",
-     "line": 49,
-     "end_line": 49
-    }
-   ],
-   "row": 0,
-   "col": 0,
-   "size": [
-    170,
-    64
-   ]
-  }
- ],
- "boundaries": [
-  {
-   "kind": "region",
-   "label": "Azure Container Apps",
-   "wraps": [
-    "api",
-    "evidence",
-    "invtools",
-    "uaetools",
-    "rag",
-    "screen",
-    "citecheck"
-   ]
-  }
- ],
- "connections": [
-  {
-   "id": "ask",
-   "from": "planner",
-   "to": "api",
-   "label": "POST",
-   "variant": "emphasis"
-  },
-  {
-   "id": "gather",
-   "from": "api",
-   "to": "evidence",
-   "label": "scenario"
-  },
-  {
-   "id": "uae",
-   "from": "api",
-   "to": "uaetools",
-   "label": "CIF, TEU, transit"
-  },
-  {
-   "id": "calc",
-   "from": "evidence",
-   "to": "invtools",
-   "label": "stock, delay"
-  },
-  {
-   "id": "search",
-   "from": "evidence",
-   "to": "rag",
-   "label": "question"
-  },
-  {
-   "id": "pages",
-   "from": "rag",
-   "to": "corpus",
-   "label": "read pages"
-  },
-  {
-   "id": "rows",
-   "from": "invtools",
-   "to": "data",
-   "label": "read xlsx"
-  },
-  {
-   "id": "csv",
-   "from": "uaetools",
-   "to": "data",
-   "label": "read csv"
-  },
-  {
-   "id": "passages",
-   "from": "rag",
-   "to": "screen",
-   "label": "passages"
-  },
-  {
-   "id": "prompt",
-   "from": "screen",
-   "to": "foundry",
-   "label": "safe evidence",
-   "variant": "security"
-  },
-  {
-   "id": "draft",
-   "from": "foundry",
-   "to": "citecheck",
-   "label": "draft plan"
-  },
-  {
-   "id": "plan",
-   "from": "citecheck",
-   "to": "signoff",
-   "label": "cited plan",
-   "variant": "emphasis"
-  }
- ],
- "cards": [
-  {
-   "dot": "emerald",
-   "title": "Numbers",
-   "items": [
-    "Tools calculate stock cover, shortage, tariff and port options",
-    "Missing facts are listed, not assumed"
-   ]
-  },
-  {
-   "dot": "rose",
-   "title": "Safety",
-   "items": [
-    "Retrieved text is screened before the model sees it",
-    "A plan with an unknown citation is rejected"
-   ]
-  },
-  {
-   "dot": "cyan",
-   "title": "Human approval",
-   "items": [
-    "The planner signs off each action in the workspace"
-   ]
-  }
- ]
 }
