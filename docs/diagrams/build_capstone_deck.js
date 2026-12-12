@@ -341,7 +341,7 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
 
   // ================= 9. CI/CD =================
   {
-    const s = slide("Methodology", "GitHub Actions tests and scans each change before it goes to Azure");
+    const s = slide("Methodology", "CI/CD");
     const flow = (key, label, y, steps, t0) => {
       T(s, label, { x: 0.6, y, w: 12, h: 0.3, fontSize: S_SMALL, color: GREY, objectName: `${key} k` });
       A(s, `${key} k`, "fade", t0, 300);
