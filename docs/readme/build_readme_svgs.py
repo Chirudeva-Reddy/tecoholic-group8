@@ -78,23 +78,26 @@ def hero() -> str:
 
 # ---------------------------------------------------------------- architecture
 W, H = 184, 66  # box size
-C0, C1, C2, C3, C4 = 30, 290, 544, 798, 1100
-R0, R1, R2, R3 = 54, 214, 380, 532
+C0, C1, C2, C3, C4, C5 = 30, 290, 550, 810, 1070, 1330
+R0, R1, R2, R3 = 54, 214, 374, 534
 
 BOXES = {
     # id: (x, y, title, subtitle, colour, width)
-    "signoff": (C0, R0, "Sign-off", "A person approves", TEAL, W),
+    "signoff": (C0, R0, "Review and brief", "Per action, PDF EN / AR", TEAL, W),
+    "store": (C3, R0, "Decision records", "SQLite: snapshot, plan", VIOLET, W),
+    "bplanner": (C4, R0, "Bounded planner", "Checks numbers, citations", TEAL, W),
+    "foundry": (C5, R0, "Microsoft Foundry", "Model and embeddings", AMBER, W),
     "planner": (C0, R1, "Planner", "Web workspace, EN / AR", MUTED, W),
-    "api": (C1, R1, "FastAPI service", "/api/evidence, /api/plan", TEAL, W),
-    "workflow": (C2, R1, "Evidence workflow", "agent/workflow.py", TEAL, W),
-    "screen": (C3, R1, "Injection screen", "Drops unsafe passages", ROSE, W),
-    "cite": (C3, R0, "Citation check", "Rejects unknown sources", ROSE, W),
-    "foundry": (C4, R1, "Microsoft Foundry", "Model drafts the plan", AMBER, W),
-    "inv": (C1, R2, "Inventory + suppliers", "Cover, shortage, matches", TEAL, W),
-    "uae": (C2, R2, "UAE tools", "Tariff, ports, Ramadan", TEAL, W),
-    "rag": (C3, R2, "BM25 retrieval", "Returns page citations", TEAL, W),
-    "data": (C1 + W / 2 - 70, R3, "Synthetic + public data", "data/synthetic, data/public", VIOLET, C2 - C1 + 140),
-    "pdfs": (C3, R3, "Policy + contract PDFs", "data/policies, contracts", VIOLET, W),
+    "api": (C1, R1, "FastAPI service", "/api/decisions, /api/chat", TEAL, W),
+    "snapshot": (C2, R1, "Decision snapshot", "Runs every tool once", TEAL, W),
+    "retrieval": (C3, R1, "Retrieval", "BM25 or Azure hybrid", TEAL, W),
+    "screen": (C4, R1, "Injection screen", "Local check first", ROSE, W),
+    "shields": (C5, R1, "Prompt Shields", "Azure AI Content Safety", ROSE, W),
+    "data": (C1, R2, "Synthetic + public data", "xlsx, csv files", VIOLET, W),
+    "tools": (C2, R2, "Tools", "Stock, ports, tariff, days", TEAL, W),
+    "pdfs": (C3, R2, "Policy + contract PDFs", "data/policies, contracts", VIOLET, W),
+    "search": (C5, R2, "Azure AI Search", "Hybrid index", AMBER, W),
+    "insights": (C5, R3, "Application Insights", "Metadata-only spans", AMBER, W),
 }
 
 
@@ -122,50 +125,46 @@ def bottom(b: str) -> float:
     return BOXES[b][1] + H
 
 
-ELBOW = bottom("workflow") + 28
-Q_IN = cx("rag") - 30  # where "question" enters retrieval
-P_OUT = right("rag") - 30  # where "passages" leave retrieval
-GAP_TOOLS = top("inv") - 14
-GAP_DATA = (bottom("inv") + top("data")) / 2 + 4
+def mid(a: str, b: str) -> float:
+    return (right(a) + left(b)) / 2
+
+
+UP = cy("store") + 14  # snapshot -> store enters here
+BACK = cy("store") - 14  # store -> sign-off leaves here
+SEARCH_X = right("retrieval") + 14
+SPANS_X = left("api") - 14
 
 # (path, [(label, x, y, anchor)], colour)
 EDGES = [
-    (f"M{right('planner')} {cy('planner')}H{left('api') - 4}",
-     [("POST", (right("planner") + left("api")) / 2, cy("api") - 10, "middle")], TEAL),
-    (f"M{right('api')} {cy('api')}H{left('workflow') - 4}",
-     [("scenario", (right("api") + left("workflow")) / 2, cy("api") - 10, "middle")], MUTED),
-    (f"M{cx('workflow') - 50} {bottom('workflow')}V{ELBOW}H{cx('inv')}V{top('inv') - 4}",
-     [("stock, delay", cx("inv") + 8, GAP_TOOLS, "start")], MUTED),
-    (f"M{cx('workflow')} {bottom('workflow')}V{top('uae') - 4}",
-     [("CIF, TEU, transit", cx("uae") + 8, GAP_TOOLS, "start")], MUTED),
-    (f"M{cx('workflow') + 50} {bottom('workflow')}V{ELBOW}H{Q_IN}V{top('rag') - 4}",
-     [("question", Q_IN - 8, GAP_TOOLS, "end")], MUTED),
-    (f"M{cx('inv')} {bottom('inv')}V{top('data') - 4}", [("read xlsx", cx("inv") + 8, GAP_DATA, "start")], MUTED),
-    (f"M{cx('uae')} {bottom('uae')}V{top('data') - 4}", [("read csv, json", cx("uae") + 8, GAP_DATA, "start")], MUTED),
-    (f"M{cx('rag')} {bottom('rag')}V{top('pdfs') - 4}", [("read pages", cx("rag") + 8, GAP_DATA, "start")], MUTED),
-    (f"M{P_OUT} {top('rag')}V{bottom('screen') + 4}", [("passages", P_OUT + 8, GAP_TOOLS, "start")], MUTED),
-    (f"M{right('screen')} {cy('screen')}H{left('foundry') - 4}",
-     [("safe evidence", (right("screen") + left("foundry")) / 2, cy("screen") - 26, "middle"),
-      ("+ numbers", (right("screen") + left("foundry")) / 2, cy("screen") - 11, "middle")], AMBER),
-    (f"M{cx('foundry')} {top('foundry')}V{cy('cite')}H{right('cite') + 4}",
-     [("draft plan", cx("foundry") + 10, 140, "start")], MUTED),
-    (f"M{left('cite')} {cy('cite')}H{right('signoff') + 4}",
-     [("cited plan", (right("signoff") + left("cite")) / 2, cy("cite") - 10, "middle")], TEAL),
+    (f"M{right('planner')} {cy('planner')}H{left('api') - 4}", [("POST", mid("planner", "api"), cy("api") - 10, "middle")], TEAL),
+    (f"M{right('api')} {cy('api')}H{left('snapshot') - 4}", [("facts", mid("api", "snapshot"), cy("api") - 10, "middle")], MUTED),
+    (f"M{right('snapshot')} {cy('snapshot')}H{left('retrieval') - 4}", [("question", mid("snapshot", "retrieval"), cy("api") - 10, "middle")], MUTED),
+    (f"M{right('retrieval')} {cy('retrieval') - 12}H{left('screen') - 4}", [("passages", mid("retrieval", "screen"), cy("api") - 22, "middle")], MUTED),
+    (f"M{right('screen')} {cy('screen')}H{left('shields') - 4}", [("opt-in", mid("screen", "shields"), cy("api") - 10, "middle")], ROSE),
+    (f"M{cx('snapshot')} {bottom('snapshot')}V{top('tools') - 4}", [("stock, ETA", cx("tools") + 8, top("tools") - 26, "start")], MUTED),
+    (f"M{left('tools')} {cy('tools')}H{right('data') + 4}", [("read", mid("data", "tools"), cy("tools") - 10, "middle")], MUTED),
+    (f"M{cx('retrieval')} {bottom('retrieval')}V{top('pdfs') - 4}", [("BM25", cx("pdfs") + 8, top("pdfs") - 26, "start")], MUTED),
+    (f"M{right('retrieval')} {cy('retrieval') + 14}H{SEARCH_X}V{cy('search')}H{left('search') - 4}", [("opt-in", SEARCH_X + 8, top("pdfs") - 26, "start")], AMBER),
+    (f"M{cx('snapshot')} {top('snapshot')}V{UP}H{left('store') - 4}", [("save", cx("snapshot") + 8, top("snapshot") - 40, "start")], MUTED),
+    (f"M{right('store')} {cy('store')}H{left('bplanner') - 4}", [("snapshot", mid("store", "bplanner"), cy("store") - 10, "middle")], MUTED),
+    (f"M{right('bplanner')} {cy('bplanner')}H{left('foundry') - 4}", [("tool calls", mid("bplanner", "foundry"), cy("store") - 10, "middle")], AMBER),
+    (f"M{left('store')} {BACK}H{right('signoff') + 4}", [("checked plan", mid("signoff", "store") - 120, BACK - 10, "middle")], TEAL),
+    (f"M{left('api')} {cy('api') + 20}H{SPANS_X}V{cy('insights')}H{left('insights') - 4}", [("spans", SPANS_X + 8, cy("insights") - 10, "start")], AMBER),
 ]
 
 BADGES = {
-    1: ((right("planner") + left("api")) / 2, cy("planner") + 20),
-    2: ((right("api") + left("workflow")) / 2, cy("api") + 20),
-    3: ((cx("workflow") + 50 + Q_IN) / 2, ELBOW),
-    4: (P_OUT, ELBOW),
-    5: ((right("screen") + left("foundry")) / 2, cy("screen") + 22),
-    6: (cx("foundry") - 22, 136),
-    7: ((right("signoff") + left("cite")) / 2, cy("cite") + 20),
+    1: (mid("planner", "api"), cy("planner") + 20),
+    2: (mid("api", "snapshot"), cy("api") + 20),
+    3: (mid("snapshot", "retrieval"), cy("api") + 20),
+    4: (mid("retrieval", "screen") + 16, cy("api") + 22),
+    5: (cx("snapshot") - 22, (UP + top("snapshot")) / 2),
+    6: (mid("bplanner", "foundry"), cy("store") + 22),
+    7: (mid("signoff", "store") - 120, BACK + 20),
 }
 
 TOUR = (
-    f"M{cx('planner')} {cy('planner')}H{cx('workflow') + 50}V{ELBOW}H{Q_IN}V{cy('rag')}"
-    f"H{P_OUT}V{cy('screen')}H{cx('foundry')}V{cy('cite')}H{cx('signoff')}"
+    f"M{cx('planner')} {cy('planner')}H{cx('snapshot')}V{UP}H{cx('foundry')}"
+    f"V{BACK}H{cx('signoff')}"
 )
 
 
@@ -198,7 +197,7 @@ def architecture() -> str:
         f"""
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {vw} 720" width="{vw}" height="720" role="img" aria-labelledby="t d">
   <title id="t">Masar architecture</title>
-  <desc id="d">The planner posts a scenario to the FastAPI service. The evidence workflow calls deterministic tools and BM25 retrieval over the policy and contract PDFs. Retrieved passages are screened for prompt injection, then Microsoft Foundry drafts a plan. A citation check rejects unknown sources, and a person signs off each action.</desc>
+  <desc id="d">The planner posts a decision to the FastAPI service on Azure Container Apps. The decision snapshot runs the deterministic tools and retrieval (local BM25, or Azure AI Search when enabled), screens passages locally and with Prompt Shields when enabled, and saves the snapshot. The bounded planner reads the snapshot through allowlisted tools and calls Microsoft Foundry; plans with new numbers or unread citations are rejected. The planner reviews each action and exports a PDF brief. Metadata-only spans go to Application Insights.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0L10 5L0 10z" fill="{MUTED}"/>
@@ -219,10 +218,10 @@ def architecture() -> str:
   <rect width="{vw}" height="720" rx="18" fill="{BG}"/>
   <rect x="16" y="18" width="{W + 28}" height="{bottom('planner') + 24 - 18}" rx="14" fill="none" stroke="{LINE}" stroke-width="1.5" stroke-dasharray="5 5"/>
   <text x="32" y="40" class="zone" fill="{MUTED}">BROWSER</text>
-  <rect x="{C1 - 26}" y="18" width="{right('screen') + 22 - (C1 - 26)}" height="{bottom('data') + 26 - 18}" rx="14" fill="#0F2429" stroke="{AMBER}" stroke-opacity=".45"/>
-  <text x="{C1 - 8}" y="40" class="zone" fill="{AMBER}">AZURE CONTAINER APPS · MASAR API</text>
-  <rect x="{C4 - 16}" y="{R1 - 22}" width="{W + 32}" height="{H + 58}" rx="14" fill="none" stroke="{AMBER}" stroke-dasharray="5 5" stroke-opacity=".7"/>
-  <text x="{C4 + W / 2}" y="{R1 + H + 22}" class="zone" fill="{AMBER}" text-anchor="middle">AZURE AI</text>""",
+  <rect x="{C1 - 20}" y="18" width="{right('screen') + 20 - (C1 - 20)}" height="{bottom('data') + 26 - 18}" rx="14" fill="#0F2429" stroke="{AMBER}" stroke-opacity=".45"/>
+  <text x="{C1 - 2}" y="40" class="zone" fill="{AMBER}">AZURE CONTAINER APPS · MASAR API</text>
+  <rect x="{C5 - 16}" y="18" width="{W + 32}" height="{bottom('insights') + 26 - 18}" rx="14" fill="none" stroke="{AMBER}" stroke-dasharray="5 5" stroke-opacity=".7"/>
+  <text x="{C5 + W / 2}" y="40" class="zone" fill="{AMBER}" text-anchor="middle">AZURE SERVICES</text>""",
     ]
     for e in EDGES:
         parts.append(edge(*e))
@@ -238,7 +237,7 @@ def architecture() -> str:
     <rect width="14" height="14" rx="3" fill="{PANEL}" stroke="{TEAL}"/><text x="22" y="12">App and tools</text>
     <rect x="150" width="14" height="14" rx="3" fill="{PANEL}" stroke="{ROSE}"/><text x="172" y="12">Guardrail</text>
     <rect x="270" width="14" height="14" rx="3" fill="{PANEL}" stroke="{VIOLET}"/><text x="292" y="12">Data in the repo</text>
-    <rect x="420" width="14" height="14" rx="3" fill="{PANEL}" stroke="{AMBER}"/><text x="442" y="12">Model on Microsoft Foundry</text>
+    <rect x="420" width="14" height="14" rx="3" fill="{PANEL}" stroke="{AMBER}"/><text x="442" y="12">Azure service</text>
     <circle cx="657" cy="7" r="10" fill="{AMBER}"/><text x="657" y="12" class="num">1</text><text x="676" y="12">Request order (see "How a request flows")</text>
   </g>
 </svg>""")

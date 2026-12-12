@@ -77,19 +77,19 @@ real tools and retrieval. All inventory and supplier data is synthetic.</sub>
 
 ## How it works
 
-<img src="docs/readme/architecture.svg" alt="Masar architecture: browser, FastAPI service on Azure Container Apps, tools, retrieval, guardrails and Microsoft Foundry" width="100%">
+<img src="docs/readme/architecture.svg" alt="Masar architecture: browser, FastAPI service and decision records on Azure Container Apps, tools, retrieval, guardrails, bounded planner, Microsoft Foundry, Azure AI Search, Prompt Shields and Application Insights" width="100%">
 
 ### How a request flows
 
 | Step | What happens | Code |
 |:-:|---|---|
-| **1** | The planner picks a product, enters the delay and asks a question in English or Arabic. | [`web/workspace.tsx`](web/workspace.tsx) |
-| **2** | The FastAPI service validates the request and starts the evidence workflow. | [`api/web.py`](src/supplychain_copilot/api/web.py) |
-| **3** | Tools calculate stock cover and shortage, match suppliers, and compute tariff, port and Ramadan figures. BM25 retrieval finds the relevant policy and contract pages. | [`agent/workflow.py`](src/supplychain_copilot/agent/workflow.py), [`tools/`](src/supplychain_copilot/tools), [`rag/`](src/supplychain_copilot/rag) |
-| **4** | Retrieved passages are untrusted. The injection screen drops any passage that tries to give the model instructions. | [`guardrails/injection.py`](src/supplychain_copilot/guardrails/injection.py) |
-| **5** | Only on `/api/plan`: the safe passages and tool results go to a model deployment on Microsoft Foundry, signed in with Microsoft Entra ID. | [`llm/foundry.py`](src/supplychain_copilot/llm/foundry.py) |
-| **6** | The citation check rejects the draft if it cites a page that was not retrieved, or cites nothing when evidence exists. | [`agent/respond.py`](src/supplychain_copilot/agent/respond.py) |
-| **7** | The planner reviews the cited plan and approves, holds or escalates each action. | [`SignOffDialog.tsx`](web/components/workspace/SignOffDialog.tsx) |
+| **1** | The planner enters the product, the decision date, the original ETA and the delay, and asks a question in English or Arabic. | [`web/workspace.tsx`](web/workspace.tsx) |
+| **2** | `POST /api/decisions` validates the facts and builds a decision snapshot. | [`api/decisions.py`](src/supplychain_copilot/api/decisions.py) |
+| **3** | The snapshot runs every tool once (stock cover, suppliers, UAE port routes, tariff, working days) and retrieves policy and contract pages: local BM25 by default, or Azure AI Search hybrid search when `MASAR_RETRIEVAL=azure`. | [`agent/workflow.py`](src/supplychain_copilot/agent/workflow.py), [`tools/`](src/supplychain_copilot/tools), [`rag/`](src/supplychain_copilot/rag) |
+| **4** | Retrieved passages are untrusted. The local injection screen drops instruction-like text; with `MASAR_PROMPT_SHIELDS=azure`, Azure AI Content Safety Prompt Shields also checks each passage and fails closed. | [`guardrails/`](src/supplychain_copilot/guardrails) |
+| **5** | The snapshot is saved as a decision record (SQLite). | [`api/decisions.py`](src/supplychain_copilot/api/decisions.py) |
+| **6** | On `POST /api/decisions/{id}/plan`, the bounded planner lets a Microsoft Foundry model read the snapshot through allowlisted, read-only tools. It rejects a plan that cites an unread passage or uses a number no tool returned. | [`agent/planner.py`](src/supplychain_copilot/agent/planner.py), [`llm/foundry.py`](src/supplychain_copilot/llm/foundry.py) |
+| **7** | The planner approves, holds or escalates each recommendation, and can export a PDF brief in English or Arabic. Nothing is sent or executed. | [`api/decisions.py`](src/supplychain_copilot/api/decisions.py), [`api/brief.py`](src/supplychain_copilot/api/brief.py) |
 
 Every request gets an `X-Request-ID` and an OpenTelemetry span. When
 `APPLICATIONINSIGHTS_CONNECTION_STRING` is set, spans go to Azure Monitor with metadata only

@@ -23,10 +23,10 @@ const VISUALS = process.env.VISUALS || "/mnt/project-files/slide-visuals";
 // kind: "code" = deterministic, unit-tested; "model" = Microsoft Foundry; "human" = person.
 const BLOCKS = [
   ["Browser", [["Masar web workspace", "React 19, TypeScript, English and Arabic", "human"]]],
-  ["API", [["FastAPI backend", "/api/products, /api/evidence, /api/plan", "code"]]],
+  ["API", [["FastAPI backend", "/api/decisions, /api/simulate, /api/chat", "code"], ["Decision records", "Snapshot, plan, reviews, PDF brief", "code"]]],
   ["Tools", [["Inventory risk", "Cover and shortage", "code"], ["Port alternatives", "Khalifa, Khor Fakkan, DWC", "code"], ["Tariff sensitivity", "Duty on CIF value", "code"], ["Supplier lookup", "Synthetic directory", "code"]]],
-  ["Evidence", [["RAG retrieval", "Policy, contract, UAE guidance", "code"], ["Injection screen", "Removes unsafe text", "code"], ["Citation check", "Rejects unknown sources", "code"]]],
-  ["Model and cloud", [["Microsoft Foundry", "Explains evidence, writes the plan", "model"], ["Azure Container Apps", "GitHub Actions deploys", "code"], ["Planner approval", "A person approves each action", "human"]]],
+  ["Evidence", [["Retrieval", "Local BM25 or Azure AI Search", "code"], ["Injection screen", "Local, then Prompt Shields", "code"], ["Bounded planner", "Checks numbers and citations", "code"]]],
+  ["Model and cloud", [["Microsoft Foundry", "Model and embeddings", "model"], ["Azure Container Apps", "GitHub Actions deploys", "code"], ["Application Insights", "Metadata-only spans", "code"], ["Planner approval", "Approve, hold or escalate", "human"]]],
 ];
 
 const THEME = {
@@ -63,7 +63,7 @@ const S_TITLE = 30, S_BODY = 16, S_SMALL = 12, S_HERO = 64;
 pres.defineSlideMaster({
   title: "CONTENT", background: { color: BG }, margin: [0.5, 0.6, 0.6, 0.6],
   objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.45, w: 12.13, h: 1.4, bold: true, color: INK, margin: 0, valign: "top", align: "left" }, text: "" } }],
-  slideNumber: { x: 12.33, y: 6.95, w: 0.4, h: 0.3, fontSize: S_SMALL, fontFace: F.ui, color: GREY, align: "right" },
+  slideNumber: { x: 12.03, y: 6.95, w: 0.7, h: 0.3, fontSize: S_SMALL, fontFace: F.ui, color: GREY, align: "right" },
 });
 pres.defineSlideMaster({ title: "PLAIN", background: { color: BG } });
 
@@ -75,7 +75,7 @@ const KIND = { code: MINT, model: ACC, human: GREY };
 // Corner motif from the earlier design: a faint teal ring and an amber dot. They have the same
 // names on every slide, so Morph glides them from corner to corner.
 // One entry per slide, in order. null = no ring on that slide (the slide is full); Morph fades it.
-const HALOS = [[8.9, 2.4, 6.4], [-1.6, 5.0, 3.2], [11.9, 2.3, 2.6], [-1.5, 6.2, 2.8], null, null, null, null, null, null, [10.7, 5.2, 3.6], [11.2, 6.0, 3.2], null, null, null, [10.9, 5.9, 3.4], [-1.0, 5.0, 3.4], [10.9, 6.1, 3.2], null, [10.9, 6.0, 3.2], [10.6, 5.4, 3.6], [9.4, 4.9, 5.0]];
+const HALOS = [[8.9, 2.4, 6.4], [-1.6, 5.0, 3.2], [11.9, 2.3, 2.6], [-1.5, 6.2, 2.8], null, null, null, null, null, null, [10.7, 5.2, 3.6], null, null, null, null, [10.9, 5.9, 3.4], [-1.0, 5.0, 3.4], [10.9, 6.1, 3.2], null, [10.9, 6.0, 3.2], [10.6, 5.4, 3.6], [9.4, 4.9, 5.0]];
 let slideNo = 0;
 const motif = (s) => {
   const h = HALOS[slideNo++];
@@ -165,9 +165,9 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
   pres.addSection({ title: "Methodology" });
   {
     const s = slide("Methodology", "Tools calculate the numbers, documents give the facts, and the model explains them");
-    // Diagram made with archify (github.com/tt-a1i/archify) from main de43d2c.
+    // Diagram made with archify (github.com/tt-a1i/archify) from main 3e2fc1e.
     // Source: docs/diagrams/masar-architecture.archify.json. Re-run archify and re-export the PNG to change it.
-    const iw = 11.4, ih = iw * 550 / 1450, ix = (13.333 - iw) / 2, iy = 1.85;
+    const iw = 11.4, ih = iw * 550 / 1506, ix = (13.333 - iw) / 2, iy = 1.85;
     // Looping video of archify's Live motion (comets along each connection), recorded from
     // masar-architecture.html. PowerPoint cannot play SVG animation, so the deck uses MP4.
     s.addMedia({ type: "video", path: path.join(__dirname, "masar-architecture.mp4"), x: ix, y: iy, w: iw, h: ih, objectName: "archify",
@@ -176,7 +176,7 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
     table(s, "rules", [["Numbers come from tools", "Claims come from citations", "Actions come from people"], ["The model does not calculate stock, shortage or cost.", "Each policy claim has a [file, p. N] citation.", "Orders and supplier contact stay as recommendations."]],
       { x: ix, y: 6.2, w: iw, colW: [iw / 3, iw / 3, iw / 3], rowH: [0.34, 0.62] });
     A(s, "rules", "float", 600, 600);
-    s.addNotes("Architecture made with archify from the repository at commit de43d2c. Each box links to its source lines in docs/diagrams/masar-architecture.archify.json.");
+    s.addNotes("Architecture made with archify from the repository at commit 3e2fc1e. Dashed lines are opt-in Azure services (MASAR_RETRIEVAL, MASAR_PROMPT_SHIELDS, APPLICATIONINSIGHTS_CONNECTION_STRING); the default is local. The bounded planner reads the saved snapshot through allowlisted tools and calls Microsoft Foundry. Each box links to its source lines in docs/diagrams/masar-architecture.archify.json.");
   }
 
   // ================= 5. Block diagram =================
@@ -304,21 +304,21 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
   // ================= 8. Front end =================
   {
     const s = slide("Methodology", "Planners use the copilot in a browser workspace, in English or Arabic");
-    s.addImage({ path: path.join(VISUALS, "en-04-workspace-evidence.png"), x: 0.6, y: 1.9, w: 7.5, h: 4.22, objectName: "shot", altText: "The Masar web workspace with inventory exposure for a late UHT milk shipment" });
-    hr(s, "shot rule", 0.6, 6.12, 7.5);
-    T(s, "Masar web workspace. Synthetic data.", { x: 0.6, y: 6.2, w: 7.5, h: 0.3, fontSize: S_SMALL, color: GREY, objectName: "shot cap" });
+    s.addImage({ path: path.join(VISUALS, "en-09-decision-evidence.png"), x: 0.6, y: 1.9, w: 6.67, h: 4.3, objectName: "shot", altText: "Masar decision evidence: inventory exposure and ranked alternatives for a late UHT milk shipment" });
+    hr(s, "shot rule", 0.6, 6.25, 6.67);
+    T(s, "Jebel Ali example, 7 days late. Synthetic data. Amounts in AED.", { x: 0.6, y: 6.32, w: 6.67, h: 0.3, fontSize: S_SMALL, color: GREY, objectName: "shot cap" });
     s.addText([
-      { text: "Enter the product and the delay.", options: { bullet: { type: "number" }, breakLine: true } },
-      { text: "Examine stock exposure, cited text and suppliers.", options: { bullet: { type: "number" }, breakLine: true } },
-      { text: "Get a cited plan from Microsoft Foundry.", options: { bullet: { type: "number" }, breakLine: true } },
-      { text: "Approve or reject each recommendation.", options: { bullet: { type: "number" } } },
-    ], { isTextBox: true, x: 8.5, y: 1.95, w: 4.23, h: 2.4, fontSize: S_BODY, color: HEX.dk1, margin: 0, valign: "top", paraSpaceAfter: 8, objectName: "steps" });
-    table(s, "api", [["FastAPI endpoint", ""], ["GET /api/products", "Products"], ["POST /api/evidence", "Evidence"], ["POST /api/plan", "Plan"]], { x: 8.5, y: 4.4, w: 4.23, colW: [2.6, 1.63], rowH: 0.4, boldCol: 0 });
+      { text: "Enter the product, the original ETA and the delay.", options: { bullet: { type: "number" }, breakLine: true } },
+      { text: "Examine stock exposure, ranked routes and cited text.", options: { bullet: { type: "number" }, breakLine: true } },
+      { text: "Get a checked plan from Microsoft Foundry.", options: { bullet: { type: "number" }, breakLine: true } },
+      { text: "Approve, hold or escalate each action. Export a PDF brief.", options: { bullet: { type: "number" } } },
+    ], { isTextBox: true, x: 7.6, y: 1.95, w: 5.13, h: 2.4, fontSize: S_BODY, color: HEX.dk1, margin: 0, valign: "top", paraSpaceAfter: 8, objectName: "steps" });
+    table(s, "api", [["FastAPI endpoint", ""], ["POST /api/decisions", "Snapshot"], ["POST …/{id}/plan", "Plan"], ["PUT …/reviews/{rec}", "Review"], ["GET …/brief.pdf", "PDF brief"]], { x: 7.6, y: 4.3, w: 5.13, colW: [3.4, 1.73], rowH: 0.38, boldCol: 0 });
     A(s, "shot", "fade", 100, 800);
     A(s, ["shot rule", "shot cap"], "fade", 500, 400);
     A(s, "steps", "float", 800, 600);
     A(s, "api", "float", 1300, 600);
-    s.addNotes("The browser shows tool results. It does not calculate them. The app uses React 19 and TypeScript, built with Vite. It has a right-to-left layout for Arabic. Labels show synthetic data and AI-generated images. The API logs each request with a request ID.");
+    s.addNotes("Ranked alternatives sort the routes by shortage at delivery, then by route cost. Each review is stored as a decision record. The browser shows tool results. It does not calculate them. The app uses React 19 and TypeScript, built with Vite. It has a right-to-left layout for Arabic. Labels show synthetic data and AI-generated images. The API logs each request with a request ID.");
   }
 
   // ================= Landing page (EN and AR) =================
@@ -339,18 +339,18 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
   // ================= Arabic workspace =================
   {
     const s = slide("Methodology", "In Arabic, the workspace shows all text and the layout from right to left");
-    s.addImage({ path: path.join(VISUALS, "ar-04-workspace-evidence.png"), x: 0.6, y: 1.9, w: 7.5, h: 4.22, objectName: "shot ar", altText: "The Masar workspace in Arabic, right to left" });
-    T(s, "Masar workspace in Arabic. Synthetic data.", { x: 0.6, y: 6.2, w: 7.5, h: 0.3, fontSize: S_SMALL, color: GREY, objectName: "shot ar cap" });
-    const pairs = [["Inventory exposure", "مخاطر المخزون"], ["Policy evidence", "الأدلة من السياسات"], ["Planner review", "مراجعة المخطّط"], ["Open copilot", "افتح المساعد"]];
+    s.addImage({ path: path.join(VISUALS, "ar-09-decision-evidence.png"), x: 0.6, y: 1.9, w: 6.67, h: 4.3, objectName: "shot ar", altText: "The Masar decision evidence in Arabic, right to left" });
+    T(s, "Masar workspace in Arabic. Synthetic data.", { x: 0.6, y: 6.3, w: 6.67, h: 0.3, fontSize: S_SMALL, color: GREY, objectName: "shot ar cap" });
+    const pairs = [["Inventory exposure", "مخاطر المخزون"], ["Ranked alternatives", "البدائل مرتّبة"], ["Escalation required", "التصعيد مطلوب"], ["Supplier candidates", "المورّدون المحتملون"]];
     pairs.forEach(([en, ar], i) => {
       const y = 1.95 + i * 0.95;
-      T(s, ar, { x: 8.5, y, w: 4.23, h: 0.5, fontSize: 22, fontFace: AR, bold: true, align: "right", rtlMode: true, lang: "ar-AE", objectName: `ar ${i}` });
-      T(s, en, { x: 8.5, y: y + 0.48, w: 4.23, h: 0.3, fontSize: S_SMALL, color: GREY, align: "right", objectName: `ar en ${i}` });
-      hr(s, `ar r ${i}`, 8.5, y + 0.86, 4.23);
+      T(s, ar, { x: 7.6, y, w: 5.13, h: 0.5, fontSize: 22, fontFace: AR, bold: true, align: "right", rtlMode: true, lang: "ar-AE", objectName: `ar ${i}` });
+      T(s, en, { x: 7.6, y: y + 0.48, w: 5.13, h: 0.3, fontSize: S_SMALL, color: GREY, align: "right", objectName: `ar en ${i}` });
+      hr(s, `ar r ${i}`, 7.6, y + 0.86, 5.13);
       A(s, [`ar ${i}`, `ar en ${i}`, `ar r ${i}`], "float", 700 + i * 250, 500);
     });
     A(s, "shot ar", "fade", 100, 800); A(s, "shot ar cap", "fade", 500, 400);
-    s.addNotes("The Arabic labels come from the app's copy file (web/copy.ts). Retrieval also accepts Arabic questions; one UAE test case asks about Ramadan in Arabic.");
+    s.addNotes("The Arabic labels are from the workspace in Arabic. The PDF brief is also available in Arabic. Retrieval also accepts Arabic questions; one UAE test case asks about Ramadan in Arabic.");
   }
 
   // ================= 9. CI/CD =================
@@ -434,9 +434,9 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
   pres.addSection({ title: "Challenges" });
   {
     const s = slide("Challenges", "The copilot treats retrieved text as untrusted input", "open");
-    table(s, "guard", [["Stage", "Control"], ["Before the model", "The injection screen removes text that says “ignore previous instructions” or asks for secrets. The planner sees the removed text."], ["In the model", "The system prompt tells the model not to obey instructions in documents. The model gets results, not raw spreadsheets."], ["After the model", "Unknown or missing citations stop the answer. The answer tells the age of the data and supplier availability. Each action needs human approval."]],
+    table(s, "guard", [["Stage", "Control"], ["Before the model", "The local screen removes text that says “ignore previous instructions” or asks for secrets. When enabled, Azure Prompt Shields checks each passage and fails closed."], ["In the model", "The model reads only allowlisted, read-only snapshot tools: at most 6 model calls and 16 tool calls. It cannot run a calculation or take an action."], ["After the model", "A plan with an unread citation, or a number that no tool returned, is rejected. The planner approves, holds or escalates each action."]],
       { x: 0.6, y: 2.0, w: 12.13, colW: [3.0, 9.13], rowH: [0.45, 1.0, 1.0, 1.0], boldCol: 0 });
-    T(s, "Tests in tests/security show that the screen removes injected text before the model. The system logs each Foundry call with a request ID and latency.", { x: 0.6, y: 5.75, w: 12, h: 0.6, fontSize: S_SMALL, color: GREY, objectName: "note" });
+    T(s, "Tests in tests/security check the screen, the plan citations and the planner bounds. Each request has a request ID and a metadata-only span. Application Insights gets the spans when it is configured.", { x: 0.6, y: 5.75, w: 12, h: 0.6, fontSize: S_SMALL, color: GREY, objectName: "note" });
     A(s, "guard", "float", 100, 700);
     A(s, "note", "fade", 800, 400);
     s.addNotes("A document can contain hidden instructions. The copilot removes them before the model, controls the model, and checks the answer after the model.");
@@ -452,8 +452,8 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
       s.addText(items.map((txt, j) => ({ text: txt, options: { bullet: { indent: 16 }, breakLine: j < items.length - 1 } })), { isTextBox: true, x, y: 2.55, w: 5.8, h: 3.8, fontSize: S_BODY, color: HEX.dk1, margin: 0, valign: "top", paraSpaceAfter: 8, objectName: nm + " l" });
       A(s, [nm + " h", nm + " r", nm + " l"], "float", t, 600);
     };
-    col("built", 0.6, "Built", ["Inventory, retrieval and supplier tools", "UAE tools: tariff, port alternatives, Ramadan demand", "Retrieval in English and Arabic", "Answers from Foundry with a citation check", "Injection screen and security tests", "Evaluation: 3 of 3 and 7 of 7 pass", "Web workspace in two languages, and a typed API", "CI/CD to Azure Container Apps"], 100);
-    col("next", 6.93, "Next", ["Foundry evaluation of the generated answers", "UAE AI Charter risk register", "PDPL data-handling note", "System card and human-oversight design"], 500);
+    col("built", 0.6, "Built", ["Tools: stock, suppliers, ports, tariff, Ramadan", "Decision records with per-action review and PDF brief", "Bounded Foundry planner with number and citation checks", "Opt-in Azure AI Search, Prompt Shields, Application Insights", "Retrieval and workspace in English and Arabic", "Evaluation: 3 of 3 and 7 of 7 pass", "CI/CD to Azure Container Apps"], 100);
+    col("next", 6.93, "Next", ["Run the Foundry plan evaluation and report the results", "Move decision records from SQLite to a managed Azure database", "UAE AI Charter risk register", "PDPL data-handling note", "System card and human-oversight design"], 500);
   }
 
   // ================= 15. Ask =================
