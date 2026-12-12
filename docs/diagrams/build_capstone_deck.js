@@ -75,7 +75,7 @@ const KIND = { code: MINT, model: ACC, human: GREY };
 // Corner motif from the earlier design: a faint teal ring and an amber dot. They have the same
 // names on every slide, so Morph glides them from corner to corner.
 // One entry per slide, in order. null = no ring on that slide (the slide is full); Morph fades it.
-const HALOS = [[8.9, 2.4, 6.4], [-1.6, 5.0, 3.2], [11.9, 2.3, 2.6], [-1.5, 6.2, 2.8], null, null, null, null, null, null, [10.7, 5.2, 3.6], null, null, null, null, [10.9, 5.9, 3.4], [-1.0, 5.0, 3.4], [10.9, 6.1, 3.2], null, [10.9, 6.0, 3.2], [10.6, 5.4, 3.6], [9.4, 4.9, 5.0]];
+const HALOS = [[8.9, 2.4, 6.4], [-1.6, 5.0, 3.2], [11.9, 2.3, 2.6], [-1.5, 6.2, 2.8], null, null, null, null, null, [10.7, 5.2, 3.6], null, null, null, null, [10.9, 5.9, 3.4], [-1.0, 5.0, 3.4], [10.9, 6.1, 3.2], null, [10.9, 6.0, 3.2], [10.6, 5.4, 3.6], [9.4, 4.9, 5.0]];
 let slideNo = 0;
 const motif = (s) => {
   const h = HALOS[slideNo++];
@@ -112,7 +112,7 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
     T(s, "مسار", { x: 8.4, y: 0.5, w: 4.3, h: 1.6, fontSize: 96, fontFace: AR, bold: true, color: ACC, align: "right", rtlMode: true, lang: "ar-AE", objectName: "deck ar" });
     A(s, "deck ar", "fade", 900, 800);
     T(s, "Group 8 · BITS Pilani Dubai × Tecoholic capstone 2026", { x: 0.6, y: 6.0, w: 12, h: 0.4, fontSize: S_BODY, fontFace: F.ui, color: GREY, objectName: "sub" });
-    T(s, "Mehul Gupta, Chirudeva Reddy, Vania Roy, Ankitha Gupta", { x: 0.6, y: 6.45, w: 12, h: 0.4, fontSize: S_BODY, fontFace: F.ui, bold: true, objectName: "team" });
+    T(s, "Chirudeva Reddy, Mehul Gupta, Vania Roy, Ankitha Gupta", { x: 0.6, y: 6.45, w: 12, h: 0.4, fontSize: S_BODY, fontFace: F.ui, bold: true, objectName: "team" });
     A(s, "deck title", "zoom", 0, 1000);
     A(s, ["sub", "team"], "float", 600, 700);
     s.addNotes("We are Group 8. We made a copilot for logistics planners in Dubai. It uses Microsoft Foundry.");
@@ -201,7 +201,7 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
     s.addNotes("The BLOCKS table in the generator draws this diagram. The teal block is the only model call.");
   }
 
-  // ================= Data and sources (3 slides) =================
+  // ================= Data and sources (2 slides) =================
   // Merge: paste this block inside the async builder of build_capstone_deck.js, after the
   // block diagram slide (Methodology). Add three entries to HALOS at the same position:
   // null, null, null (the tables fill the slides). It uses only helpers that the deck has.
@@ -216,7 +216,7 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
 
     // ---- Documents for RAG citations ----
     {
-      const s = slide("Methodology", "The copilot cites three documents, and each citation gives the file and the page");
+      const s = slide("Methodology", "Retrieval and citations");
       srcTable(s, "docs", [
         ["Document", "Contents", "Pages", "Claims it supports"],
         ["policies.pdf", "Procurement, inventory and supplier policy", "8", "Order, stock and supplier rules in the plan"],
@@ -231,7 +231,7 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
 
     // ---- Data files for the tools ----
     {
-      const s = slide("Methodology", "Tools calculate each number from five data files: three synthetic and two public");
+      const s = slide("Methodology", "Data used");
       srcTable(s, "files", [
         ["Data file", "Contents", "Source", "Numbers it supplies"],
         ["inventory.xlsx", "35 products: stock, daily demand, Ramadan multiplier", "Synthetic", "Pet food: 145 units in stock, 32 sold a day"],
@@ -244,20 +244,6 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
       A(s, "files", "float", 100, 700);
       A(s, "files note", "fade", 800, 400);
       s.addNotes("Folders: data/synthetic and data/public. Code: tools/inventory_data.py, tools/suppliers.py and tools/uae_benchmarks.py. The public files come from the World Bank Open Data API (World Development Indicators). scripts/fetch_uae_public_data.py makes them again. The 23.5 million TEU is all UAE ports together, not Jebel Ali only (indicator IS.SHP.GOOD.TU, 23,466,906 TEU). Tariff means are national averages up to 2021. They are not the duty on one shipment.");
-    }
-
-    // ---- Evaluation sets ----
-    {
-      const s = slide("Methodology", "Two test sets check the tools against values from the same data files");
-      srcTable(s, "evals", [
-        ["Test set", "Cases", "Data files that it reads", "Result"],
-        ["local_baseline.json", "3 pet-store delays", "inventory.xlsx; contract.pdf p. 7 is the expected citation", "3 of 3 pass"],
-        ["uae_disruptions.json", "7 Dubai disruptions, 1 in Arabic", "inventory.xlsx, port and tariff files, UAE guidance PDF", "7 of 7 pass"],
-      ], { y: 2.0, colW: [3.3, 2.9, 4.13, 1.8], rowH: [0.45, 1.05, 1.05] });
-      T(s, "The expected values come from the committed data. If the data changes, the expected values must change too. We ran both sets again on 11 Dec 2026, tools only, with no model calls.", { x: 0.6, y: 4.75, w: 12.13, h: 0.6, fontSize: S_SMALL, color: GREY, objectName: "evals note" });
-      A(s, "evals", "float", 100, 700);
-      A(s, "evals note", "fade", 800, 400);
-      s.addNotes("Folder: eval/datasets. Command: python -m supplychain_copilot.evaluation.local_baseline. Raw results go to eval/results, which git ignores. Both sets have the classification synthetic.");
     }
   }
 
@@ -355,7 +341,7 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
 
   // ================= 9. CI/CD =================
   {
-    const s = slide("Methodology", "GitHub Actions tests and scans each change before it goes to Azure");
+    const s = slide("Methodology", "CI/CD");
     const flow = (key, label, y, steps, t0) => {
       T(s, label, { x: 0.6, y, w: 12, h: 0.3, fontSize: S_SMALL, color: GREY, objectName: `${key} k` });
       A(s, `${key} k`, "fade", t0, 300);
@@ -445,7 +431,7 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
   // ================= 14. Status =================
   pres.addSection({ title: "Conclusion" });
   {
-    const s = slide("Conclusion", "The copilot works from end to end; the next work tests the model answers and adds governance");
+    const s = slide("Conclusion", "Future contributions");
     const col = (nm, x, head, items, t) => {
       T(s, head, { x, y: 1.95, w: 5.8, h: 0.35, bold: true, objectName: nm + " h" });
       hr(s, nm + " r", x, 2.4, 5.8);
@@ -467,7 +453,7 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
     A(s, "ask ar", "fade", 600, 600);
     T(s, "Our question for you: which disruption takes your team the most time today?", { x: 0.6, y: 4.5, w: 9.5, h: 0.9, fontSize: S_TITLE - 6, fontFace: F.body, color: GREY, objectName: "ask sub" });
     A(s, "ask sub", "fade", 700, 600);
-    T(s, "Group 8: Mehul Gupta, Chirudeva Reddy, Vania Roy, Ankitha Gupta", { x: 0.6, y: 6.3, w: 12, h: 0.35, fontSize: S_SMALL, color: GREY, objectName: "team" });
+    T(s, "Group 8: Chirudeva Reddy, Mehul Gupta, Vania Roy, Ankitha Gupta", { x: 0.6, y: 6.3, w: 12, h: 0.35, fontSize: S_SMALL, color: GREY, objectName: "team" });
     A(s, "team", "fade", 800, 500);
     s.addNotes("Thank the panel. Ask the practitioner the question, then show the live demo.");
   }
