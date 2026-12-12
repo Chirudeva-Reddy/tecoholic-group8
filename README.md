@@ -104,22 +104,27 @@ sequenceDiagram
     actor P as Planner
     participant W as Web workspace
     participant A as FastAPI
-    participant T as Tools + BM25 retrieval
+    participant T as Tools + retrieval
     participant G as Injection screen
+    participant D as Decision records
     participant F as Microsoft Foundry
-    P->>W: Product, delay, question (EN or AR)
-    W->>A: POST /api/evidence
-    A->>T: Stock cover, suppliers, UAE benchmarks, passages
+    P->>W: Product, dates, delay, question (EN or AR)
+    W->>A: POST /api/decisions
+    A->>T: Stock cover, suppliers, port routes, passages
     T-->>A: Numbers and page citations
     A->>G: Screen passages
-    G-->>W: Evidence card (numbers + safe excerpts)
+    G-->>A: Safe passages
+    A->>D: Save snapshot
+    A-->>W: Evidence (numbers + safe excerpts)
     P->>W: Ask for a recovery plan
-    W->>A: POST /api/plan
-    A->>F: Safe evidence + tool numbers
+    W->>A: POST /api/decisions/{id}/plan
+    A->>F: Bounded planner reads the snapshot
     F-->>A: Draft plan
-    A->>A: Reject unknown or missing citations
+    A->>A: Reject unread citations and unknown numbers
+    A->>D: Save draft
     A-->>W: Cited plan
     P->>W: Approve, hold or escalate each action
+    W->>A: PUT /api/decisions/{id}/reviews/{rec}
 ```
 
 </details>
@@ -146,7 +151,9 @@ python -m supplychain_copilot.agent.demo --product PRD-001 --delay-days 5
 | `compare_corridors`, `leg_dates` | Corridor ETAs on UAE and KSA working calendars (weekend mismatch, holidays). |
 | `calculate_exposure` | Demurrage and contract penalties by Incoterm. |
 
-<sub>The first four feed `/api/evidence` today. The last three are built and unit-tested and are not yet called by the API.</sub>
+<sub>The first four feed `/api/evidence`. Each decision snapshot (`/api/decisions`) and `/api/simulate` run
+`compare_corridors`, `calculate_landed_cost` and `calculate_exposure`. Landed cost and exposure need the CIF value,
+the clearance type and the contract facts. If one is missing, Masar lists it as missing and does not guess it.</sub>
 
 <p align="center"><img src="docs/readme/gulf-routes.svg" alt="Illustrative map of the inbound corridor through the Strait of Hormuz to Jebel Ali, with recovery routes to Khalifa Port, Khor Fakkan and DWC sea-air" width="640"></p>
 
@@ -182,6 +189,16 @@ python scripts/check_foundry_connection.py
 The check script also tests Azure AI Search and Content Safety Prompt Shields, so it needs
 `AZURE_SEARCH_ENDPOINT` and `AZURE_CONTENT_SAFETY_ENDPOINT` too.
 
+Two settings in `.env` switch on the Azure services. Both default to `local`:
+
+| Variable | `azure` value does this |
+|---|---|
+| `MASAR_RETRIEVAL` | Hybrid retrieval from Azure AI Search instead of local BM25. Build the index once with `python scripts/index_azure_search.py` (needs `AZURE_SEARCH_ENDPOINT`, `AZURE_SEARCH_INDEX`, `FOUNDRY_EMBEDDING_ENDPOINT` and `FOUNDRY_EMBEDDING_DEPLOYMENT`). |
+| `MASAR_PROMPT_SHIELDS` | After the local screen, Prompt Shields checks each passage and fails closed. |
+
+Decision records go to one SQLite file, `.masar/decisions.db` by default (`MASAR_DECISIONS_DB` changes it).
+The store has no sign-in, so use it for the demo only.
+
 Then use **Draft plan with Foundry** in the workspace, or the command line:
 
 ```bash
@@ -197,13 +214,22 @@ docker build -t masar .
 docker run -p 8000:8000 masar
 ```
 
+Decision records stay inside the container, so a restart erases them.
+
 ### API
 
 | Method | Path | Returns |
 |---|---|---|
 | `GET` | `/api/products` | Product IDs and names from the synthetic inventory |
+| `POST` | `/api/decisions` | Runs the tools and screened retrieval once and saves an immutable decision snapshot. The workspace uses this route. |
+| `GET` | `/api/decisions/{id}` | The snapshot, its current plan draft and the planner's reviews |
+| `POST` | `/api/decisions/{id}/plan` | A bounded, cited Foundry plan in `en` or `ar` for that snapshot (needs Foundry) |
+| `PUT` | `/api/decisions/{id}/reviews/{recommendation_id}` | Records approve, hold or escalate for one recommendation |
+| `GET` | `/api/decisions/{id}/brief.pdf?language=en\|ar` | A PDF decision brief in English or Arabic |
+| `POST` | `/api/simulate` | Corridor options, landed cost and contract exposure from supplied facts only |
 | `POST` | `/api/evidence` | Stock exposure, screened citations, supplier candidates, and UAE tariff, port, Ramadan and clearance figures |
 | `POST` | `/api/plan` | A cited recovery plan in `en` or `ar` (needs Foundry) |
+| `POST` | `/api/chat` | Streams intake, clarification, planning and answer events (the plan needs Foundry) |
 
 ## Evaluation
 
@@ -213,20 +239,29 @@ python -m supplychain_copilot.evaluation.local_baseline
 
 | Dataset | Scenarios | Quality | Safety | Mean latency | Model cost |
 |---|:-:|:-:|:-:|:-:|:-:|
-| [`local_baseline.json`](eval/datasets/local_baseline.json) | 3 | 3/3 | 3/3 | ~180 ms | $0 |
-| [`uae_disruptions.json`](eval/datasets/uae_disruptions.json) | 7 | 7/7 | 7/7 | ~185 ms | $0 |
+| [`local_baseline.json`](eval/datasets/local_baseline.json) | 3 | 3/3 | 3/3 | ~210 ms | $0 |
+| [`uae_disruptions.json`](eval/datasets/uae_disruptions.json) | 7 | 7/7 | 7/7 | ~180 ms | $0 |
 
-<sub>Run on 11 Dec 2026 on a cloud container. These runs check the tools and retrieval only (no model call),
+<sub>Run on 12 Dec 2026 on a cloud container. These runs check the tools and retrieval only (no model call),
 so the cost is $0. Latency depends on the machine. UAE scenarios cover a JAFZA customs hold, Jebel Ali
 congestion, a Hormuz closure and Ramadan demand. Raw outputs go to `eval/results/`, which is gitignored.</sub>
+
+Two opt-in evaluations use the same scenarios against live Azure services. They write raw results to
+`eval/results/` and have no committed results yet:
+
+```bash
+python -m supplychain_copilot.evaluation.azure_retrieval   # Azure AI Search: expected citations, latency
+python -m supplychain_copilot.evaluation.azure_plans       # Foundry plans: grounding, number fidelity, latency, tokens
+```
 
 ## Guardrails and data
 
 | Rule | How the code enforces it |
 |---|---|
 | Numbers come from tools | The prompt passes tool results and tells the model not to recalculate. Tools have unit tests. |
-| Cite or say nothing | `respond.py` rejects unknown citations, and the model must say when the excerpts do not cover a question. |
-| Retrieved text is untrusted | `screen_passages` drops injection patterns. Covered by [`tests/security`](tests/security). |
+| Cite or say nothing | The bounded planner (`planner.py`) rejects a plan that cites a passage it did not read or uses a number no tool returned. `respond.py` does the same citation check for `/api/plan`. |
+| Bounded model | The planner reads the snapshot only through allowlisted, read-only tools, with at most 6 model calls and 16 tool calls. |
+| Retrieved text is untrusted | `screen_passages` drops injection patterns. Prompt Shields adds a second check when switched on. Covered by [`tests/security`](tests/security). |
 | Ask, do not assume | Missing shipment facts (CIF value, TEU, transit days) are listed as missing, not guessed. |
 | Human approval | Every action needs Approve, Hold or Escalate in the workspace. Masar never executes an action. |
 | Public or synthetic data only | [`data/synthetic`](data/synthetic/README.md) is labelled synthetic. [`data/public`](data/public/README.md) is World Bank data (CC BY 4.0). |
@@ -240,28 +275,32 @@ congestion, a Hormuz closure and Ramadan demand. Raw outputs go to `eval/results
 ```text
 tecoholic-group8/
 ├── src/supplychain_copilot/
-│   ├── api/            web.py: FastAPI app, /api/* routes, serves web/dist
-│   ├── agent/          workflow.py (evidence), respond.py (Foundry plan + citation check),
+│   ├── api/            web.py (FastAPI app, serves web/dist), decisions.py (decision records),
+│   │                   simulation.py (/api/simulate), brief.py (PDF brief, EN/AR fonts)
+│   ├── agent/          workflow.py (evidence), planner.py (bounded Foundry planner),
+│   │                   respond.py (Foundry plan + citation check),
 │   │                   chat.py, sourcing.py, demo.py (CLI entry points)
 │   ├── tools/          deterministic tools: inventory, suppliers, UAE benchmarks,
 │   │                   landed cost, corridors, working calendar, contract impact
-│   ├── rag/            documents.py (PDF pages), retrieval.py (BM25, Arabic terms)
-│   ├── guardrails/     injection.py: prompt-injection screen
+│   ├── rag/            documents.py (PDF pages), retrieval.py (BM25, Arabic terms),
+│   │                   azure_search.py (Azure AI Search hybrid index)
+│   ├── guardrails/     injection.py (local screen), prompt_shields.py (Azure Prompt Shields)
 │   ├── llm/            foundry.py: the only place a model client is created
 │   ├── observability/  tracing.py: OpenTelemetry → Azure Monitor
-│   └── evaluation/     local_baseline.py: quality, safety, latency, cost
+│   └── evaluation/     local_baseline.py (quality, safety, latency, cost),
+│                       azure_retrieval.py, azure_plans.py (opt-in live Azure runs)
 ├── web/                React 19 + Vite workspace (EN/AR), built to web/dist
 ├── data/
 │   ├── policies/       policies.pdf, uae_import_operations_guidance.pdf
 │   ├── contracts/      contract.pdf
-│   ├── synthetic/      inventory, suppliers, ports, corridors, GCC calendar
+│   ├── synthetic/      inventory, suppliers, port alternatives, GCC calendar
 │   └── public/         World Bank LPI, trade and tariff CSVs
 ├── eval/datasets/      local_baseline.json, uae_disruptions.json
 ├── tests/
 │   ├── unit/           tools, retrieval, workflow, API
-│   ├── security/       prompt-injection tests
-│   └── integration/    live Azure tests (opt-in, RUN_INTEGRATION=1)
-├── scripts/            Foundry check, public data fetch, guidance PDF build
+│   ├── security/       prompt injection, plan citations, planner bounds
+│   └── integration/    decisions and simulation API; live Azure smoke tests (opt-in)
+├── scripts/            Foundry check, Azure Search indexing, public data fetch, guidance PDF build
 ├── docs/
 │   ├── diagrams/       architecture (archify JSON, PNG, MP4), demo workflow, deck generators
 │   ├── readme/         animated SVGs and screenshots for this README
@@ -275,7 +314,7 @@ tecoholic-group8/
 ## Tests and CI
 
 ```bash
-python -m pytest                                  # unit + security tests
+python -m pytest                                  # unit, security and API tests
 python -m pytest tests/unit/test_inventory.py     # one file
 RUN_INTEGRATION=1 python -m pytest tests/integration   # live Azure, opt-in
 ```
