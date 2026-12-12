@@ -431,7 +431,7 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
   // ================= 14. Status =================
   pres.addSection({ title: "Conclusion" });
   {
-    const s = slide("Conclusion", "The copilot works from end to end; the next work tests the model answers and adds governance");
+    const s = slide("Conclusion", "Future contributions");
     const col = (nm, x, head, items, t) => {
       T(s, head, { x, y: 1.95, w: 5.8, h: 0.35, bold: true, objectName: nm + " h" });
       hr(s, nm + " r", x, 2.4, 5.8);
