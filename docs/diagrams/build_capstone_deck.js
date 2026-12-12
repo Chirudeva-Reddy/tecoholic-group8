@@ -89,7 +89,9 @@ const motif = (s) => {
 const slide = (section, title, style = "std") => {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: section });
   motif(s);
-  s.addText(title, { placeholder: "title", ...TITLE_STYLE[style] });
+  // Short label titles (user-set, e.g. "CI/CD") are set larger so they hold the slide.
+  const big = style === "std" && title.length <= 24 ? { fontSize: 44 } : {};
+  s.addText(title, { placeholder: "title", ...TITLE_STYLE[style], ...big });
   s.anim = [];
   return s;
 };
