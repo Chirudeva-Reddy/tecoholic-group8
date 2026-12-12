@@ -112,7 +112,7 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
     T(s, "مسار", { x: 8.4, y: 0.5, w: 4.3, h: 1.6, fontSize: 96, fontFace: AR, bold: true, color: ACC, align: "right", rtlMode: true, lang: "ar-AE", objectName: "deck ar" });
     A(s, "deck ar", "fade", 900, 800);
     T(s, "Group 8 · BITS Pilani Dubai × Tecoholic capstone 2026", { x: 0.6, y: 6.0, w: 12, h: 0.4, fontSize: S_BODY, fontFace: F.ui, color: GREY, objectName: "sub" });
-    T(s, "Mehul Gupta, Chirudeva Reddy, Vania Roy, Ankitha Gupta", { x: 0.6, y: 6.45, w: 12, h: 0.4, fontSize: S_BODY, fontFace: F.ui, bold: true, objectName: "team" });
+    T(s, "Chirudeva Reddy, Mehul Gupta, Vania Roy, Ankitha Gupta", { x: 0.6, y: 6.45, w: 12, h: 0.4, fontSize: S_BODY, fontFace: F.ui, bold: true, objectName: "team" });
     A(s, "deck title", "zoom", 0, 1000);
     A(s, ["sub", "team"], "float", 600, 700);
     s.addNotes("We are Group 8. We made a copilot for logistics planners in Dubai. It uses Microsoft Foundry.");
@@ -467,7 +467,7 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
     A(s, "ask ar", "fade", 600, 600);
     T(s, "Our question for you: which disruption takes your team the most time today?", { x: 0.6, y: 4.5, w: 9.5, h: 0.9, fontSize: S_TITLE - 6, fontFace: F.body, color: GREY, objectName: "ask sub" });
     A(s, "ask sub", "fade", 700, 600);
-    T(s, "Group 8: Mehul Gupta, Chirudeva Reddy, Vania Roy, Ankitha Gupta", { x: 0.6, y: 6.3, w: 12, h: 0.35, fontSize: S_SMALL, color: GREY, objectName: "team" });
+    T(s, "Group 8: Chirudeva Reddy, Mehul Gupta, Vania Roy, Ankitha Gupta", { x: 0.6, y: 6.3, w: 12, h: 0.35, fontSize: S_SMALL, color: GREY, objectName: "team" });
     A(s, "team", "fade", 800, 500);
     s.addNotes("Thank the panel. Ask the practitioner the question, then show the live demo.");
   }
