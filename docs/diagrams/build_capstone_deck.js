@@ -166,10 +166,10 @@ const table = (s, name, rows, o) => s.addTable(rows.map((r, i) => r.map((t, j) =
   // ================= 4. Architecture =================
   pres.addSection({ title: "Methodology" });
   {
-    const s = slide("Methodology", "Tools calculate the numbers, documents give the facts, and the model explains them");
+    const s = slide("Methodology", "Architecture diagram");
     // Diagram made with archify (github.com/tt-a1i/archify) from main 3e2fc1e.
     // Source: docs/diagrams/masar-architecture.archify.json. Re-run archify and re-export the PNG to change it.
-    const iw = 11.4, ih = iw * 550 / 1506, ix = (13.333 - iw) / 2, iy = 1.85;
+    const iw = 12.13, ih = iw * 550 / 1506, ix = (13.333 - iw) / 2, iy = 1.55;
     // Looping video of archify's Live motion (comets along each connection), recorded from
     // masar-architecture.html. PowerPoint cannot play SVG animation, so the deck uses MP4.
     s.addMedia({ type: "video", path: path.join(__dirname, "masar-architecture.mp4"), x: ix, y: iy, w: iw, h: ih, objectName: "archify",
